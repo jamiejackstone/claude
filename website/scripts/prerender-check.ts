@@ -130,6 +130,7 @@ const HERO_DOME_REQUIRED = [
   'Room nearby for about 10 cars, for families arriving out of hours.',
   'Are you a Hoop Heroes parent?',
   'Get the message to share with your school',
+  'The school day is yours',
 ];
 
 function assertHeroDomeCopy(html: string, label: string): void {
@@ -137,7 +138,7 @@ function assertHeroDomeCopy(html: string, label: string): void {
   for (const text of HERO_DOME_REQUIRED) {
     assert(html.includes(text), `${label} /hero-dome is missing: ${text}`);
   }
-  for (const stale of ['270 m²', '270 m2', '22 × 12', '22 x 12', '22×12', '22x12', 'the size of a tennis court']) {
+  for (const stale of ['270 m²', '270 m2', '22 × 12', '22 x 12', '22×12', '22x12', 'the size of a tennis court', 'PE lesson support', 'teacher CPD']) {
     assert(!html.includes(stale), `${label} /hero-dome still contains: ${stale}`);
   }
   console.log(`${label} /hero-dome copy checks passed`);

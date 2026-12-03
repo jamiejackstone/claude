@@ -556,10 +556,6 @@ export const HeroDome: React.FC = () => (
           <Card icon={FileText} title="Planning and paperwork">Planning, consents and a pack for your governors.</Card>
           <Card icon={ShieldCheck} title="Safeguarding first">Every coach is DBS checked, and our head coaches are first-aid and safeguarding trained. Fully insured.</Card>
         </div>
-        <p className="text-center text-slate-600 font-medium mt-8">
-          Optional extras: PE lesson support and teacher CPD from our coaches, which may be eligible for PE and sport
-          premium funding.
-        </p>
         <div className="mt-12 bg-brand-orange rounded-[2rem] border-4 border-brand-dark shadow-sticker p-8 md:p-12 text-center">
           <p className="font-display text-8xl md:text-9xl leading-none text-brand-dark">£0</p>
           <p className="font-display text-2xl md:text-3xl uppercase text-brand-dark mt-2">to build, run or maintain</p>
