@@ -185,7 +185,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Will it disrupt the school?',
-    a: 'We install during a school holiday, once planning and consents are in place. No groundwork is required*: the canopy sits on its own containers on your existing playground. We look at the accessible WC with you on the site visit.',
+    a: "We install during a school holiday, once planning and consents are in place. Minimal site works; we confirm what's needed on the site visit. The canopy sits on its own containers on your existing playground. We look at the accessible WC with you on the site visit.",
   },
   {
     q: 'Who uses it, and when?',
@@ -387,11 +387,11 @@ export const HeroDome: React.FC = () => (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <Card icon={CloudRain} title="Rain stops PE">Outdoor lessons get cancelled, and winter clubs are cut short by the dark.</Card>
           <Card icon={Building2} title="The hall is never free">Assemblies, lunch, clubs and PE all fight for one space.</Card>
-          <Card icon={PoundSterling} title="No budget to build">New facilities cost tens of thousands, and PE funding can't pay for buildings.</Card>
+          <Card icon={PoundSterling} title="No budget to build">PE funding can't pay for buildings.</Card>
           <Card icon={GraduationCap} title="PE confidence varies">Not every teacher feels sure teaching PE, and specialist coaches cost money.</Card>
         </div>
         <p className="text-center font-display text-3xl md:text-4xl uppercase mt-12 text-brand-dark leading-tight">
-          What if all four went away, <span className="text-brand-orange">without costing your school a penny?</span>
+          What if all four went away, <span className="text-brand-orange">at no cost to the host?</span>
         </p>
       </div>
     </section>
@@ -417,7 +417,7 @@ export const HeroDome: React.FC = () => (
               and children who never found their sport finding it.
             </p>
             <p>
-              Too many children miss out because there's simply nowhere to play. The Hero Dome changes that: a covered,
+              Too many children miss out because there's simply nowhere to play. The Hero Dome changes that: a covered and
               lit court that can be used all year round, installed, equipped and run by Hoop Heroes at no cost to the host.
               There will be just one in each area.
             </p>
@@ -452,10 +452,10 @@ export const HeroDome: React.FC = () => (
           <ul className="lg:col-span-2 space-y-4">
             {[
               [Ruler, 'Footprint', 'About 19 × 12 m (about 230 m²), roughly half a tennis court. We confirm the exact size on a site visit.'],
-              [Sun, 'Heated, ventilated and LED lit', "Covered and enclosed, with a 14.8 × 10 m court, so it can be used all year round and rain doesn't cancel sessions."],
+              [Sun, 'Ventilated and LED lit', "Covered and enclosed, with a court about 12 × 10 m, so it can be used all year round and rain doesn't cancel sessions."],
               [Package, 'The Kit Pod', 'A secure storage unit with the equipment for every sport, supplied by us and kept on site.'],
               [Smile, 'Planned reception and viewing area', 'With an accessible WC and step-free access onto the court.'],
-              [Layers, 'No groundwork required*', 'The canopy sits on its own containers on your existing playground.'],
+              [Layers, "Minimal site works; we confirm what's needed on the site visit.", 'The canopy sits on its own containers on your existing playground.'],
               [Truck, 'Installed during a school holiday', 'Once planning and consents are in place. Fully removable, leaving your playground as we found it.'],
             ].map(([Icon, title, text]) => {
               const I = Icon as React.ElementType;
@@ -471,7 +471,6 @@ export const HeroDome: React.FC = () => (
             })}
           </ul>
         </div>
-        <p className="text-center text-slate-500 text-sm font-medium mt-6">*For the Dome itself. The accessible WC connects to water and drainage nearby, or we use a self-contained WC.</p>
       </div>
     </section>
 
@@ -547,7 +546,7 @@ export const HeroDome: React.FC = () => (
       <div className="container mx-auto px-4 max-w-6xl">
         <SectionTitle kicker="For head teachers and governors" title="Done for you, from day one" />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <Card icon={Sun} title="The Dome, installed">Covered and enclosed, heated, ventilated and lit, for use all year round. Free.</Card>
+          <Card icon={Sun} title="The Dome, installed">Covered and lit, enclosed and ventilated, for use all year round. Free.</Card>
           <Card icon={School} title="The school day is yours">We run our sessions outside school hours.</Card>
           <Card icon={Package} title="The Kit Pod">Equipment for every sport, supplied by us and kept on site.</Card>
           <Card icon={Wrench} title="Upkeep and insurance">Maintenance, inspections and safety checks.</Card>
@@ -557,7 +556,7 @@ export const HeroDome: React.FC = () => (
           <Card icon={ShieldCheck} title="Safeguarding first">Every coach is DBS checked, and our head coaches are first-aid and safeguarding trained. Fully insured.</Card>
         </div>
         <div className="mt-12 bg-brand-orange rounded-[2rem] border-4 border-brand-dark shadow-sticker p-8 md:p-12 text-center">
-          <p className="font-display text-8xl md:text-9xl leading-none text-brand-dark">£0</p>
+          <p className="font-display text-4xl md:text-6xl leading-tight uppercase text-brand-dark">at no cost to the host</p>
           <p className="font-display text-2xl md:text-3xl uppercase text-brand-dark mt-2">to build, run or maintain</p>
           <p className="text-brand-dark font-bold text-lg mt-4 max-w-xl mx-auto">
             We fund it because we run our own sessions there outside school hours. That's the honest answer to "what's
@@ -575,14 +574,13 @@ export const HeroDome: React.FC = () => (
         </SectionTitle>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <Card icon={Ruler} title="Space">A flat, hard area of about 19 × 12 m (roughly half a tennis court), such as a playground or an old tennis court, with a little room around it.</Card>
-          <Card icon={Layers} title="Surface">Tarmac or concrete, roughly level. No groundwork required*: the canopy sits on its own containers.</Card>
-          <Card icon={Mountain} title="Height">About 8 m clear overhead: no cables, and any trees trimmed back.</Card>
+          <Card icon={Layers} title="Surface">Tarmac or concrete, roughly level. Minimal site works; we confirm what's needed on the site visit. The canopy sits on its own containers.</Card>
+          <Card icon={Mountain} title="Height">Headroom confirmed for each site. No cables, and any trees trimmed back.</Card>
           <Card icon={Truck} title="Access">Room for a lorry and a small crane on install day, and a route families can use out of hours without going through the school.</Card>
           <Card icon={Plug} title="Power">A supply nearby, from your school. We fit our own sub-meter and pay for the electricity we use.</Card>
           <Card icon={Droplets} title="Water and drainage">The accessible WC connects to water and drainage nearby, or we use a self-contained WC.</Card>
           <Card icon={ParkingSquare} title="Parking">Room nearby for about 10 cars, for families arriving out of hours.</Card>
         </div>
-        <p className="text-center text-slate-500 text-sm font-medium mt-6">*For the Dome itself. The accessible WC connects to water and drainage nearby, or we use a self-contained WC.</p>
       </div>
     </section>
 
