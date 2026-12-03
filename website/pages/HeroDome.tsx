@@ -14,6 +14,7 @@ import {
   Mail,
   Mountain,
   Package,
+  ParkingSquare,
   Plug,
   PoundSterling,
   Ruler,
@@ -58,6 +59,27 @@ const HEARD_FROM = [
   'Search engine',
   'Other',
 ];
+
+const PARENT_EMAIL_SUBJECT = 'An idea for our school: the Hero Dome';
+
+const PARENT_EMAIL_BODY = `Dear [Head teacher / PE lead],
+
+My child plays with Hoop Heroes, and they've just launched something I think could be brilliant for our school.
+
+It's called the Hero Dome: a covered, lit court for basketball and other sports, which can be used all year round. It's installed, equipped and run by Hoop Heroes at no cost to the school, and there will be just one in each area. It means more active play and less screen time, sport whatever the weather, values-based coaching, and room for every child, whatever their ability.
+
+There's more information, and a short form to book a 20-minute chat, here: hoopheroes.co.uk/hero-dome
+
+Best wishes,
+[Name]`;
+
+function parentShareMessage(): string {
+  return `Subject: ${PARENT_EMAIL_SUBJECT}\n\n${PARENT_EMAIL_BODY}`;
+}
+
+function parentShareMailto(): string {
+  return `mailto:?subject=${encodeURIComponent(PARENT_EMAIL_SUBJECT)}&body=${encodeURIComponent(PARENT_EMAIL_BODY)}`;
+}
 
 const SectionTitle: React.FC<{ kicker?: string; title: string; light?: boolean; children?: React.ReactNode }> = ({
   kicker,
@@ -195,6 +217,116 @@ const Faq: React.FC<{ q: string; a: string }> = ({ q, a }) => (
   </div>
 );
 
+const ParentShare: React.FC = () => {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const close = () => {
+    setOpen(false);
+    setCopied(false);
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    dialogRef.current?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') close();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      previouslyFocused?.focus();
+    };
+  }, [open]);
+
+  const copyMessage = async () => {
+    const text = parentShareMessage();
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.left = '-9999px';
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand('copy');
+      document.body.removeChild(area);
+    }
+    setCopied(true);
+  };
+
+  return (
+    <section className="py-16 md:py-20 bg-brand-light">
+      <div className="container mx-auto px-4 max-w-6xl">
+        <SectionTitle title="Are you a Hoop Heroes parent?">
+          <p>
+            You can help more than anyone. Ask your child's school, or your club or council, to take a look at this page. A
+            word from a parent goes a long way.
+          </p>
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="mt-8 bg-brand-orange text-brand-dark font-display text-lg md:text-xl uppercase px-6 py-4 rounded-xl border-2 border-brand-dark shadow-sticker hover:shadow-sticker-hover hover:-translate-y-0.5 transition-all inline-flex items-center justify-center"
+          >
+            Get the message to share with your school
+          </button>
+        </SectionTitle>
+      </div>
+      {open && (
+        <div
+          className="fixed inset-0 flex items-center justify-center p-4 bg-brand-dark/60"
+          style={{ zIndex: 2147483000 }}
+          onClick={close}
+        >
+          <div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="parent-share-title"
+            tabIndex={-1}
+            className="bg-white rounded-[2rem] border-4 border-brand-dark shadow-sticker w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 md:p-8 text-left outline-none"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 mb-4">
+              <h3 id="parent-share-title" className="font-display text-2xl md:text-3xl uppercase text-brand-dark leading-tight">
+                {PARENT_EMAIL_SUBJECT}
+              </h3>
+              <button
+                type="button"
+                onClick={close}
+                className="shrink-0 font-bold text-sm uppercase tracking-wide text-brand-dark hover:text-brand-orange"
+              >
+                Close
+              </button>
+            </div>
+            <p className="whitespace-pre-wrap text-slate-700 font-medium leading-relaxed">{PARENT_EMAIL_BODY}</p>
+            <div className="mt-6 flex flex-col sm:flex-row gap-3">
+              <button
+                type="button"
+                onClick={copyMessage}
+                className="bg-brand-orange text-brand-dark font-display text-lg uppercase px-5 py-3 rounded-xl border-2 border-brand-dark shadow-sticker hover:shadow-sticker-hover transition-all"
+              >
+                {copied ? 'Copied' : 'Copy message'}
+              </button>
+              <a
+                href={parentShareMailto()}
+                className="bg-white text-brand-dark font-display text-lg uppercase px-5 py-3 rounded-xl border-2 border-brand-dark shadow-sticker hover:shadow-sticker-hover transition-all text-center"
+              >
+                Open in email
+              </a>
+            </div>
+            <p className="sr-only" aria-live="polite">{copied ? 'Message copied' : ''}</p>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+};
+
 export const HeroDome: React.FC = () => (
   <div className="min-h-screen bg-white font-sans text-brand-dark selection:bg-brand-orange selection:text-brand-dark">
     {/* Hero */}
@@ -265,13 +397,52 @@ export const HeroDome: React.FC = () => (
     </section>
 
     {/* Look inside: the fly-through video, then stills and the key facts */}
-    <section id="look-inside" className="py-16 md:py-20 bg-brand-light scroll-mt-24">
+    <section id="look-inside" className="pt-16 md:pt-20 pb-6 bg-brand-light scroll-mt-24">
       <div className="container mx-auto px-4 max-w-6xl">
         <SectionTitle kicker="Look inside" title="What goes on your playground">
           A steel-framed fabric canopy on its own containers, over a tiled sports floor. Covered, enclosed and lit, with
           reception at one end and kit storage at the other.
         </SectionTitle>
         <HeroDomeVideo />
+      </div>
+    </section>
+
+    <section className="py-16 md:py-20 bg-white">
+      <div className="container mx-auto px-4 max-w-6xl">
+        <SectionTitle kicker="Project Hero Dome" title="Imagine a place where every child gets to play">
+          <div className="space-y-4 text-left">
+            <p>
+              Picture a bright, warm court on your playground or in the heart of your community, full of children on a wet
+              Tuesday in January. Mini basketball after school, 3x3 at the weekend, holiday camps when parents need them,
+              and children who never found their sport finding it.
+            </p>
+            <p>
+              Too many children miss out because there's simply nowhere to play. The Hero Dome changes that: a covered,
+              lit court that can be used all year round, installed, equipped and run by Hoop Heroes at no cost to the host.
+              There will be just one in each area.
+            </p>
+            <p>
+              More play and less screen time. Sport in every season, whatever the weather. Coaching built on values like
+              confidence, respect and teamwork. And room for every child: girls and boys, all abilities, and wheelchair
+              basketball too.
+            </p>
+            <p>
+              It's part of our mission to get 10,000 children in the UK playing basketball every week. Will you help us
+              open the first one?
+            </p>
+          </div>
+          <a
+            href="#enquire"
+            className="mt-8 bg-brand-orange text-brand-dark font-display text-xl md:text-2xl uppercase px-8 py-4 rounded-xl border-2 border-brand-dark shadow-sticker hover:shadow-sticker-hover hover:-translate-y-0.5 transition-all inline-flex items-center justify-center gap-2"
+          >
+            Be part of it <ArrowRight size={22} />
+          </a>
+        </SectionTitle>
+      </div>
+    </section>
+
+    <section className="py-16 md:py-20 bg-brand-light">
+      <div className="container mx-auto px-4 max-w-6xl">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
           <div className="lg:col-span-3 grid grid-cols-2 gap-4">
             <Figure className="col-span-2" src={`${IMG}/mini.jpg`} alt="Concept render: children playing basketball inside the Hero Dome" caption="Inside: mini basketball" />
@@ -280,7 +451,7 @@ export const HeroDome: React.FC = () => (
           </div>
           <ul className="lg:col-span-2 space-y-4">
             {[
-              [Ruler, 'Footprint', 'About 22 × 12 m (270 m²), roughly the size of a tennis court.'],
+              [Ruler, 'Footprint', 'About 19 × 12 m (about 230 m²), roughly half a tennis court. We confirm the exact size on a site visit.'],
               [Sun, 'Heated, ventilated and LED lit', "Covered and enclosed, with a 14.8 × 10 m court, so it can be used all year round and rain doesn't cancel sessions."],
               [Package, 'The Kit Pod', 'A secure storage unit with the equipment for every sport, supplied by us and kept on site.'],
               [Smile, 'Planned reception and viewing area', 'With an accessible WC and step-free access onto the court.'],
@@ -385,10 +556,6 @@ export const HeroDome: React.FC = () => (
           <Card icon={FileText} title="Planning and paperwork">Planning, consents and a pack for your governors.</Card>
           <Card icon={ShieldCheck} title="Safeguarding first">Every coach is DBS checked, and our head coaches are first-aid and safeguarding trained. Fully insured.</Card>
         </div>
-        <p className="text-center text-slate-600 font-medium mt-8">
-          Optional extras: PE lesson support and teacher CPD from our coaches, which may be eligible for PE and sport
-          premium funding.
-        </p>
         <div className="mt-12 bg-brand-orange rounded-[2rem] border-4 border-brand-dark shadow-sticker p-8 md:p-12 text-center">
           <p className="font-display text-8xl md:text-9xl leading-none text-brand-dark">£0</p>
           <p className="font-display text-2xl md:text-3xl uppercase text-brand-dark mt-2">to build, run or maintain</p>
@@ -407,12 +574,13 @@ export const HeroDome: React.FC = () => (
           We check all of this together on a 30-minute site visit.
         </SectionTitle>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <Card icon={Ruler} title="Space">A flat, hard area of about 22 × 12 m, such as a playground, with a little room around it.</Card>
+          <Card icon={Ruler} title="Space">A flat, hard area of about 19 × 12 m (roughly half a tennis court), such as a playground or an old tennis court, with a little room around it.</Card>
           <Card icon={Layers} title="Surface">Tarmac or concrete, roughly level. No groundwork required*: the canopy sits on its own containers.</Card>
           <Card icon={Mountain} title="Height">About 8 m clear overhead: no cables, and any trees trimmed back.</Card>
           <Card icon={Truck} title="Access">Room for a lorry and a small crane on install day, and a route families can use out of hours without going through the school.</Card>
           <Card icon={Plug} title="Power">A supply nearby, from your school. We fit our own sub-meter and pay for the electricity we use.</Card>
           <Card icon={Droplets} title="Water and drainage">The accessible WC connects to water and drainage nearby, or we use a self-contained WC.</Card>
+          <Card icon={ParkingSquare} title="Parking">Room nearby for about 10 cars, for families arriving out of hours.</Card>
         </div>
         <p className="text-center text-slate-500 text-sm font-medium mt-6">*For the Dome itself. The accessible WC connects to water and drainage nearby, or we use a self-contained WC.</p>
       </div>
@@ -533,6 +701,8 @@ export const HeroDome: React.FC = () => (
         </div>
       </div>
     </section>
+
+    <ParentShare />
 
     {/* Enquiry */}
     <section id="enquire" className="py-16 md:py-24 bg-brand-dark relative scroll-mt-24">
