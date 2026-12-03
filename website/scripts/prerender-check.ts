@@ -117,6 +117,30 @@ function assertBuilt(): void {
   assert(shell.includes('<!--hh-spa-shell-->'), 'spa shell marker');
   assert(shell.includes('<div id="root"></div>'), 'spa shell root is empty');
   console.log(`built HTML checks passed for ${SITEMAP_PATHS.length} routes`);
+  assertHeroDomeCopy(builtFile('/hero-dome'), 'built');
+}
+
+const HERO_DOME_REQUIRED = [
+  'Project Hero Dome',
+  'Imagine a place where every child gets to play',
+  'Be part of it',
+  'About 19 × 12 m (about 230 m²), roughly half a tennis court. We confirm the exact size on a site visit.',
+  'A flat, hard area of about 19 × 12 m (roughly half a tennis court), such as a playground or an old tennis court, with a little room around it.',
+  '>Parking<',
+  'Room nearby for about 10 cars, for families arriving out of hours.',
+  'Are you a Hoop Heroes parent?',
+  'Get the message to share with your school',
+];
+
+function assertHeroDomeCopy(html: string, label: string): void {
+  assert(html.includes(prerenderMarker('/hero-dome')), `${label} /hero-dome is missing its prerender marker`);
+  for (const text of HERO_DOME_REQUIRED) {
+    assert(html.includes(text), `${label} /hero-dome is missing: ${text}`);
+  }
+  for (const stale of ['270 m²', '270 m2', '22 × 12', '22 x 12', '22×12', '22x12', 'the size of a tennis court']) {
+    assert(!html.includes(stale), `${label} /hero-dome still contains: ${stale}`);
+  }
+  console.log(`${label} /hero-dome copy checks passed`);
 }
 
 async function assertServed(worker: Unstable_DevWorker): Promise<void> {
@@ -313,6 +337,10 @@ async function assertServed(worker: Unstable_DevWorker): Promise<void> {
   } finally {
     await browser.close();
   }
+  const heroDome = await worker.fetch(`${origin}/hero-dome`);
+  assert(heroDome.status === 200, `/hero-dome status ${heroDome.status}`);
+  assertHeroDomeCopy(await heroDome.text(), 'served');
+
   console.log('served HTML and hydration checks passed');
 }
 
