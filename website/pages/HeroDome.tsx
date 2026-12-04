@@ -477,56 +477,43 @@ export const HeroDome: React.FC = () => (
     {/* Sports */}
     <section className="py-16 md:py-20 bg-white">
       <div className="container mx-auto px-4 max-w-6xl">
-        <SectionTitle kicker="Basketball first, truly multi-sport" title="One court, so many sports">
-          Basketball is our heart. Roll the hoops away and the same court opens up a whole range of sports, all year
-          round, with the focus on fun, inclusion, variety and creativity: something for the pupils who don't find their
-          sport in football, rugby or cricket.
+        <SectionTitle kicker="Basketball first" title="One court, all sorts of sports">
+          Hoop Heroes is basketball first, so that's where the Hero Dome starts. But it's a truly multi-sport space: roll
+          the hoops away and the court is ready for all sorts of sports, all year round, with the focus on fun, inclusion,
+          variety and creativity.
         </SectionTitle>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {[
-            { name: 'Basketball', colour: SPORT.basketball, img: 'threes.jpg', text: 'Mini basketball, 3x3 basketball and wheelchair basketball.' },
-            { name: 'Pickleball and mini tennis', colour: SPORT.pickleball, img: 'pickle.jpg', text: 'Junior pickleball and mini tennis with portable nets.' },
-            { name: 'Dodgeball', colour: SPORT.dodgeball, img: 'dodge.jpg', text: 'Soft foam balls, for all ages.' },
-          ].map((sport) => (
-            <div key={sport.name} className="rounded-[2rem] overflow-hidden border-4 border-brand-dark shadow-sticker bg-white flex flex-col">
-              <img src={`${IMG}/${sport.img}`} alt={`Concept render: the Hero Dome set up for ${sport.name.toLowerCase()}`} loading="lazy" className="w-full aspect-video object-cover" />
-              <div className="h-2" style={{ backgroundColor: sport.colour }} />
-              <div className="p-6">
-                <h3 className="font-display text-3xl uppercase mb-2">{sport.name}</h3>
-                <p className="text-slate-600 font-medium">{sport.text}</p>
-              </div>
-            </div>
-          ))}
-          <div className="rounded-[2rem] border-4 border-dashed border-brand-dark bg-brand-light p-6 flex flex-col">
-            <h3 className="font-display text-3xl uppercase mb-3">And a whole range more</h3>
-            <p className="text-slate-600 font-medium mb-4">One covered court, used all year round for many other sports, such as:</p>
-            <ul className="flex flex-wrap gap-2">
-              {['Benchball', 'Badminton', 'Martial arts', 'Dance', 'Gymnastics', 'Fitness'].map((name) => (
-                <li key={name} className="bg-white border-2 border-brand-dark rounded-full px-3 py-1 text-sm font-bold text-brand-dark">
-                  {name}
-                </li>
-              ))}
-            </ul>
+        {/* Basketball leads; every other sport is an example in one list, with the kit (Jamie, Dec 2026) */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center bg-white rounded-[2rem] border-4 border-brand-dark p-6 md:p-10 shadow-sticker">
+          <Figure src={`${IMG}/threes.jpg`} alt="Concept render: basketball in the Hero Dome" />
+          <div>
+            <div className="h-2 w-24 rounded-full mb-4" style={{ backgroundColor: SPORT.basketball }} />
+            <h3 className="font-display text-4xl md:text-5xl uppercase leading-none mb-4">Basketball</h3>
+            <p className="text-slate-600 font-medium text-lg leading-relaxed">
+              Our core. Mini basketball, 3x3 basketball and wheelchair basketball, coached by Hoop Heroes.
+            </p>
           </div>
         </div>
-        {/* The Kit Pod: the equipment that makes it a complete multi-sport facility (Jamie, 26 Nov 2026) */}
+        {/* The Kit Pod: the equipment for every sport */}
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center bg-brand-orange rounded-[2rem] border-4 border-brand-dark p-6 md:p-10 shadow-sticker">
-          <Figure src={`${IMG}/kit.jpg`} alt="Concept render: the kit storage open at the end of the court" />
           <div>
-            <p className="font-bold uppercase tracking-widest text-sm text-brand-dark mb-2">Everything in the box</p>
-            <h3 className="font-display text-4xl md:text-5xl uppercase text-brand-dark leading-none mb-4">The Kit Pod</h3>
+            <p className="font-bold uppercase tracking-widest text-sm text-brand-dark mb-2">And so much more, kit included</p>
+            <h3 className="font-display text-4xl md:text-5xl uppercase text-brand-dark leading-none mb-4">All sorts of sports</h3>
             <p className="text-brand-dark font-semibold text-lg leading-relaxed mb-5">
-              Every Hero Dome comes with The Kit Pod: a secure storage unit full of equipment, supplied and looked after
-              by us. Not just a basketball court, but a complete multi-sport facility with the kit included.
+              Schools can use the Dome for all sorts of sports. Here are some examples:
             </p>
-            <ul className="flex flex-wrap gap-2">
-              {['Basketball', 'Pickleball', 'Mini tennis', 'Dodgeball', 'Benchball', 'Badminton', 'Martial arts', 'Dance', 'Gymnastics', 'Fitness'].map((name) => (
+            <ul className="flex flex-wrap gap-2 mb-6">
+              {['Pickleball', 'Mini tennis', 'Dodgeball', 'Benchball', 'Badminton', 'Martial arts', 'Dance', 'Gymnastics', 'Fitness', 'And more'].map((name) => (
                 <li key={name} className="bg-white border-2 border-brand-dark rounded-full px-3 py-1 text-sm font-bold text-brand-dark">
                   {name}
                 </li>
               ))}
             </ul>
+            <p className="text-brand-dark font-semibold text-lg leading-relaxed">
+              Every Hero Dome comes with <b>The Kit Pod</b>: a secure storage unit with the kit for all of these, supplied
+              and looked after by us.
+            </p>
           </div>
+          <Figure src={`${IMG}/kit.jpg`} alt="Concept render: the kit storage open at the end of the court" />
         </div>
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center bg-brand-dark text-white rounded-[2rem] border-4 border-brand-dark p-6 md:p-10 shadow-sticker">
           <div>
