@@ -453,7 +453,7 @@ export const HeroDome: React.FC = () => (
             {[
               [Ruler, 'Footprint', 'About 19 × 12 m (about 230 m²), roughly half a tennis court. We confirm the exact size on a site visit.'],
               [Sun, 'Ventilated and LED lit', "Covered and enclosed, with a court about 12 × 10 m, so it can be used all year round and rain doesn't cancel sessions."],
-              [Package, 'The Kit Pod', 'A secure storage unit with the equipment for every sport, supplied by us and kept on site.'],
+              [Package, 'Multi-sport equipment included', 'A full set of equipment for every sport, supplied by us and kept in its own secure store.'],
               [Smile, 'Planned reception and viewing area', 'With an accessible WC and step-free access onto the court.'],
               [Layers, "Minimal site works; we confirm what's needed on the site visit.", 'The canopy sits on its own containers on your existing playground.'],
               [Truck, 'Installed during a school holiday', 'Once planning and consents are in place. Fully removable, leaving your playground as we found it.'],
@@ -493,7 +493,7 @@ export const HeroDome: React.FC = () => (
             </p>
           </div>
         </div>
-        {/* The Kit Pod: the equipment for every sport */}
+        {/* Multi-sport equipment, included (Jamie, Dec 2026: no product name) */}
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center bg-brand-orange rounded-[2rem] border-4 border-brand-dark p-6 md:p-10 shadow-sticker">
           <div>
             <p className="font-bold uppercase tracking-widest text-sm text-brand-dark mb-2">And so much more, kit included</p>
@@ -509,8 +509,8 @@ export const HeroDome: React.FC = () => (
               ))}
             </ul>
             <p className="text-brand-dark font-semibold text-lg leading-relaxed">
-              Every Hero Dome comes with <b>The Kit Pod</b>: a secure storage unit with the kit for all of these, supplied
-              and looked after by us.
+              Every Hero Dome comes with a full set of multi-sport equipment for all of these, supplied by us and kept in
+              its own secure equipment store.
             </p>
           </div>
           <Figure src={`${IMG}/kit.jpg`} alt="Concept render: the kit storage open at the end of the court" />
@@ -535,7 +535,7 @@ export const HeroDome: React.FC = () => (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <Card icon={Sun} title="The Dome, installed">Covered and lit, enclosed and ventilated, for use all year round. Free.</Card>
           <Card icon={School} title="The school day is yours">We run our sessions outside school hours.</Card>
-          <Card icon={Package} title="The Kit Pod">Equipment for every sport, supplied by us and kept on site.</Card>
+          <Card icon={Package} title="Multi-sport equipment included">A full set for every sport, supplied by us and stored on site.</Card>
           <Card icon={Wrench} title="Upkeep and insurance">Maintenance, inspections and safety checks.</Card>
           <Card icon={Users} title="After-school clubs">Run, staffed and booked by us. No office admin.</Card>
           <Card icon={Heart} title="Holiday camps">For your families, run by our coaches.</Card>
