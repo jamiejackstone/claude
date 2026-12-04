@@ -78,6 +78,8 @@
     <!-- LeadConnector Chat Widget - Added defer-like behavior via window load -->
     <script>
       window.addEventListener('load', function() {
+        // Not on standalone landing pages: Hero Dome enquiries go through its own form, not the main CRM chat (Jamie, Dec 2026)
+        if (/^\/hero-dome\/?$/.test(window.location.pathname)) return;
         var script = document.createElement('script');
         script.src = "https://beta.leadconnectorhq.com/loader.js";
         script.setAttribute('data-resources-url', "https://beta.leadconnectorhq.com/chat-widget/loader.js");
