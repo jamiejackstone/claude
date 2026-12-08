@@ -55,12 +55,12 @@
 <rect x="779.4" y="260.0" width="364.0" height="633.9" fill="#7d8186" stroke="none" stroke-width="0" />
 <rect x="716.0" y="260.0" width="63.4" height="315.9" fill="#14264e" stroke="#ffffff" stroke-width="1.5" />
 <text x="747.7" y="422.0" font-family="Montserrat, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 747.7 422.0)">STORE 40 ft</text>
-<rect x="716.0" y="577.9" width="63.4" height="315.9" fill="#14264e" stroke="#ffffff" stroke-width="1.5" />
-<text x="747.7" y="739.9" font-family="Montserrat, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 747.7 739.9)">RECEPTION 40 ft</text>
+<rect x="716.0" y="577.9" width="63.4" height="314.9" fill="#14264e" stroke="#ffffff" stroke-width="1.5" />
+<text x="747.7" y="739.4" font-family="Montserrat, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 747.7 739.4)">RECEPTION 40 ft</text>
 <rect x="1143.4" y="260.0" width="63.4" height="315.9" fill="#14264e" stroke="#ffffff" stroke-width="1.5" />
 <text x="1175.2" y="422.0" font-family="Montserrat, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 1175.2 422.0)">STORE 40 ft</text>
-<rect x="1143.4" y="577.9" width="63.4" height="315.9" fill="#14264e" stroke="#ffffff" stroke-width="1.5" />
-<text x="1175.2" y="739.9" font-family="Montserrat, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 1175.2 739.9)">SCHOOL STORE 40 ft</text>
+<rect x="1143.4" y="577.9" width="63.4" height="314.9" fill="#14264e" stroke="#ffffff" stroke-width="1.5" />
+<text x="1175.2" y="739.4" font-family="Montserrat, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 1175.2 739.4)">SCHOOL STORE 40 ft</text>
 <rect x="805.4" y="303.9" width="312.0" height="546.0" fill="#6e7276" stroke="none" stroke-width="0" />
 <rect x="805.4" y="303.9" width="312.0" height="546.0" fill="none" stroke="#fba91a" stroke-width="2.5" />
 <line x1="805.4" y1="576.9" x2="1117.4" y2="576.9" stroke="#fba91a" stroke-width="2.5" />

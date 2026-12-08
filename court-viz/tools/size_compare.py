@@ -121,16 +121,18 @@ def plan_a(ox, oy):
 
 
 # ---------------------------------------------------------------- plan B: 14 m span x 24.38 m, court along the length
-def plan_b(ox, oy):
-    span, length = 14.0, 2 * L40
+def plan_b(ox, oy, length=2 * L40, cl=21.0, units=None):
+    span = 14.0
     X = lambda x: ox + (CW + x) * S
     Y = lambda z: oy + z * S
     rect(X(0), Y(0), span * S, length * S, RUNOFF)
-    container(ox, oy, CW * S, L40 * S - 1, "STORE 40 ft")
-    container(ox, oy + L40 * S + 1, CW * S, L40 * S - 1, "RECEPTION 40 ft")
-    container(X(span), Y(0), CW * S, L40 * S - 1, "STORE 40 ft")
-    container(X(span), Y(L40) + 1, CW * S, L40 * S - 1, "SCHOOL STORE 40 ft")
-    cl, cwid = 21.0, 12.0  # court length (along z) and width (across x)
+    units = units or ([(L40, "STORE 40 ft"), (L40, "RECEPTION 40 ft")], [(L40, "STORE 40 ft"), (L40, "SCHOOL STORE 40 ft")])
+    for side, col in ((0, ox), (1, X(span))):
+        z = 0.0
+        for ln, label in units[side]:
+            container(col, Y(z) + (1 if z else 0), CW * S, ln * S - (1 if z else 0) - 1, label)
+            z += ln
+    cwid = 12.0  # court width (across x); cl is the court length along z
     cx0, cz0 = (span - cwid) / 2, (length - cl) / 2
     rect(X(cx0), Y(cz0), cwid * S, cl * S, TILE)
     g = 2.5
@@ -138,19 +140,20 @@ def plan_b(ox, oy):
     mid = Y(length / 2)
     line(X(cx0), mid, X(cx0 + cwid), mid, GOLD, g)
     line(X(cx0), mid + 3, X(cx0 + cwid), mid + 3, RED, g)
-    out.append(f'<circle cx="{X(span / 2):.1f}" cy="{mid:.1f}" r="{1.8 * S:.1f}" fill="none" stroke="{GOLD}" stroke-width="{g}"/>')
+    short = cl < 18  # the middle option: smaller arcs and centre circle so they don't overlap
+    out.append(f'<circle cx="{X(span / 2):.1f}" cy="{mid:.1f}" r="{(1.2 if short else 1.8) * S:.1f}" fill="none" stroke="{GOLD}" stroke-width="{g}"/>')
     # mini basketball at each end wall: key 4.0 x 5.0, free-throw circle, three-point arc, hoop under the high point
     for end in (0, 1):
         by = Y(cz0) if end == 0 else Y(cz0 + cl)
         d = 1 if end == 0 else -1
-        kw, kd = 4.0, 5.0
+        kw, kd = (3.6, 4.6) if short else (4.0, 5.0)
         ky = by if end == 0 else by - kd * S
         rect(X(span / 2 - kw / 2), ky, kw * S, kd * S, KEY, GOLD, g)
         ftc = by + d * kd * S
         arc(X(span / 2), ftc, 1.8 * S, 0 if end == 0 else 180, 180 if end == 0 else 360, GOLD, g)
         rim = by + d * 1.2 * S
-        r3 = 5.5 * S
-        corner = (cwid / 2 - 0.9) * S
+        r3 = (4.5 if short else 5.5) * S
+        corner = min((cwid / 2 - 0.9) * S, r3)  # a small arc meets its corner lines at the rim
         ang = math.degrees(math.acos(min(1, corner / r3)))
         # straight corners to where the arc meets them
         meet = rim + d * r3 * math.sin(math.radians(ang))
@@ -161,9 +164,10 @@ def plan_b(ox, oy):
         else:
             arc(X(span / 2), rim, r3, 180 + ang, 360 - ang, GOLD, g)
         hoop(X(span / 2), by + d * 0.87 * S, (0, d))
-    # four children's pickleball / badminton courts across the width, nets down the middle
-    q = cl / 4
-    for i in range(1, 4):
+    # children's pickleball / badminton courts across the width, nets down the middle
+    n = 4 if cl > 18 else 3
+    q = cl / n
+    for i in range(1, n):
         line(X(cx0), Y(cz0 + i * q), X(cx0 + cwid), Y(cz0 + i * q), GREEN, 1.6)
     for sx in (-1.8, 1.8):
         line(X(span / 2 + sx), Y(cz0), X(span / 2 + sx), Y(cz0 + cl), GREEN, 1.6)
@@ -175,10 +179,66 @@ def plan_b(ox, oy):
     text(X(0.9), Y(0) + 18, "Fire exit", 11, "#e5e7eb", 700, "start")
     dim_h(ox, X(span) + CW * S, oy - 34, "18.9 m overall")
     dim_h(X(0), X(span), oy - 14, "14.0 m span")
-    dim_v(Y(0), Y(length), ox - 16, "24.4 m")
-    dim_v(Y(cz0), Y(cz0 + cl), X(cx0 + cwid) + 18, "court 21.0 m", WHITE)
+    dim_v(Y(0), Y(length), ox - 16, f"{length:.1f} m")
+    dim_v(Y(cz0), Y(cz0 + cl), X(cx0 + cwid) + 18, f"court {cl:.1f} m", WHITE)
     dim_h(X(cx0), X(cx0 + cwid), Y(cz0 + cl) + 22, "court 12.0 m", WHITE)
     return X(span) + CW * S, Y(length)
+
+
+W, H = 1587, 1123
+L20 = 6.096
+
+
+def sheet_mid():
+    """Second sheet: the middle option (three 20 ft containers a side) with all three options compared."""
+    out.clear()
+    out.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">')
+    rect(0, 0, W, H, "#f8fafc")
+    text(60, 70, "HERO DOME · MIDDLE OPTION", 40, INK, 400, family="Lilita One")
+    text(60, 100, "Concept only. 14 m span × 18.3 m, three 20 ft containers each side. Court along the length; hoops at the end walls, under the high point.", 16, MUTED)
+    units = ([(L20, "RECEPTION 20 ft"), (L20, "RECEPTION + WC 20 ft"), (L20, "STORE 20 ft")], [(L20, "STORE 20 ft"), (L20, "STORE 20 ft"), (L20, "SCHOOL STORE 20 ft")])
+    plan_b(860, 250, length=3 * L20, cl=16.0, units=units)
+    rows = [
+        ("", "A · current", "C · middle", "B · longer"),
+        ("Canopy (span × length)", "17.0 × 12.2 m", "14.0 × 18.3 m", "14.0 × 24.4 m"),
+        ("Floor under the canopy", "207 m²", "256 m²", "341 m²"),
+        ("Footprint, with containers", "21.9 × 12.2 m", "18.9 × 18.3 m", "18.9 × 24.4 m"),
+        ("Footprint area", "267 m²", "345 m²", "461 m²"),
+        ("Main court", "14.8 × 10 m", "16 × 12 m", "21 × 12 m"),
+        ("Court area", "148 m²", "192 m²", "252 m²"),
+        ("Court space per child, class of 30", "4.9 m²", "6.4 m²", "8.4 m²"),
+        ("Hoops", "Sides, lower roof", "Ends, highest roof", "Ends, highest roof"),
+        ("Children's racket courts", "3", "3", "4"),
+        ("Containers", "1 × 40 ft + 2 × 20 ft", "6 × 20 ft", "4 × 40 ft"),
+    ]
+    ty = 200
+    for i, r in enumerate(rows):
+        y = ty + i * 40
+        if i == 0:
+            rect(60, y - 26, 740, 38, NAVY)
+        elif i % 2 == 0:
+            rect(60, y - 26, 740, 38, "#eef2f7")
+        for j, (x, t) in enumerate(zip((72, 340, 490, 645), r)):
+            if i == 0:
+                text(x, y, t, 15, GOLD, 700)
+            else:
+                text(x, y, t, 14, INK if j == 0 else MUTED, 700 if j in (0, 2) else 400)
+    notes = [
+        "Middle option: about 30% more court than now, at less cost than the longer option.",
+        "Containers: six 20 ft (two 20 ft for reception and WC, or one 40 ft plus one 20 ft).",
+        "Roller door in a corner of the end wall, clear of the hoop.",
+        "Run-off at the court ends is about 1.15 m: check the hoop bases fit.",
+    ]
+    for i, t in enumerate(notes):
+        text(72, 690 + i * 30, "· " + t, 15, INK)
+    ly = 1000
+    for i, (col, label) in enumerate([(GOLD, "Basketball"), (RED, "Dodgeball halfway"), (GREEN, "Pickleball / badminton"), (KEY, "Keys")]):
+        x = 60 + i * 230
+        rect(x, ly - 12, 26, 12, col)
+        text(x + 34, ly, label, 13, INK, 700)
+    text(60, 1050, "Concept only: court markings illustrative, not to an official standard. All sizes to confirm with the canopy supplier and on site.", 12, MUTED)
+    out.append("</svg>")
+    return "\n".join(out)
 
 
 W, H = 1587, 1123
@@ -237,3 +297,6 @@ dest.mkdir(parents=True, exist_ok=True)
 f = dest / "Hero Dome size options.svg"
 f.write_text("\n".join(out))
 print(f)
+f2 = dest / "Hero Dome size options - middle.svg"
+f2.write_text(sheet_mid())
+print(f2)

@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { chromium } from 'playwright-core';
 
 const dir = process.argv[2] ?? 'renders/floor';
-const name = 'Hero Dome size options';
+const name = process.argv[3] ?? 'Hero Dome size options';
 const font = (f) => readFile(new URL(`../assets/fonts/${f}`, import.meta.url)).then((b) => b.toString('base64'));
 const css = `@font-face{font-family:"Lilita One";src:url(data:font/ttf;base64,${await font('LilitaOne-Regular.ttf')})}
 @font-face{font-family:"Montserrat";font-weight:700;src:url(data:font/ttf;base64,${await font('Montserrat-Bold.ttf')})}
