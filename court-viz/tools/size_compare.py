@@ -139,20 +139,23 @@ def plan_b(ox, oy, length=2 * L40, cl=21.0, units=None):
     rect(X(cx0), Y(cz0), cwid * S, cl * S, "none", GOLD, g)
     mid = Y(length / 2)
     line(X(cx0), mid, X(cx0 + cwid), mid, GOLD, g)
-    line(X(cx0), mid + 3, X(cx0 + cwid), mid + 3, RED, g)
-    short = cl < 18  # the middle option: smaller arcs and centre circle so they don't overlap
-    out.append(f'<circle cx="{X(span / 2):.1f}" cy="{mid:.1f}" r="{(1.2 if short else 1.8) * S:.1f}" fill="none" stroke="{GOLD}" stroke-width="{g}"/>')
+    # the middle option (Jamie, 8 Dec 2026): no red halfway line and no centre circle; the gold halfway line does both jobs
+    short = cl < 18
+    if not short:
+        line(X(cx0), mid + 3, X(cx0 + cwid), mid + 3, RED, g)
+    if not short:
+        out.append(f'<circle cx="{X(span / 2):.1f}" cy="{mid:.1f}" r="{(1.2 if short else 1.8) * S:.1f}" fill="none" stroke="{GOLD}" stroke-width="{g}"/>')
     # mini basketball at each end wall: key 4.0 x 5.0, free-throw circle, three-point arc, hoop under the high point
     for end in (0, 1):
         by = Y(cz0) if end == 0 else Y(cz0 + cl)
         d = 1 if end == 0 else -1
-        kw, kd = (3.6, 4.6) if short else (4.0, 5.0)
+        kw, kd = (3.6, 4.0) if short else (4.0, 5.0)
         ky = by if end == 0 else by - kd * S
         rect(X(span / 2 - kw / 2), ky, kw * S, kd * S, KEY, GOLD, g)
         ftc = by + d * kd * S
-        arc(X(span / 2), ftc, 1.8 * S, 0 if end == 0 else 180, 180 if end == 0 else 360, GOLD, g)
+        arc(X(span / 2), ftc, (1.5 if short else 1.8) * S, 0 if end == 0 else 180, 180 if end == 0 else 360, GOLD, g)
         rim = by + d * 1.2 * S
-        r3 = (4.5 if short else 5.5) * S
+        r3 = 5.5 * S  # same shape as the longer option: straight corner lines, then the arc, clear of the free-throw D
         corner = min((cwid / 2 - 0.9) * S, r3)  # a small arc meets its corner lines at the rim
         ang = math.degrees(math.acos(min(1, corner / r3)))
         # straight corners to where the arc meets them
@@ -232,8 +235,8 @@ def sheet_mid():
     for i, t in enumerate(notes):
         text(72, 690 + i * 30, "· " + t, 15, INK)
     ly = 1000
-    for i, (col, label) in enumerate([(GOLD, "Basketball"), (RED, "Dodgeball halfway"), (GREEN, "Pickleball / badminton"), (KEY, "Keys")]):
-        x = 60 + i * 230
+    for i, (col, label) in enumerate([(GOLD, "Basketball (halfway line also for dodgeball)"), (GREEN, "Pickleball / badminton"), (KEY, "Keys")]):
+        x = 60 + i * 380
         rect(x, ly - 12, 26, 12, col)
         text(x + 34, ly, label, 13, INK, 700)
     text(60, 1050, "Concept only: court markings illustrative, not to an official standard. All sizes to confirm with the canopy supplier and on site.", 12, MUTED)
