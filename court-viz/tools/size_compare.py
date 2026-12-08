@@ -153,7 +153,8 @@ def plan_b(ox, oy, length=2 * L40, cl=21.0, units=None):
         ky = by if end == 0 else by - kd * S
         rect(X(span / 2 - kw / 2), ky, kw * S, kd * S, KEY, GOLD, g)
         ftc = by + d * kd * S
-        arc(X(span / 2), ftc, (1.5 if short else 1.8) * S, 0 if end == 0 else 180, 180 if end == 0 else 360, GOLD, g)
+        if not short:  # the middle option has no free-throw D, like the current plan (Jamie, 8 Dec 2026)
+            arc(X(span / 2), ftc, 1.8 * S, 0 if end == 0 else 180, 180 if end == 0 else 360, GOLD, g)
         rim = by + d * 1.2 * S
         r3 = 5.5 * S  # same shape as the longer option: straight corner lines, then the arc, clear of the free-throw D
         corner = min((cwid / 2 - 0.9) * S, r3)  # a small arc meets its corner lines at the rim

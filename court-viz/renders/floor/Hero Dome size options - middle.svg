@@ -19,7 +19,6 @@
 <rect x="949.4" y="279.7" width="312.0" height="416.0" fill="none" stroke="#fba91a" stroke-width="2.5" />
 <line x1="949.4" y1="487.7" x2="1261.4" y2="487.7" stroke="#fba91a" stroke-width="2.5" />
 <rect x="1058.6" y="279.7" width="93.6" height="104.0" fill="#a7a9ac" stroke="#fba91a" stroke-width="2.5" />
-<path d="M1144.4,383.7 A39.0,39.0 0 0 1 1066.4,383.7" fill="none" stroke="#fba91a" stroke-width="2.5"/>
 <line x1="972.8" y1="279.7" x2="972.8" y2="364.5" stroke="#fba91a" stroke-width="2.5" />
 <line x1="1238.0" y1="279.7" x2="1238.0" y2="364.5" stroke="#fba91a" stroke-width="2.5" />
 <path d="M1238.0,364.5 A143.0,143.0 0 0 1 972.8,364.5" fill="none" stroke="#fba91a" stroke-width="2.5"/>
@@ -27,7 +26,6 @@
 <line x1="1082.0" y1="302.4" x2="1128.8" y2="302.4" stroke="#111827" stroke-width="4" />
 <circle cx="1105.4" cy="310.9" r="6.0" fill="none" stroke="#ea580c" stroke-width="2.5"/>
 <rect x="1058.6" y="591.7" width="93.6" height="104.0" fill="#a7a9ac" stroke="#fba91a" stroke-width="2.5" />
-<path d="M1066.4,591.7 A39.0,39.0 0 0 1 1144.4,591.7" fill="none" stroke="#fba91a" stroke-width="2.5"/>
 <line x1="972.8" y1="695.7" x2="972.8" y2="611.0" stroke="#fba91a" stroke-width="2.5" />
 <line x1="1238.0" y1="695.7" x2="1238.0" y2="611.0" stroke="#fba91a" stroke-width="2.5" />
 <path d="M972.8,611.0 A143.0,143.0 0 0 1 1238.0,611.0" fill="none" stroke="#fba91a" stroke-width="2.5"/>
