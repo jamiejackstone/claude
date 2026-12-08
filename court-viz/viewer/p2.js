@@ -36,7 +36,7 @@ export const FULL_STEPS = [
   [0, 'Day 1 · Containers craned in and set out to the canopy span', 'About ½ day'],
   [7.2, 'Days 1–2 · Canopy frames up and fabric pulled over', 'About 1½ days'],
   [18.0, 'Day 3 · End walls, roller door and fire exit', 'About 1 day'],
-  [24.0, 'Day 4 · Court floor laid under cover, out of storage', 'About 3 hours with a team of three'],
+  [24.0, 'Day 4 · Court floor laid under cover, out of storage', 'About 4 hours with a team of three'],
   [37.4, 'Days 4–5 · Fit-out: lights, boards, reception, kit stored', 'About 1½ days'],
   [40.6, 'Ready · Hoops out of storage', 'Hoops, nets and balls live in the containers'],
 ];
@@ -73,10 +73,12 @@ function cameraPath(keys) {
 }
 
 export const phase2 = (ctx) => makePhase2(ctx, {});
-export const coveredOnly = (ctx) => makePhase2(ctx, { mainHoop: 'microArena', fullBuild: true, layout: 'reception', markings: { multi: true, keyFill: '#6e7276' }, sports: true, name: 'HERO DOME', roofs: '#14264e', insideToggle: true, span: 17, arena: true });
+// the Hero Dome is the medium size from 8 Dec 2026: 14 x 18.3 m, a hoop at each end, two stores and four
+// seating, viewing and reception containers (Jamie)
+export const coveredOnly = (ctx) => makePhase2(ctx, { mainHoop: 'microArena', fullBuild: true, layout: 'reception', markings: { multi: true, keyFill: '#6e7276' }, sports: true, name: 'HERO DOME', roofs: '#14264e', insideToggle: true, size: 'mid', arena: true });
 // the same arena, basketball-led: Hoop Heroes boards, the 3x3 hoop and basketball kit, no sport switch, but the
 // pickleball and dodgeball lines stay on the floor (Jamie, 4 Nov 2026)
-export const coveredBball = (ctx) => makePhase2(ctx, { mainHoop: 'microArena', fullBuild: true, layout: 'reception', markings: { multi: true, keyFill: '#6e7276' }, name: 'HERO DOME', roofs: '#14264e', insideToggle: true, span: 17, arena: true, bballOnly: true });
+export const coveredBball = (ctx) => makePhase2(ctx, { mainHoop: 'microArena', fullBuild: true, layout: 'reception', markings: { multi: true, keyFill: '#6e7276' }, name: 'HERO DOME', roofs: '#14264e', insideToggle: true, size: 'mid', arena: true, bballOnly: true });
 
 // what each sport sets out: mini hoops (1 out), nets, dodgeballs, and how far the main hoop is lowered
 const KIT = {
@@ -92,8 +94,8 @@ const PLACES = { outside: '1', courtside: '2', reception: 'rec' };
 const isInside = (p) => Math.abs(p.x) < HUB.x1 + HUB.cw && p.z > HUB.z0 && p.z < HUB.z1 && p.y < archY(Math.min(Math.abs(p.x), HUB.x1));
 const easeInOut = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
 
-async function makePhase2({ renderer, persp, ortho, controls, setFov, orthoFrame, ui, caption }, { mainHoop, fullBuild = false, layout, markings, runoff, sports = false, name, roofs, insideToggle = false, pads = false, span = 0, arena = false, bballOnly = false }) {
-  const hub = await createPhase2(renderer, { logoUrl: 'assets/logo.png', mainHoop, fullBuild, layout, markings, runoff, name, roofs, pads, span, arena, bballOnly });
+async function makePhase2({ renderer, persp, ortho, controls, setFov, orthoFrame, ui, caption }, { mainHoop, fullBuild = false, layout, markings, runoff, sports = false, name, roofs, insideToggle = false, pads = false, span = 0, arena = false, bballOnly = false, size = '' }) {
+  const hub = await createPhase2(renderer, { size, logoUrl: 'assets/logo.png', mainHoop, fullBuild, layout, markings, runoff, name, roofs, pads, span, arena, bballOnly });
   // 'HEROES ARENA' -> 'Heroes Arena' for captions
   const title = (name ?? 'HOOP HUB').toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
   let sport = 'basketball';
@@ -138,8 +140,10 @@ async function makePhase2({ renderer, persp, ortho, controls, setFov, orthoFrame
     const pts = [p0];
     if (isInside(p0) !== isInside(p1)) {
       const out = isInside(p0) ? p1 : p0;
-      const near = new THREE.Vector3(THREE.MathUtils.clamp(out.x * 0.15, -1.5, 1.5), 2.3, HUB.z1 + 3.5);
-      const inner = new THREE.Vector3(0, 2.1, HUB.z1 - 2.5);
+      // through the roller door, wherever it sits in the end wall
+      const rx = HUB.roller.x ?? 0;
+      const near = new THREE.Vector3(rx + THREE.MathUtils.clamp(out.x * 0.15, -1.5, 1.5) * (rx ? 0.3 : 1), 2.1, HUB.z1 + 3.5);
+      const inner = new THREE.Vector3(rx, 2.0, HUB.z1 - 2.5);
       pts.push(...(isInside(p0) ? [inner, near] : [near, inner]));
     }
     pts.push(p1);

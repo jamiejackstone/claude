@@ -43,7 +43,7 @@ export const HUB = {
 };
 // wall pads on the containers' court sides: about the bottom half, 1.2 m panels, 5 cm foam
 const PAD = { h: 1.3, w: 1.2, t: 0.05, lift: 0.04 };
-const RISE = HUB.crown - HUB.ch;
+let RISE = HUB.crown - HUB.ch;
 const W_IN = DIM.W / 2 - 0.02; // centre of the gold boundary line across the court
 let HALF = (HUB.x1 - HUB.x0) / 2; // half the clear span; setSpan() narrows it before a build
 // inside face of the arch: an elliptical profile springing near-vertical off the container roofs
@@ -55,6 +55,8 @@ function setSpan(span) {
   HUB.x0 = -span / 2;
   HUB.x1 = span / 2;
   HALF = span / 2;
+  // the public entrance keeps its place in the reception's front end
+  HUB.entranceDoor = { x0: -(HALF + HUB.cw) + 0.74, x1: -(HALF + HUB.cw) + 1.64 };
 }
 // Slide the whole hub along the court (negative = towards the main hoop end), so one end gets more run-off.
 // Mutates HUB in place once, before the scene is built; the court and its markings stay put.
@@ -69,8 +71,36 @@ function shiftHub(dz) {
   }
   HUB.lights.z = HUB.lights.z.map((z) => z + dz);
 }
+// The medium Hero Dome (Jamie, 8 Dec 2026): a 14 m span over three 20 ft containers a side, 18.29 m long, with
+// a 12 x 16 m court along the length and a hoop at each end wall under the crown. The entrance end stays at
+// z 11.095 (so the 40 ft reception keeps its place) and the hall grows back from it. Two storage containers
+// only; the other four are reception, seating and viewing. Crown height assumed at 6.8 m until Zappshelter
+// confirm it for this span.
+export const L20 = 6.096;
+let MID = false;
+function setMid() {
+  if (HUB.mid) return;
+  HUB.mid = true;
+  MID = true;
+  HUB.crown = 6.8;
+  RISE = HUB.crown - HUB.ch;
+  HUB.z0 = HUB.z1 - 3 * L20;
+  LEN = HUB.z1 - HUB.z0;
+  const gap = 0.04;
+  HUB.backL = { z0: HUB.z0, z1: HUB.z0 + L20 - gap / 2 }; // left, back: seating and viewing
+  HUB.hhStore = { z0: HUB.z0, z1: HUB.z0 + L20 - gap / 2 }; // right, back: storage 1
+  HUB.viewR = { z0: HUB.z0 + L20 + gap / 2, z1: HUB.z0 + 2 * L20 - gap / 2 }; // right, middle: seating and viewing
+  HUB.schoolStore = { z0: HUB.z0 + 2 * L20 + gap / 2, z1: HUB.z1 }; // right, entrance end: storage 2
+  HUB.reception = { z0: HUB.z0 + L20 + gap / 2, z1: HUB.z1 };
+  HUB.court = { w: 12, l: 16, z0: (HUB.z0 + HUB.z1) / 2 - 8, z1: (HUB.z0 + HUB.z1) / 2 + 8, rimIn: 1.2 };
+  HUB.roller = { w: 3.0, h: 3.0, x: 4.3 }; // in the corner of the entrance end, clear of the hoop
+  HUB.navyTo = 5.9;
+  HUB.plainNavyTo = 6.0;
+  HUB.storageBenches = [];
+  HUB.lights = { x: [-4.5, -1.5, 1.5, 4.5], z: [0, 1, 2, 3, 4].map((i) => HUB.z0 + 1.6 + (i * (LEN - 3.2)) / 4) };
+}
 export const archY = (x, inset = 0) => HUB.ch + (RISE - inset) * Math.sqrt(Math.max(0, 1 - (x / (HALF - inset)) ** 2));
-const LEN = HUB.z1 - HUB.z0;
+let LEN = HUB.z1 - HUB.z0;
 
 const box = (w, h, d, mat, x, y, z) => {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
@@ -267,6 +297,108 @@ function runoffTexture() {
   return tex(c);
 }
 
+// the medium dome's whole floor in one texture, to the floor markings plan (8 Dec 2026): run-off, a 12 x 16 m
+// court with a gold boundary and halfway line, keys 3.6 x 4.0 m with a free-throw D, three-point lines with
+// straight corners 0.9 m in and a 5.5 m arc from a rim 1.2 m inside each baseline, and three children's
+// pickleball / badminton courts in green, nets down the middle. No centre circle, no red line.
+function midFloorTexture() {
+  const s = 120;
+  const W = 2 * HALF;
+  const c = canvas(Math.round(W * s), Math.round(LEN * s));
+  const g = c.getContext('2d');
+  const X = (x) => (x + HALF) * s;
+  const Z = (z) => (z - HUB.z0) * s;
+  const { w: cw, l: cl, z0: cz0, z1: cz1, rimIn } = HUB.court;
+  g.fillStyle = '#7d8186';
+  g.fillRect(0, 0, c.width, c.height);
+  g.fillStyle = COL.court;
+  g.fillRect(X(-cw / 2), Z(cz0), cw * s, cl * s);
+  // panel seams
+  g.strokeStyle = 'rgba(0, 0, 0, 0.13)';
+  g.lineWidth = 2;
+  for (let x = -cw / 2; x <= HALF; x += cw / 10) {
+    for (const xx of [x, -x]) {
+      g.beginPath();
+      g.moveTo(X(xx), 0);
+      g.lineTo(X(xx), c.height);
+      g.stroke();
+    }
+  }
+  for (let z = cz0; z <= HUB.z1; z += 2) {
+    for (const zz of [z, cz0 - (z - cz0)]) {
+      g.beginPath();
+      g.moveTo(0, Z(zz));
+      g.lineTo(c.width, Z(zz));
+      g.stroke();
+    }
+  }
+  const lw = 0.05 * s;
+  const gold = COL.gold;
+  // racket courts first, so the basketball lines sit on top
+  g.strokeStyle = '#9bd13b';
+  g.lineWidth = 0.04 * s;
+  for (let i = 1; i < 3; i++) {
+    g.beginPath();
+    g.moveTo(X(-cw / 2), Z(cz0 + (i * cl) / 3));
+    g.lineTo(X(cw / 2), Z(cz0 + (i * cl) / 3));
+    g.stroke();
+  }
+  for (const x of [-1.8, 1.8]) {
+    g.beginPath();
+    g.moveTo(X(x), Z(cz0));
+    g.lineTo(X(x), Z(cz1));
+    g.stroke();
+  }
+  g.strokeStyle = 'rgba(229, 231, 235, 0.85)';
+  g.lineWidth = 0.035 * s;
+  g.setLineDash([0.25 * s, 0.17 * s]);
+  g.beginPath();
+  g.moveTo(X(0), Z(cz0));
+  g.lineTo(X(0), Z(cz1));
+  g.stroke();
+  g.setLineDash([]);
+  g.strokeStyle = gold;
+  g.lineWidth = lw;
+  for (const [base, d] of [
+    [cz0, 1],
+    [cz1, -1],
+  ]) {
+    // key, filled light grey
+    const kw = 3.6;
+    const kd = 4.0;
+    g.fillStyle = COL.key;
+    g.fillRect(X(-kw / 2), Z(Math.min(base, base + d * kd)), kw * s, kd * s);
+    g.strokeRect(X(-kw / 2), Z(Math.min(base, base + d * kd)), kw * s, kd * s);
+    // free-throw D, as wide as the key
+    g.beginPath();
+    g.arc(X(0), Z(base + d * kd), (kw / 2) * s, d > 0 ? 0 : Math.PI, d > 0 ? Math.PI : 2 * Math.PI);
+    g.stroke();
+    // three-point line
+    const rim = base + d * rimIn;
+    const r3 = 5.5;
+    const corner = cw / 2 - 0.9;
+    const a = Math.acos(corner / r3);
+    const meet = rim + d * r3 * Math.sin(a);
+    for (const sx of [-1, 1]) {
+      g.beginPath();
+      g.moveTo(X(sx * corner), Z(base));
+      g.lineTo(X(sx * corner), Z(meet));
+      g.stroke();
+    }
+    g.beginPath();
+    if (d > 0) g.arc(X(0), Z(rim), r3 * s, a, Math.PI - a);
+    else g.arc(X(0), Z(rim), r3 * s, Math.PI + a, 2 * Math.PI - a);
+    g.stroke();
+  }
+  // halfway line and boundary
+  g.beginPath();
+  g.moveTo(X(-cw / 2), Z((cz0 + cz1) / 2));
+  g.lineTo(X(cw / 2), Z((cz0 + cz1) / 2));
+  g.stroke();
+  g.strokeRect(X(-cw / 2) + lw / 2, Z(cz0) + lw / 2, cw * s - lw, cl * s - lw);
+  return tex(c, { aniso: 16 });
+}
+
 function archGeometry() {
   // fabric skin: a thin elliptical band extruded along the hub
   const t = 0.04;
@@ -323,27 +455,32 @@ function endWallTexture(kind, art, name = 'HOOP HUB', plain = false) {
   g.fillStyle = '#f4f5f6';
   g.fillRect(0, 0, c.width, c.height);
   // the arena look raises the navy so the name sits on it with room above the roller door
-  const navyTo = plain ? 6.8 : HUB.navyTo;
+  const navyTo = plain ? (HUB.plainNavyTo ?? 6.8) : HUB.navyTo;
   g.fillStyle = COL.navy;
   g.fillRect(0, (H - navyTo) * s, c.width, navyTo * s);
   // arena look: arena boards run along the bottom inside, so the inner walls lose the stripe and the logos;
   // the only sign is the name, over the door outside and above the main hoop inside
   if (!(plain && kind.endsWith('-in'))) stripe(g, s, W, H, COL.gold);
   if (plain) {
-    if (kind === 'entrance-out') {
+    if (kind === 'entrance-out' && MID) {
+      drawText(g, s, H, name, X(0), 5.2, 0.85, COL.gold, 5.4);
+      drawText(g, s, H, 'YOUR HOME COURT', X(0), 4.55, 0.28, '#ffffff', 3.6);
+    } else if (kind === 'entrance-out') {
       drawText(g, s, H, name, X(0), 6.05, 1.0, COL.gold, 6.4);
       drawText(g, s, H, 'YOUR HOME COURT', X(0), 5.32, 0.32, '#ffffff', 4);
     }
     if (kind === 'slam-in') {
       // the back wall: the name big, with the three sport colours as a bar beneath it, in the boards' order
       // (Jamie, 29 Oct 2026)
-      drawText(g, s, H, name, X(0), 5.65, 1.1, '#ffffff', 8);
+      // medium dome: lower and smaller, above the hoop's board, under the lower crown
+      const [ny, nh, nw, by, sy, sh] = MID ? [5.15, 0.85, 6.0, 4.6, 4.28, 0.3] : [5.65, 1.1, 8, 4.86, 4.32, 0.38];
+      drawText(g, s, H, name, X(0), ny, nh, '#ffffff', nw);
       const tw = g.measureText(name).width / s;
       family().forEach((col, i) => {
         g.fillStyle = col;
-        g.fillRect((X(-tw / 2) + (i * tw) / 3) * s, (H - 4.86) * s, (tw / 3) * s, 0.14 * s);
+        g.fillRect((X(-tw / 2) + (i * tw) / 3) * s, (H - by) * s, (tw / 3) * s, 0.12 * s);
       });
-      drawText(g, s, H, 'YOUR HOME COURT', X(0), 4.32, 0.38, '#ffffff', tw); // the strap line under the bar
+      drawText(g, s, H, 'YOUR HOME COURT', X(0), sy, sh, '#ffffff', tw); // the strap line under the bar
     }
   } else if (kind === 'entrance-out') {
     // HOOP HUB above the door, a logo either side
@@ -428,7 +565,7 @@ function exitDoor(w, h) {
 class Unit {
   // a container along z, its court-facing side at x = face; side = -1 on the left row, +1 on the right
   // color paints the court side and the roof (what shows from inside and from above); shell paints the outside
-  constructor({ z0, z1, side, color, shell = color, roof = color, glazed = false, door = null, brand = {}, kit = ['balls', 'balls'] }) {
+  constructor({ z0, z1, side, color, shell = color, roof = color, glazed = false, viewing = false, door = null, brand = {}, kit = ['balls', 'balls'] }) {
     const { cw, ch } = HUB;
     this.group = new THREE.Group();
     const len = z1 - z0;
@@ -465,7 +602,8 @@ class Unit {
       g.add(box(0.16, 0.16, len, frame, x, ch - 0.08, cz));
       g.add(box(0.16, 0.16, len, frame, x, 0.08, cz));
     }
-    if (glazed) this.glaze(z0, z1, faceX, side, brand.art ?? {}, brand.welcome);
+    if (viewing) this.viewing(z0, z1, faceX, side);
+    else if (glazed) this.glaze(z0, z1, faceX, side, brand.art ?? {}, brand.welcome);
     else {
       // court side: ribbed steel with one roller shutter at the corner end, rolling up inside
       const [da, db] = door;
@@ -544,6 +682,93 @@ class Unit {
     this.curtain.position.y = y0 + h - vis / 2;
     this.slats.repeat.y = vis / 1.1;
     this.curtain.visible = open < 0.999;
+  }
+
+  viewing(z0, z1, faceX, side) {
+    // seating and viewing (medium dome, Jamie, 8 Dec 2026): a low sill and glass the length of the court side,
+    // a glazed door in the middle, and two rows of seats, the back row raised, looking out over the court
+    const g = this.group;
+    const { ch, cw } = HUB;
+    const glass = new THREE.MeshPhysicalMaterial({ color: '#cfe8f5', roughness: 0.05, metalness: 0, transparent: true, opacity: 0.2, envMapIntensity: 1.4, side: THREE.DoubleSide, depthWrite: false });
+    const alu = std('#2b2f35', { roughness: 0.4, metalness: 0.6 });
+    const sill = 0.62;
+    const mid = (z0 + z1) / 2;
+    const d0 = mid - 0.5;
+    const d1 = mid + 0.5;
+    const court = side > 0 ? '-x' : '+x';
+    const pane = (a, b, y0, y1) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(b - a, y1 - y0), glass);
+      m.rotation.y = Math.PI / 2;
+      m.position.set(faceX, (y0 + y1) / 2, (a + b) / 2);
+      g.add(m);
+    };
+    for (const [a, b] of [
+      [z0 + 0.16, d0 - 0.04],
+      [d1 + 0.04, z1 - 0.16],
+    ]) {
+      g.add(box(0.04, sill - 0.12, b - a, std(COL.navy, { roughness: 0.6, metalness: 0.15 }), faceX + side * 0.02, (sill + 0.12) / 2, (a + b) / 2));
+      const p = facePanel(b - a, sill - 0.16, COL.navy, (cg, s2, w, h) => stripe(cg, s2, w, h + 0.16, COL.gold));
+      g.add(place(p, court, faceX - side * 0.004, (sill + 0.16) / 2, (a + b) / 2));
+    }
+    const y1 = ch - 0.16;
+    const cuts = [z0 + 0.16];
+    for (let z = z0 + 1.45; z < d0 - 0.3; z += 1.3) cuts.push(z);
+    cuts.push(d0, d1);
+    for (let z = d1 + 1.3; z < z1 - 0.4; z += 1.3) cuts.push(z);
+    cuts.push(z1 - 0.16);
+    for (let i = 0; i < cuts.length - 1; i++) if (cuts[i] !== d0) pane(cuts[i], cuts[i + 1], sill, y1);
+    for (const z of cuts) g.add(box(0.08, y1 - sill, 0.06, alu, faceX, (y1 + sill) / 2, z));
+    g.add(box(0.14, 0.05, z1 - z0 - 0.32, alu, faceX, sill, mid));
+    pane(d0 + 0.04, d1 - 0.04, 0.2, 2.2);
+    pane(d0 + 0.04, d1 - 0.04, 2.28, y1);
+    g.add(box(0.08, 0.07, d1 - d0, alu, faceX, 2.24, mid));
+    g.add(box(0.06, 0.9, 0.03, std('#c9ccd0', { metalness: 0.9, roughness: 0.25 }), faceX - side * 0.05, 1.05, d1 - 0.14));
+    // inside: pale walls, a light floor, a ceiling with panel lights
+    const inner = std('#f1eee8', { roughness: 0.9 });
+    const cx = side * (HALF + cw / 2);
+    const outerX = side * (HALF + cw);
+    g.add(box(cw - 0.1, 0.02, z1 - z0 - 0.1, std('#d9d4ca', { roughness: 0.7 }), cx, 0.13, mid));
+    g.add(box(0.02, ch - 0.3, z1 - z0 - 0.1, inner, outerX - side * 0.06, ch / 2, mid));
+    const ceil = new THREE.Mesh(new THREE.PlaneGeometry(cw - 0.1, z1 - z0 - 0.1), inner);
+    ceil.rotation.x = Math.PI / 2;
+    ceil.position.set(cx, ch - 0.07, mid);
+    g.add(ceil);
+    this.ceil = ceil;
+    // back row on a 0.3 m step along the outer wall
+    const stepD = 1.05;
+    const stepX = outerX - side * (0.06 + stepD / 2);
+    g.add(box(stepD, 0.3, z1 - z0 - 0.2, std('#c8c2b6', { roughness: 0.8 }), stepX, 0.29, mid));
+    g.add(box(0.02, 0.06, z1 - z0 - 0.2, std(COL.gold, { roughness: 0.5 }), stepX - side * (stepD / 2 - 0.01), 0.41, mid));
+    const legMat = std('#2a2d31', { metalness: 0.6 });
+    const cols = BBALL ? [COL.gold, COL.navy] : family();
+    let k = 0;
+    // stadium-style seats facing the court; dir points from the seat back towards the glass
+    const seat = (x, y, z) => {
+      const m = std(cols[k++ % cols.length], { roughness: 0.55 });
+      g.add(box(0.44, 0.06, 0.44, m, x, y + 0.42, z));
+      g.add(box(0.06, 0.42, 0.44, m, x + side * 0.22, y + 0.66, z));
+      g.add(box(0.36, 0.4, 0.04, legMat, x, y + 0.2, z));
+    };
+    const pitch = 0.52;
+    const rowA = faceX + side * 0.75; // front row, at floor level, clear of the door's swing
+    const rowB = stepX + side * 0.05; // back row, on the step
+    for (let z = z0 + 0.5; z <= z1 - 0.4; z += pitch) {
+      if (Math.abs(z - mid) > 0.85) seat(rowA, 0.14, z);
+      seat(rowB, 0.44, z);
+    }
+    for (const z of [z0 + 1.3, mid, z1 - 1.3]) {
+      const l = new THREE.PointLight('#fff1dc', 2.0, 5, 1.5);
+      l.position.set(cx, ch - 0.3, z);
+      g.add(l);
+      const panel = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.6), new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#fff4e3', emissiveIntensity: 1.2 }));
+      panel.rotation.x = Math.PI / 2;
+      panel.position.set(cx, ch - 0.075, z);
+      g.add(panel);
+    }
+    // level threshold to the court
+    const tr = box(0.5, 0.03, 1.2, std('#2b2f35', { roughness: 0.6, metalness: 0.4 }), faceX - side * 0.25, 0.06, mid);
+    tr.rotation.z = side * Math.atan(0.12 / 0.5);
+    g.add(tr);
   }
 
   glaze(z0, z1, faceX, side, art, welcome = null) {
@@ -1096,13 +1321,17 @@ export const FULL_BUILD = {
 // runoff: the run-off tile colour
 // name: the name on the building ('HEROES ARENA' for the Covered Concept); roofs: one colour for every container
 // roof, or each container's own colour when unset
-export async function createPhase2(renderer, { logoUrl = 'assets/logo.png', markings = {}, mainHoop = 'megaSlam', fullBuild = false, layout = 'reception', runoff: runoffColor = HUB.runoff, name = 'HOOP HUB', roofs = null, shift = 0, pads = false, span = 0, arena = false, bballOnly = false } = {}) {
+export async function createPhase2(renderer, { size = '', logoUrl = 'assets/logo.png', markings = {}, mainHoop = 'megaSlam', fullBuild = false, layout = 'reception', runoff: runoffColor = HUB.runoff, name = 'HOOP HUB', roofs = null, shift = 0, pads = false, span = 0, arena = false, bballOnly = false } = {}) {
   BBALL = bballOnly;
+  if (size === 'mid') {
+    setMid();
+    span ||= 14;
+  }
   setSpan(span);
   shiftHub(shift);
   // the arena's fire exit sits in the corner, leaving the back wall clear for the boards under the name
   // (Jamie, 29 Oct 2026)
-  if (arena && !HUB.fe1.corner) HUB.fe1 = { x0: HALF - 1.4, x1: HALF - 0.4, h: 2.1, corner: true };
+  if (arena && !HUB.fe1.corner) HUB.fe1 = MID ? { x0: -HALF + 0.4, x1: -HALF + 1.4, h: 2.1, corner: true } : { x0: HALF - 1.4, x1: HALF - 0.4, h: 2.1, corner: true };
   const storage = layout === 'storage';
   RectAreaLightUniformsLib.init();
   const art = {};
@@ -1164,7 +1393,14 @@ export async function createPhase2(renderer, { logoUrl = 'assets/logo.png', mark
   scene.add(glow);
 
   scene.add(buildSurroundings());
-  const court = buildCourt(art.logo, renderer, markings);
+  let court;
+  if (MID) {
+    court = new THREE.Mesh(new THREE.PlaneGeometry(2 * HALF, LEN), std('#ffffff', { map: midFloorTexture(), roughness: 0.86 }));
+    court.rotation.x = -Math.PI / 2;
+    court.position.set(0, 0.014, (HUB.z0 + HUB.z1) / 2);
+    court.receiveShadow = true;
+    court.userData = { panels: [], border: court };
+  } else court = buildCourt(art.logo, renderer, markings);
   scene.add(court);
 
   // run-off tiles out to the container faces and end walls
@@ -1175,7 +1411,8 @@ export async function createPhase2(renderer, { logoUrl = 'assets/logo.png', mark
   scene.add(runoff);
   // the full installation lays the run-off as panels too, on the court's grid, out from the Mega Slam end
   const floorPanels = [];
-  if (fullBuild) {
+  if (MID) runoff.visible = false;
+  else if (fullBuild) {
     runoff.visible = false;
     const top = std(runoffColor, { roughness: 0.86 });
     const side = std(COL.border, { roughness: 0.9 });
@@ -1200,8 +1437,20 @@ export async function createPhase2(renderer, { logoUrl = 'assets/logo.png', mark
     floorPanels.sort((a, b) => a.userData.home.z - b.userData.home.z || b.userData.home.x - a.userData.home.x);
   }
   // main hoop: the in-ground Mega Slam, or the portable MicroArena in the covered-only version
-  const megaSlam = mainHoop === 'microArena' ? new MicroArena(art.roundNavy, HUB.shift ? HUB.z0 + 0.03 : undefined) : new MegaSlam(art.roundNavy);
+  const megaSlam = MID ? new MicroArena(art.roundNavy, HUB.z0 + 0.025) : mainHoop === 'microArena' ? new MicroArena(art.roundNavy, HUB.shift ? HUB.z0 + 0.03 : undefined) : new MegaSlam(art.roundNavy);
   scene.add(megaSlam.group);
+  // medium dome: a hoop against each end wall, the rim 1.2 m inside the baseline; the far one is built as if at
+  // the back wall and turned round
+  let hoop2 = null;
+  if (MID) {
+    const rimOff = 0.151 + 0.2286;
+    megaSlam.face = HUB.court.z0 + HUB.court.rimIn - rimOff;
+    hoop2 = new MicroArena(art.roundNavy, -HUB.z1 + 0.025);
+    hoop2.face = -(HUB.court.z1 - HUB.court.rimIn) - rimOff;
+    hoop2.group.rotation.y = Math.PI;
+    scene.add(hoop2.group);
+  }
+  const mains = hoop2 ? [megaSlam, hoop2] : [megaSlam];
   let padLogoTex = null;
   if (art.logo) {
     const c = canvas(600, 290);
@@ -1314,6 +1563,13 @@ export async function createPhase2(renderer, { logoUrl = 'assets/logo.png', mark
           leftGold: storeUnit(-1, true, { ...brand.c3, endFront: qrPanel }, ['rackets', 'rackets']),
         }
       : { reception: new Unit({ ...HUB.reception, side: -1, color: COL.navy, glazed: true, brand: brand.reception }) }),
+    // medium dome: seating and viewing at the back on the left and in the middle on the right
+    ...(MID
+      ? {
+          viewL: new Unit({ ...HUB.backL, side: -1, color: COL.navy, roof: roofs ?? COL.navy, viewing: true, brand: { ...brand.c2, court: undefined } }),
+          viewR: new Unit({ ...HUB.viewR, side: 1, color: COL.navy, roof: roofs ?? COL.navy, viewing: true, brand: { ...brand.c2, court: undefined } }),
+        }
+      : {}),
     // with the reception on the left, the right-hand stores hold the other sports' kit too
     hhStore: storeUnit(1, false, brand.c2, arena && !storage ? (BBALL ? ['balls', 'balls'] : ['balls', 'dodgeball']) : undefined),
     schoolStore: storeUnit(1, true, brand.c3, arena && !storage ? (BBALL ? ['wheelchairs', 'balls'] : ['wheelchairs', 'rackets']) : undefined),
@@ -1362,7 +1618,11 @@ export async function createPhase2(renderer, { logoUrl = 'assets/logo.png', mark
   if (storage) {
     label('STORAGE 3', -lx, (HUB.hhStore.z0 + HUB.hhStore.z1) / 2, ...navyTag);
     label('STORAGE 4', -lx, (HUB.schoolStore.z0 + HUB.schoolStore.z1) / 2, ...goldTag);
-  } else label('RECEPTION & VIEWING AREA', -lx, (HUB.reception.z0 + HUB.reception.z1) / 2, 'rgba(20, 38, 78, 0.88)', '#ffffff');
+  } else label(MID ? 'RECEPTION, WC & VIEWING' : 'RECEPTION & VIEWING AREA', -lx, (HUB.reception.z0 + HUB.reception.z1) / 2, 'rgba(20, 38, 78, 0.88)', '#ffffff');
+  if (MID) {
+    label('SEATING & VIEWING', -lx, (HUB.backL.z0 + HUB.backL.z1) / 2, 'rgba(20, 38, 78, 0.88)', '#ffffff');
+    label('SEATING & VIEWING', lx, (HUB.viewR.z0 + HUB.viewR.z1) / 2, 'rgba(20, 38, 78, 0.88)', '#ffffff');
+  }
   label('STORAGE 1', lx, (HUB.hhStore.z0 + HUB.hhStore.z1) / 2, ...navyTag);
   label('STORAGE 2', lx, (HUB.schoolStore.z0 + HUB.schoolStore.z1) / 2, ...goldTag);
   scene.add(labels);
@@ -1409,7 +1669,8 @@ export async function createPhase2(renderer, { logoUrl = 'assets/logo.png', mark
     return m;
   };
   const { w: rw, h: rh } = HUB.roller;
-  const rollerNotch = [-rw / 2, rw / 2, rh];
+  const rx = HUB.roller.x ?? 0;
+  const rollerNotch = [rx - rw / 2, rx + rw / 2, rh];
   const tEntranceOut = endWallTexture('entrance-out', art, name, arena);
   const tEntranceIn = endWallTexture('entrance-in', art, name, arena);
   const tSlamIn = endWallTexture('slam-in', art, name, arena);
@@ -1420,7 +1681,7 @@ export async function createPhase2(renderer, { logoUrl = 'assets/logo.png', mark
   enclosure.add(walls);
 
   const roller = new RollerDoor();
-  roller.group.position.z = HUB.z1;
+  roller.group.position.set(rx, 0, HUB.z1);
   enclosure.add(roller.group);
 
   const fe1 = exitDoor(HUB.fe1.x1 - HUB.fe1.x0, HUB.fe1.h);
@@ -1492,7 +1753,11 @@ export async function createPhase2(renderer, { logoUrl = 'assets/logo.png', mark
     const gap = 0.6;
     const bw = (-2 * s0 - 2 * gap) / 3;
     // basketball only: Hoop Heroes boards either side of the 3x3 hoop, which stands in the middle (Jamie, 4 Nov 2026)
-    if (BBALL) [0, 2].forEach((i) => board(bw, s0 + bw / 2 + i * (bw + gap), HUB.z0 + 0.05, 0, 'hh'));
+    if (MID) {
+      // medium dome: a board either side of the hoop, clear of the fire exit in the left corner
+      const mw = 4.2;
+      [-1, 1].forEach((sx, i) => board(mw, sx * (1.0 + mw / 2), HUB.z0 + 0.05, 0, BBALL ? 'hh' : ['pickle', 'dodge'][i]));
+    } else if (BBALL) [0, 2].forEach((i) => board(bw, s0 + bw / 2 + i * (bw + gap), HUB.z0 + 0.05, 0, 'hh'));
     else ['hoop', 'pickle', 'dodge'].forEach((kind, i) => board(bw, s0 + bw / 2 + i * (bw + gap), HUB.z0 + 0.05, 0, kind));
     enclosure.add(boards);
   }
@@ -1516,13 +1781,35 @@ export async function createPhase2(renderer, { logoUrl = 'assets/logo.png', mark
     const postMat = std('#22252a', { roughness: 0.4, metalness: 0.6 });
     const tape = std('#ffffff', { roughness: 0.6 });
     const edges = [-(W_IN), -2.6, 2.6, W_IN];
+    if (MID) {
+      // medium dome: three nets end to end down the middle of the court, one per racket court
+      const { z0: a0, l } = HUB.court;
+      const zs = [0, 1, 2, 3].map((i) => a0 + 0.02 + (i * (l - 0.04)) / 3);
+      for (const z of zs) {
+        nets.add(box(0.05, 0.95, 0.05, postMat, 0, 0.5, z));
+        const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.22, 0.05, 20), postMat);
+        foot.position.set(0, 0.04, z);
+        nets.add(foot);
+      }
+      for (let i = 0; i < 3; i++) {
+        const a = zs[i] + 0.03;
+        const b = zs[i + 1] - 0.03;
+        const t = tex(c, { repeat: [(b - a) / 0.05, 0.72 / 0.05] });
+        const mesh = new THREE.Mesh(new THREE.PlaneGeometry(b - a, 0.72), new THREE.MeshStandardMaterial({ color: '#15171a', alphaMap: t, transparent: true, depthWrite: false, side: THREE.DoubleSide, roughness: 1 }));
+        mesh.rotation.y = Math.PI / 2;
+        mesh.position.set(0, 0.55, (a + b) / 2);
+        nets.add(mesh);
+        nets.add(box(0.012, 0.05, b - a, tape, 0, 0.9, (a + b) / 2));
+      }
+      edges.length = 0;
+    }
     for (const x of edges) {
       nets.add(box(0.05, 0.95, 0.05, postMat, x, 0.5, 5.0));
       const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.22, 0.05, 20), postMat);
       foot.position.set(x, 0.04, 5.0);
       nets.add(foot);
     }
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < edges.length - 1; i++) {
       const a = edges[i] + 0.03;
       const b = edges[i + 1] - 0.03;
       const t = tex(c, { repeat: [(b - a) / 0.05, 0.72 / 0.05] });
@@ -1539,7 +1826,9 @@ export async function createPhase2(renderer, { logoUrl = 'assets/logo.png', mark
   const balls = BALL_COLS.map((col, i) => {
     const m = new THREE.Mesh(new THREE.SphereGeometry(0.1, 20, 14), std(col, { roughness: 0.85 }));
     m.castShadow = true;
-    m.userData.z = 1.4 + i * 1.44;
+    // on the halfway line: along the court in the hub, across it in the medium dome
+    if (MID) Object.assign(m.userData, { x: -4.5 + i * 1.8, z: (HUB.court.z0 + HUB.court.z1) / 2 });
+    else Object.assign(m.userData, { x: 0, z: 1.4 + i * 1.44 });
     scene.add(m);
     return m;
   });
@@ -1620,7 +1909,8 @@ export async function createPhase2(renderer, { logoUrl = 'assets/logo.png', mark
     return u * u * (3 - 2 * u);
   };
   const land = (u) => 1 - Math.pow(1 - THREE.MathUtils.clamp(u, 0, 1), 3);
-  const unitList = storage ? [units.leftNavy, units.leftGold, units.hhStore, units.schoolStore] : [units.reception, units.hhStore, units.schoolStore];
+  const unitList = storage ? [units.leftNavy, units.leftGold, units.hhStore, units.schoolStore] : MID ? [units.viewL, units.reception, units.hhStore, units.viewR, units.schoolStore] : [units.reception, units.hhStore, units.schoolStore];
+  if (MID) for (const Bx of [BUILD, FULL_BUILD]) Bx.units = [0.6, 1.6, 2.6, 3.6, 4.6];
   const leftStores = storage ? [units.leftNavy, units.leftGold] : [];
   const tmp = new THREE.Vector3();
   const curve = (pts) => new THREE.CatmullRomCurve3(pts.map(([x, z]) => new THREE.Vector3(x, 0, z)), false, 'centripetal');
@@ -1705,6 +1995,12 @@ export async function createPhase2(renderer, { logoUrl = 'assets/logo.png', mark
     const settle = t - B.main - B.mainTravel;
     megaSlam.setFold(1 - ease(settle / 1.4));
     megaSlam.setHeight(THREE.MathUtils.lerp(7.5 * FT, state.rimFt * FT, ease((settle - 1.2) / 1.2)));
+    if (MID) {
+      megaSlam.group.position.set(0, 0, 0);
+      hoop2.group.visible = megaSlam.group.visible;
+      hoop2.setFold(1 - ease(settle / 1.4));
+      hoop2.setHeight(THREE.MathUtils.lerp(7.5 * FT, state.rimFt * FT, ease((settle - 1.2) / 1.2)));
+    }
   };
   const applyBuild = (t, building) => {
     const B = fullBuild ? FULL_BUILD : BUILD;
@@ -1830,8 +2126,10 @@ export async function createPhase2(renderer, { logoUrl = 'assets/logo.png', mark
   const portableRim = () => THREE.MathUtils.clamp(state.rimFt * FT, 2.4, 3.05);
   const apply = (next = {}) => {
     Object.assign(state, next);
-    megaSlam.setHeight(state.rimFt * FT);
-    megaSlam.setPadding(COL.navy, padLogoTex);
+    for (const m of mains) {
+      m.setHeight(state.rimFt * FT);
+      m.setPadding(COL.navy, padLogoTex);
+    }
     // mini hoops: out and up, put away in containers 2 and 3, or hoopsT part way between
     if (state.hoopsT !== null) placeHoops(state.hoopsT);
     else if (arena && state.court3 > 0 && state.mini) placeCourt(state.court3);
@@ -1853,12 +2151,13 @@ export async function createPhase2(renderer, { logoUrl = 'assets/logo.png', mark
     for (const l of lamps) l.group.visible = !state.cutaway;
     walls.visible = !state.cutaway;
     roller.group.visible = !state.cutaway;
-    if (units.reception) units.reception.roof.visible = units.reception.ceil.visible = !state.cutaway;
+    for (const un of [units.reception, units.viewL, units.viewR]) if (un) un.roof.visible = un.ceil.visible = !state.cutaway;
     sun.castShadow = !state.cutaway; // a clean plan, without the canopy's missing shadow or the trees'
     setNight(state.night && state.build === null);
     for (const l of lamps) l.spot.visible = !state.cutaway;
     applyBuild(state.build ?? Infinity, state.build !== null);
-    if (arena && !BBALL) megaSlam.group.visible = false; // basketball only keeps the 3x3 hoop at the back wall
+    if (arena && !BBALL && !MID) megaSlam.group.visible = false; // basketball only keeps the 3x3 hoop at the back wall
+    if (MID) for (const hp of hoops) hp.group.visible = false; // the medium dome plays end to end: no mini hoops
     labels.visible = state.cutaway && state.build === null;
     people.show(state.build === null && !state.cutaway ? state.people : null);
     applyGroundwork(state.build !== null ? state.groundwork : 0);
@@ -1870,7 +2169,7 @@ export async function createPhase2(renderer, { logoUrl = 'assets/logo.png', mark
       balls.forEach((b, i) => {
         const u = THREE.MathUtils.clamp(state.ballsT * 1.6 - i * 0.12, 0, 1);
         b.visible = u > 0;
-        b.position.set(0, 0.115 + 2.4 * (1 - land(u)), b.userData.z);
+        b.position.set(b.userData.x, 0.115 + 2.4 * (1 - land(u)), b.userData.z);
       });
       if (arena) {
         // no big main hoop in the arena: 3x3 uses a portable hoop instead
@@ -1881,7 +2180,8 @@ export async function createPhase2(renderer, { logoUrl = 'assets/logo.png', mark
     }
   };
   apply();
-  return { scene, sun, megaSlam, hoops, units, roller, lamps, state, apply, FT, BUILD: fullBuild ? FULL_BUILD : BUILD };
+  if (MID) Object.assign(SHOTS, MID_SHOTS);
+  return { scene, sun, megaSlam, hoop2, hoops, units, roller, lamps, state, apply, FT, BUILD: fullBuild ? FULL_BUILD : BUILD };
 }
 
 // camera presets for the six Phase 2 shots in the brief; every shot starts from the default state
@@ -1908,4 +2208,19 @@ export const SHOTS = {
   kitB: { label: 'Wheelchairs and rackets', pos: [4.6, 1.5, 8.1], target: [10.4, 0.9, 8.1], fov: 46, state: { mini: false } },
   wc: { label: 'Accessible WC', pos: [-9.4, 1.6, 4.2], target: [-9.8, 1.2, -1.0], fov: 60, state: {} },
   s1: { label: 'Storage open', pos: [-5.5, 2.4, 9.8], target: [7.5, 1.2, 3.0], fov: 50, state: {} },
+};
+
+// camera presets for the medium dome (14 x 18.29 m, entrance end at z 11.1, back wall at z -7.2)
+const MID_SHOTS = {
+  1: { label: 'Outside', pos: [-15.5, 3.6, 25.5], target: [0.5, 2.4, 2.0], fov: 42, state: {} },
+  2: { label: 'Inside', pos: [4.4, 1.8, 9.4], target: [-1.2, 1.9, -5.0], fov: 58, state: {} },
+  3: { label: 'Top-down', ortho: { cx: 0, cz: 1.95, height: 20.6 }, state: { cutaway: true } },
+  slam: { label: 'Back hoop', pos: [-3.2, 2.3, 4.5], target: [0, 2.8, -6.0], fov: 46, state: {} },
+  entr: { label: 'Entrance hoop', pos: [2.8, 2.0, -4.0], target: [-0.3, 2.0, 10.5], fov: 54, state: {} },
+  rec: { label: 'Reception', pos: [-8.05, 1.7, 10.4], target: [-9.0, 1.15, 0.6], fov: 64, state: {} },
+  viewR: { label: 'Seating, right', pos: [8.6, 1.45, 4.2], target: [-4.0, 1.2, -0.4], fov: 62, state: {} },
+  viewL: { label: 'Seating, left', pos: [-8.7, 1.45, -6.6], target: [2.0, 1.3, 2.4], fov: 64, state: {} },
+  gallery: { label: 'Seating from the court', pos: [3.0, 1.7, 7.2], target: [9.0, 1.2, 1.9], fov: 56, state: {} },
+  wide: { label: 'Whole court', pos: [-5.4, 5.2, 10.2], target: [1.0, 0.4, 0.0], fov: 64, state: {} },
+  night: { label: 'Night', pos: [-14.5, 2.6, 24.0], target: [-0.6, 2.8, 2.0], fov: 42, state: { night: true } },
 };
