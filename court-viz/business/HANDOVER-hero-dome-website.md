@@ -102,7 +102,7 @@ Suggested form fields, for Jamie to confirm: name, role (head, business manager,
 - **Areas, in order:** Aylesbury and Wendover, then Bicester, then the High Wycombe area (Marlow, Great Missenden, Holmer Green). One Dome per area.
 - **Process:** discovery call, site visit, agree in principle (non-binding letter and governors' pack), planning and consents, install in the school holidays, open.
 - **Contacts on materials:** Jamie Stone, Founder; Christie Lothamer, Schools and Hero Dome Lead. Their work emails are on the deck's last slide.
-- **Hoop Heroes facts:** 400+ children aged 5 to 15 a week, 10 towns across Bucks, Oxfordshire, Herts and Berkshire, since 2018. Coaches DBS checked and Basketball England safeguarding accredited.
+- **Hoop Heroes facts:** 400+ children aged 5 to 15 a week, 9 locations across Bucks, Oxfordshire, Herts and Berkshire, since 2018. Coaches DBS checked and Basketball England safeguarding accredited.
 
 ## 6. Never put these on a public page
 
@@ -143,3 +143,29 @@ From the KB sheet "Head teacher concerns & our answers v0.1":
 - Never push to `claude/website-recreation-hosting-ubxxtr` or deploy without Jamie's explicit OK. Pull first; other agents merge there.
 - Don't open a pull request unless Jamie asks.
 - Don't send emails or save to Drive without showing Jamie a draft first.
+
+## 9. Decisions from Jamie (25 November 2026)
+
+1. **Visibility:** unlisted for now. Live page, not in the menu or sitemap, `noindex`. Add to the menu once Christie confirms an end-to-end test.
+2. **Address:** hoopheroes.co.uk/hero-dome.
+3. **Enquiry email:** to Christie, Jamie cc'd. Reply-to is the person who enquired.
+4. **GHL:** a new "Hoop Heroes – Schools" sub-account (Jamie to create). Use Companies for schools inside it. Tags `hero-dome` and `hero-dome-enquiry`; no pipeline or workflow yet. The Worker reads the location ID and API key from their own settings, so the target account can change without a code change. The main GHL account is not used for school contacts.
+5. **Form fields:** the handover set (section 4) as it stands. Privacy tick box: "I'm happy for Hoop Heroes to contact me about the Hero Dome. We'll only use these details for this enquiry; see our privacy policy." (link to /policies).
+6. **Visuals:** concept stills plus one video of about 60–75 seconds, made from the multi-sport 3D concept and playing muted on a loop on the page (changed 25 Nov from an embedded 3D viewer). The installation comes first: empty playground, services and groundwork, containers arrive, canopy goes up, court laid, doors open. The tour follows: outside, door up, reception, basketball, 3x3, wheelchair 3x3, pickleball, dodgeball, end card. No timings or dates on screen, and nothing suggesting there is no groundwork (the WC needs drainage). Reuse the installation tooling behind `renders/video/hoop-hub-installation.mp4`. Adapt `tools/assemble_video.py`. An optional "Explore the 3D concept" link may stay.
+7. **Deck PDF:** not on the page. Christie sends it after first contact.
+
+## 10. Status (25 November 2026)
+
+- Merged to `claude/website-recreation-hosting-ubxxtr` with Jamie's OK (commits e1c5c76, 2e44747, 62118c7): `/hero-dome` page, `POST /api/hero-dome-enquiry`, the 57-second video (`public/video/hero-dome.mp4`), and the page as a standalone landing page with no site menu or footer.
+- Video source: `court-viz/renders/video/hero-dome.mp4` (1080p). Built with `tools/hero-dome-video.mjs` and `tools/hero_dome_video.py`. Jamie cut the groundwork opening, so it starts with the containers craning in.
+- Before the form works live: `RESEND_API_KEY` in Cloudflare (email to Christie, Jamie cc'd). Add `GHL_SCHOOLS_API_KEY` and `GHL_SCHOOLS_LOCATION_ID` once Jamie has created the Schools sub-account.
+- Open: whether to remove the "Day 1 … about 5 days" timings from the shared 3D concept (it breaks the no-timings rule). Jamie's feedback on the live page is to follow.
+- `npm test`: "Holmer Green ticker missing after JS" fails on the website branch without these changes too. Not caused by this work.
+- 25 Nov, later: Integrator's 13 wording edits are pushed to the website branch (9557dd5). FAQ answers now always show and `/hero-dome` is prerendered (still noindex, not in the sitemap). Video captions were updated to match. Placeholders are live for the clear height and the three "Who are Hoop Heroes?" figures, waiting for Jamie's checked numbers. The enquiry form is unchanged and will be repointed once Integrator has the GHL Schools embed code.
+- Figures live on the page: 400 children a week, 9 locations across Buckinghamshire, Oxfordshire, Hertfordshire and Berkshire, since 2018, and a clear height of about 8 m. Jamie (25 Nov): use "9 locations" (not "10 towns") and keep Herts everywhere. Changed in the deck source, its text version and the microsite draft; the published deck artifact still needs republishing.
+- Jamie (25 Nov): the page now says "No groundwork required*", with a footnote: "*For the Dome itself. The accessible WC connects to water and drainage nearby, or we use a self-contained WC." "Make good your playground" became "leave your playground as we found it". MUGA and car park were removed from the site needs, on the page and in the deck. The KB concerns sheet still says not to claim "no digging", so Jamie should update it there. The deck still says "make good" and "rather than new foundations".
+- Jamie (25 Nov): the Dome is heated, ventilated and LED lit, for use all year round (now on the page). Equipment for every sport is supplied by us and stored inside the Dome. The deck and the KB concerns sheet still list heating as "to be decided", so both need updating.
+- 25 Nov: the enquiry form on the page is now the GHL Schools form (iframe `tXe1Cz05oI5fjYWUo0oi`); `/api/hero-dome-enquiry` is no longer used by the page. The schools deck was republished (version 45) to match the page: 9 locations, 400, no groundwork*, as we found it, heated and ventilated, equipment supplied, safeguarding and planning wording, PE premium funding. `schools-deck/project/slides/` is synced. The deck's text version (`.md`) has not been fully re-synced.
+- 26 Nov, Jamie's theme: basketball first (mini basketball and 3x3 basketball; no ages, Jamie 26 Nov), but a truly multi-sport facility with the kit included: "The Kit Pod". The focus is fun, inclusion, variety and creativity beyond football, rugby and cricket; football was dropped from the lists and benchball added. No promise of school-day PE use ("the school day is yours" stays). Done on the page (Kit Pod feature block), in the deck (v48: sports, hub, offer and value slides) and in three video captions.
+- Dec 2026: the GHL chat widget is switched off on `/hero-dome` (`index.html`) so Hero Dome messages don't land in the main CRM; the Schools account's widget could be added later. The sports section now leads with one basketball block, with every other sport as one list of examples alongside The Kit Pod ("kit for all of these"). Cursor agents have also merged Hero Dome copy into the website branch (PRs #33 and #34, v3.1 copy), so pull before editing.
+- Dec 2026: "The Kit Pod" name dropped (Jamie didn't like it). Page and deck (v50) now say "multi-sport equipment included": a full set for every sport, supplied by us and kept in its own secure store.

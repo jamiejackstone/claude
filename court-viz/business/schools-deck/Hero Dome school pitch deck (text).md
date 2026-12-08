@@ -92,7 +92,7 @@ Each slide below gives the on-slide text, a description of any image, and the pr
 ### Slide 6: What your site needs
 
 **On the slide**
-- **Space:** a flat, hard area of about 22 × 12 m, such as a playground, MUGA or car park, with a little room around it.
+- **Space:** a flat, hard area of about 22 × 12 m, such as a playground, with a little room around it.
 - **Surface:** tarmac or concrete, roughly level. The canopy sits on its containers rather than new foundations.
 - **Height:** about 8 m clear overhead: no cables, and any trees trimmed back.
 - **Access:** room for a lorry and a small crane on install day, and a route families can use out of hours without going through the school.
@@ -240,7 +240,7 @@ Answers use only decided terms. Placeholders on the slide are still open.
 
 **On the slide**
 - **400+** children aged 5 to 15 playing with us every week
-- **10** towns across Bucks, Oxfordshire, Herts and Berkshire
+- **9** locations across Bucks, Oxfordshire, Herts and Berkshire
 - **2018:** the year Hoop Heroes began
 - Age groups: Rookies 5–7, Rising Stars 8–11, Ballers 12–15
 - Every coach DBS checked and Basketball England safeguarding accredited. Fully insured.
