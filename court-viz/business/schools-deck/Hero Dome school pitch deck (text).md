@@ -55,7 +55,7 @@ Each slide below gives the on-slide text, a description of any image, and the pr
 **On the slide**
 - Too many children decide sport isn't for them on a cold, wet field, playing the same few games. The Hero Dome changes that.
 - **Warm and dry:** indoors all year, so PE becomes something to look forward to.
-- **Not just football:** basketball, dodgeball, pickleball and more: new sports, new chances to shine.
+- **New sports to try:** basketball, dodgeball, pickleball and more: exciting sports most children have never played.
 - **Fun first:** fast, high-energy games that build core values as well as skills.
 - Closing line: More children finding a sport they love.
 
