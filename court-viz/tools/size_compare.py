@@ -184,13 +184,89 @@ def plan_b(ox, oy, length=2 * L40, cl=21.0, units=None):
     dim_h(ox, X(span) + CW * S, oy - 34, "18.9 m overall")
     dim_h(X(0), X(span), oy - 14, "14.0 m span")
     dim_v(Y(0), Y(length), ox - 16, f"{length:.1f} m")
-    dim_v(Y(cz0), Y(cz0 + cl), X(cx0 + cwid) + 18, f"court {cl:.1f} m", WHITE)
-    dim_h(X(cx0), X(cx0 + cwid), Y(cz0 + cl) + 22, "court 12.0 m", WHITE)
+    dim_v(Y(cz0), Y(cz0 + cl), X(cx0 + cwid) + 0.6 * S, f"court {cl:.1f} m", WHITE)
+    dim_h(X(cx0), X(cx0 + cwid), Y(cz0 + cl) + 0.8 * S, "court 12.0 m", WHITE)
     return X(span) + CW * S, Y(length)
 
 
 W, H = 1587, 1123
 L20 = 6.096
+# the medium Hero Dome, as built in the 3D concept (Jamie, 8 Dec 2026): two stores at most, the rest reception and
+# seating; listed from the back wall (fire exit) to the entrance end (roller door)
+MID_UNITS = (
+    [(L20, "SEATING & VIEWING 20 ft"), (2 * L20, "RECEPTION, WC & VIEWING 40 ft")],
+    [(L20, "STORE 1 · 20 ft"), (L20, "SEATING & VIEWING 20 ft"), (L20, "STORE 2 · 20 ft")],
+)
+
+
+def sheet_plan():
+    """The medium Hero Dome's own floor plan, larger, with its markings and key figures."""
+    global S
+    out.clear()
+    out.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">')
+    rect(0, 0, W, H, "#f8fafc")
+    text(60, 70, "HERO DOME · FLOOR PLAN", 40, INK, 400, family="Lilita One")
+    text(60, 100, "Concept only. 14 m span × 18.3 m on three 20 ft containers a side. Court along the length, a hoop at each end wall.", 16, MUTED)
+    S0, S = S, 38
+    ox, oy = 790, 205
+    plan_b(ox, oy, length=3 * L20, cl=16.0, units=MID_UNITS)
+    # public entrance in the reception's front end, beside the roller door end
+    ey = oy + 3 * L20 * S
+    rect(ox + 0.74 * S, ey - 3, 0.9 * S, 6, "#16a34a")
+    text(ox + 1.2 * S, ey + 18, "Entrance", 11, MUTED, 700, "middle")
+    text(ox + (CW + 7.0) * S, oy - 58, "BACK WALL · FIRE EXIT", 12, MUTED, 700, "middle")
+    text(ox + (CW + 7.0) * S, ey + 44, "ENTRANCE END · ROLLER DOOR", 12, MUTED, 700, "middle")
+    S = S0
+    rows = [
+        ("Canopy (span × length)", "14.0 × 18.3 m"),
+        ("Floor under the canopy", "256 m²"),
+        ("Footprint, with containers", "18.9 × 18.3 m (345 m²)"),
+        ("Main court", "16 × 12 m (192 m²)"),
+        ("Court space per child, class of 30", "6.4 m²"),
+        ("Height at the crown", "about 6.8 m (to confirm)"),
+        ("Hoops", "2 portable, at the end walls"),
+        ("Children's racket courts", "3, nets down the middle"),
+        ("Containers", "6 × 20 ft: 2 stores, 4 reception and seating"),
+    ]
+    ty = 170
+    rect(60, ty - 26, 680, 38, NAVY)
+    text(72, ty, "Key figures", 15, GOLD, 700)
+    for i, (a, b) in enumerate(rows):
+        y = ty + 40 + i * 38
+        if i % 2:
+            rect(60, y - 25, 680, 36, "#eef2f7")
+        text(72, y, a, 14, INK, 700)
+        text(390, y, b, 14, MUTED)
+    my = 590
+    text(60, my, "MARKINGS", 22, INK, 400, family="Lilita One")
+    marks = [
+        "Court 16 × 12 m, gold boundary and halfway line (also the dodgeball line).",
+        "Keys 3.6 × 4.0 m, filled light grey, with a free-throw D as wide as the key.",
+        "Rim 1.2 m in from each baseline, under the highest point of the roof.",
+        "Three-point line: straight sides 0.9 m in from the sidelines, then a 5.5 m arc.",
+        "No centre circle and no red line, to keep the floor clean.",
+        "Pickleball / badminton: three children's courts in green, nets down the middle.",
+    ]
+    for i, t in enumerate(marks):
+        text(72, my + 32 + i * 28, "· " + t, 14, INK)
+    ny = 830
+    text(60, ny, "LAYOUT", 22, INK, 400, family="Lilita One")
+    notes = [
+        "Two stores at most; the other four containers are reception, check-in, WC and seating.",
+        "Seating units have a low sill, glass to the court and two rows of seats.",
+        "Roller door in the corner of the entrance end, clear of the hoop.",
+        "Run-off at each end is about 1.15 m: hoop bases to be checked with the supplier.",
+    ]
+    for i, t in enumerate(notes):
+        text(72, ny + 32 + i * 28, "· " + t, 14, INK)
+    ly = 1040
+    for i, (col, label) in enumerate([(GOLD, "Basketball and dodgeball"), (GREEN, "Pickleball / badminton"), (KEY, "Keys"), (NAVY, "Containers")]):
+        x = 60 + i * 260
+        rect(x, ly - 12, 26, 12, col)
+        text(x + 34, ly, label, 13, INK, 700)
+    text(60, 1080, "Concept only: markings illustrative, not to an official standard. All sizes to confirm with the canopy supplier and on site.", 12, MUTED)
+    out.append("</svg>")
+    return "\n".join(out)
 
 
 def sheet_mid():
@@ -200,8 +276,7 @@ def sheet_mid():
     rect(0, 0, W, H, "#f8fafc")
     text(60, 70, "HERO DOME · MIDDLE OPTION", 40, INK, 400, family="Lilita One")
     text(60, 100, "Concept only. 14 m span × 18.3 m, three 20 ft containers each side. Court along the length; hoops at the end walls, under the high point.", 16, MUTED)
-    units = ([(L20, "RECEPTION 20 ft"), (L20, "RECEPTION + WC 20 ft"), (L20, "STORE 20 ft")], [(L20, "STORE 20 ft"), (L20, "STORE 20 ft"), (L20, "SCHOOL STORE 20 ft")])
-    plan_b(860, 250, length=3 * L20, cl=16.0, units=units)
+    plan_b(860, 250, length=3 * L20, cl=16.0, units=MID_UNITS)
     rows = [
         ("", "A · current", "C · middle", "B · longer"),
         ("Canopy (span × length)", "17.0 × 12.2 m", "14.0 × 18.3 m", "14.0 × 24.4 m"),
@@ -229,7 +304,7 @@ def sheet_mid():
                 text(x, y, t, 14, INK if j == 0 else MUTED, 700 if j in (0, 2) else 400)
     notes = [
         "Middle option: about 30% more court than now, at less cost than the longer option.",
-        "Containers: six 20 ft (two 20 ft for reception and WC, or one 40 ft plus one 20 ft).",
+        "Containers: two stores; the rest reception, WC, seating and viewing (Jamie, 8 Dec 2026).",
         "Roller door in a corner of the end wall, clear of the hoop.",
         "Run-off at the court ends is about 1.15 m: check the hoop bases fit.",
     ]
@@ -304,3 +379,6 @@ print(f)
 f2 = dest / "Hero Dome size options - middle.svg"
 f2.write_text(sheet_mid())
 print(f2)
+f3 = dest / "Hero Dome floor plan - medium.svg"
+f3.write_text(sheet_plan())
+print(f3)

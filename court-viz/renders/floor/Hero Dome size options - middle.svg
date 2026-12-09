@@ -4,17 +4,15 @@
 <text x="60.0" y="100.0" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start" >Concept only. 14 m span × 18.3 m, three 20 ft containers each side. Court along the length; hoops at the end walls, under the high point.</text>
 <rect x="923.4" y="250.0" width="364.0" height="475.5" fill="#7d8186" stroke="none" stroke-width="0" />
 <rect x="860.0" y="250.0" width="63.4" height="157.5" fill="#14264e" stroke="#ffffff" stroke-width="1.5" />
-<text x="891.7" y="332.7" font-family="Montserrat, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 891.7 332.7)">RECEPTION 20 ft</text>
-<rect x="860.0" y="409.5" width="63.4" height="156.5" fill="#14264e" stroke="#ffffff" stroke-width="1.5" />
-<text x="891.7" y="491.7" font-family="Montserrat, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 891.7 491.7)">RECEPTION + WC 20 ft</text>
-<rect x="860.0" y="568.0" width="63.4" height="156.5" fill="#14264e" stroke="#ffffff" stroke-width="1.5" />
-<text x="891.7" y="650.2" font-family="Montserrat, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 891.7 650.2)">STORE 20 ft</text>
+<text x="891.7" y="332.7" font-family="Montserrat, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 891.7 332.7)">SEATING &amp; VIEWING 20 ft</text>
+<rect x="860.0" y="409.5" width="63.4" height="315.0" fill="#14264e" stroke="#ffffff" stroke-width="1.5" />
+<text x="891.7" y="571.0" font-family="Montserrat, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 891.7 571.0)">RECEPTION, WC &amp; VIEWING 40 ft</text>
 <rect x="1287.4" y="250.0" width="63.4" height="157.5" fill="#14264e" stroke="#ffffff" stroke-width="1.5" />
-<text x="1319.2" y="332.7" font-family="Montserrat, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 1319.2 332.7)">STORE 20 ft</text>
+<text x="1319.2" y="332.7" font-family="Montserrat, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 1319.2 332.7)">STORE 1 · 20 ft</text>
 <rect x="1287.4" y="409.5" width="63.4" height="156.5" fill="#14264e" stroke="#ffffff" stroke-width="1.5" />
-<text x="1319.2" y="491.7" font-family="Montserrat, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 1319.2 491.7)">STORE 20 ft</text>
+<text x="1319.2" y="491.7" font-family="Montserrat, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 1319.2 491.7)">SEATING &amp; VIEWING 20 ft</text>
 <rect x="1287.4" y="568.0" width="63.4" height="156.5" fill="#14264e" stroke="#ffffff" stroke-width="1.5" />
-<text x="1319.2" y="650.2" font-family="Montserrat, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 1319.2 650.2)">SCHOOL STORE 20 ft</text>
+<text x="1319.2" y="650.2" font-family="Montserrat, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 1319.2 650.2)">STORE 2 · 20 ft</text>
 <rect x="949.4" y="279.7" width="312.0" height="416.0" fill="#6e7276" stroke="none" stroke-width="0" />
 <rect x="949.4" y="279.7" width="312.0" height="416.0" fill="none" stroke="#fba91a" stroke-width="2.5" />
 <line x1="949.4" y1="487.7" x2="1261.4" y2="487.7" stroke="#fba91a" stroke-width="2.5" />
@@ -55,14 +53,14 @@
 <line x1="839.0" y1="250.0" x2="849.0" y2="250.0" stroke="#475569" stroke-width="1.2" />
 <line x1="839.0" y1="725.5" x2="849.0" y2="725.5" stroke="#475569" stroke-width="1.2" />
 <text x="836.0" y="487.7" font-family="Montserrat, Arial, sans-serif" font-size="13" font-weight="700" fill="#475569" text-anchor="middle" transform="rotate(-90 836.0 487.7)">18.3 m</text>
-<line x1="1279.4" y1="279.7" x2="1279.4" y2="695.7" stroke="#ffffff" stroke-width="1.2" />
-<line x1="1274.4" y1="279.7" x2="1284.4" y2="279.7" stroke="#ffffff" stroke-width="1.2" />
-<line x1="1274.4" y1="695.7" x2="1284.4" y2="695.7" stroke="#ffffff" stroke-width="1.2" />
-<text x="1271.4" y="487.7" font-family="Montserrat, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 1271.4 487.7)">court 16.0 m</text>
-<line x1="949.4" y1="717.7" x2="1261.4" y2="717.7" stroke="#ffffff" stroke-width="1.2" />
-<line x1="949.4" y1="712.7" x2="949.4" y2="722.7" stroke="#ffffff" stroke-width="1.2" />
-<line x1="1261.4" y1="712.7" x2="1261.4" y2="722.7" stroke="#ffffff" stroke-width="1.2" />
-<text x="1105.4" y="711.7" font-family="Montserrat, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle" >court 12.0 m</text>
+<line x1="1277.0" y1="279.7" x2="1277.0" y2="695.7" stroke="#ffffff" stroke-width="1.2" />
+<line x1="1272.0" y1="279.7" x2="1282.0" y2="279.7" stroke="#ffffff" stroke-width="1.2" />
+<line x1="1272.0" y1="695.7" x2="1282.0" y2="695.7" stroke="#ffffff" stroke-width="1.2" />
+<text x="1269.0" y="487.7" font-family="Montserrat, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 1269.0 487.7)">court 16.0 m</text>
+<line x1="949.4" y1="716.5" x2="1261.4" y2="716.5" stroke="#ffffff" stroke-width="1.2" />
+<line x1="949.4" y1="711.5" x2="949.4" y2="721.5" stroke="#ffffff" stroke-width="1.2" />
+<line x1="1261.4" y1="711.5" x2="1261.4" y2="721.5" stroke="#ffffff" stroke-width="1.2" />
+<text x="1105.4" y="710.5" font-family="Montserrat, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle" >court 12.0 m</text>
 <rect x="60.0" y="174.0" width="740.0" height="38.0" fill="#14264e" stroke="none" stroke-width="0" />
 <text x="72.0" y="200.0" font-family="Montserrat, Arial, sans-serif" font-size="15" font-weight="700" fill="#fba91a" text-anchor="start" ></text>
 <text x="340.0" y="200.0" font-family="Montserrat, Arial, sans-serif" font-size="15" font-weight="700" fill="#fba91a" text-anchor="start" >A · current</text>
@@ -114,7 +112,7 @@
 <text x="490.0" y="600.0" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="700" fill="#475569" text-anchor="start" >6 × 20 ft</text>
 <text x="645.0" y="600.0" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="400" fill="#475569" text-anchor="start" >4 × 40 ft</text>
 <text x="72.0" y="690.0" font-family="Montserrat, Arial, sans-serif" font-size="15" font-weight="400" fill="#14264e" text-anchor="start" >· Middle option: about 30% more court than now, at less cost than the longer option.</text>
-<text x="72.0" y="720.0" font-family="Montserrat, Arial, sans-serif" font-size="15" font-weight="400" fill="#14264e" text-anchor="start" >· Containers: six 20 ft (two 20 ft for reception and WC, or one 40 ft plus one 20 ft).</text>
+<text x="72.0" y="720.0" font-family="Montserrat, Arial, sans-serif" font-size="15" font-weight="400" fill="#14264e" text-anchor="start" >· Containers: two stores; the rest reception, WC, seating and viewing (Jamie, 8 Dec 2026).</text>
 <text x="72.0" y="750.0" font-family="Montserrat, Arial, sans-serif" font-size="15" font-weight="400" fill="#14264e" text-anchor="start" >· Roller door in a corner of the end wall, clear of the hoop.</text>
 <text x="72.0" y="780.0" font-family="Montserrat, Arial, sans-serif" font-size="15" font-weight="400" fill="#14264e" text-anchor="start" >· Run-off at the court ends is about 1.15 m: check the hoop bases fit.</text>
 <rect x="60.0" y="988.0" width="26.0" height="12.0" fill="#fba91a" stroke="none" stroke-width="0" />
