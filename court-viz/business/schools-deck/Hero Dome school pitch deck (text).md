@@ -79,15 +79,15 @@ Each slide below gives the on-slide text, a description of any image, and the pr
 **On the slide**
 - **Footprint:** about 19 × 18 m (345 m², 3,700 sq ft), a little bigger than a tennis court
 - **Covered, enclosed, LED lit**, with a 16 × 12 m court: room for a class of 30
-- **Dedicated, secure storage** for all the kit
-- **Reception and viewing area** with an accessible WC, step-free onto the court
+- **Two secure stores** for all the kit
+- **Reception with a viewing window** and accessible WC, plus courtside seating, all step-free
 - **Sits on your existing playground**, on its own containers
 - **Installed in the school holidays**
 - **Fully removable**, playground made good
 
 **Image:** concept render of the Hero Dome from outside with its roller door down, showing the arched canopy on navy containers with "Hero Dome" on the side.
 
-**Presenter's notes:** A steel-framed fabric canopy on storage containers, over a tiled sports floor. The whole footprint, containers included, is about 19 × 18 m (18.9 × 18.3 m); a doubles tennis court is 23.8 × 11 m, so it is a little more than one tennis court of playground. Under the canopy it is 14 × 18.3 m, with three 20 ft containers each side: two stores, and reception, WC, seating and viewing in the other four. The court is 16 × 12 m with a hoop at each end, about 6.4 m² per child for a class of 30. It sits on hard standing the school already has, goes up in the school holidays and can be taken away. The footprint is a desk estimate until the canopy supplier quotes for the 14 m span and the site is measured. Offer the 3D model link if they want to look around.
+**Presenter's notes:** A steel-framed fabric canopy on storage containers, over a tiled sports floor. The whole footprint, containers included, is about 19 × 18 m (18.9 × 18.3 m); a doubles tennis court is 23.8 × 11 m, so it is a little more than one tennis court of playground. Under the canopy it is 14 × 18.3 m, with a 40 ft and a 20 ft container each side: the two 20 ft units are the equipment stores at the back; one 40 ft is reception with the accessible WC and a glazed viewing window, the other is open-sided courtside bench seating. The units are modular and can be arranged to suit each site. The court is 16 × 12 m with a hoop at each end, about 6.4 m² per child for a class of 30. It sits on hard standing the school already has, goes up in the school holidays and can be taken away. The footprint is a desk estimate until the canopy supplier quotes for the 14 m span and the site is measured. Offer the 3D model link if they want to look around.
 
 ### Slide 6: What your site needs
 
@@ -121,14 +121,14 @@ An example term-time week. Sessions and times are to be confirmed.
 
 | | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
 |---|---|---|---|---|---|---|---|
-| **Morning** | Breakfast All Stars | Breakfast All Stars | Breakfast All Stars | Breakfast All Stars | Breakfast All Stars | Basketball sessions | Basketball leagues |
-| **Daytime** | Your school | Your school | Your school | Your school | Your school | Family Pickleball | Open Play |
-| **After school** | Rookies, Rising Stars (basketball) | Rookies, Rising Stars (pickleball) | Rookies, Rising Stars (basketball) | Rookies, Rising Stars (dodgeball) | Dodgeball Night | Hero Parties | Hero Parties |
-| **Evening** | Rising Stars, Ballers (basketball) | Rising Stars, Ballers (pickleball) | Girls-only sessions | Rising Stars, Ballers (dodgeball) | League and pickup (basketball) | SEND and wheelchair | Over-40s basketball |
+| **Morning** | Breakfast All Stars | Breakfast All Stars | Breakfast All Stars | Breakfast All Stars | Breakfast All Stars | Basketball sessions | Basketball sessions |
+| **Daytime** | Your school | Your school | Your school | Your school | Your school | Basketball mini leagues | Pickleball mini leagues |
+| **After school** | Basketball, ages 5–11 | Pickleball, ages 5–11 | Basketball, ages 5–11 | Dodgeball, ages 5–11 | Family Fun Night | Hero Parties | Basketball leagues |
+| **Evening** | Basketball, ages 8–15 | Pickleball, ages 8–15 | Girls-only sessions | SEND and wheelchair | Over-40s basketball | Dodgeball Night | League and pickup |
 
 - Holidays: Hero Camp, 7:30am to 5:30pm.
 
-**Presenter's notes:** The school has the Dome from 8:45am to 3:15pm. Breakfast All Stars gives working parents an early drop-off, with whichever sport is set up that morning, and in the holidays Hero Camp runs all day with wraparound either side.
+**Presenter's notes:** An example to show the balance, not a fixed timetable. The school has the Dome from 8:45am to 3:15pm. Breakfast All Stars gives working parents an early drop-off, with whichever sport is set up that morning. Friday is Family Fun Night after school: dodgeball, pickleball and basketball for the whole family, with over-40s basketball later. Weekends are for coaching and mini leagues, Hero Parties on Saturday afternoon, and league games through Sunday afternoon and evening. In the holidays Hero Camp runs all day with wraparound either side.
 
 ### Slide 9: Ready-made, built on values
 
@@ -238,7 +238,6 @@ An example term-time week. Sessions and times are to be confirmed.
 - **400+** children aged 5 to 15 playing with us every week
 - **9** locations across Bucks, Oxfordshire, Herts and Berkshire
 - **2018:** the year Hoop Heroes began
-- Age groups: Rookies 5–7, Rising Stars 8–11, Ballers 12–15
 - Every coach DBS checked and Basketball England safeguarding accredited. Fully insured.
 
 **Presenter's notes:** Add one short testimonial from a school or parent, with their permission; no children's names.

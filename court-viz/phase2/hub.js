@@ -74,7 +74,7 @@ function shiftHub(dz) {
 // The medium Hero Dome (Jamie, 8 Dec 2026): a 14 m span over three 20 ft containers a side, 18.29 m long, with
 // a 12 x 16 m court along the length and a hoop at each end wall under the crown. The entrance end stays at
 // z 11.095 (so the 40 ft reception keeps its place) and the hall grows back from it. Two storage containers
-// only; the other four are reception, seating and viewing. Crown height assumed at 6.8 m until Zappshelter
+// only, one each side at the back; the 40 ft units are the reception (left) and open-sided courtside seating (right). Crown height assumed at 6.8 m until Zappshelter
 // confirm it for this span.
 export const L20 = 6.096;
 let MID = false;
@@ -87,10 +87,10 @@ function setMid() {
   HUB.z0 = HUB.z1 - 3 * L20;
   LEN = HUB.z1 - HUB.z0;
   const gap = 0.04;
-  HUB.backL = { z0: HUB.z0, z1: HUB.z0 + L20 - gap / 2 }; // left, back: seating and viewing
+  // one 40 ft and one 20 ft each side, the two 20 ft stores at the back (Jamie, 9 Dec 2026)
   HUB.hhStore = { z0: HUB.z0, z1: HUB.z0 + L20 - gap / 2 }; // right, back: storage 1
-  HUB.viewR = { z0: HUB.z0 + L20 + gap / 2, z1: HUB.z0 + 2 * L20 - gap / 2 }; // right, middle: seating and viewing
-  HUB.schoolStore = { z0: HUB.z0 + 2 * L20 + gap / 2, z1: HUB.z1 }; // right, entrance end: storage 2
+  HUB.schoolStore = { z0: HUB.z0, z1: HUB.z0 + L20 - gap / 2 }; // left, back: storage 2
+  HUB.viewR = { z0: HUB.z0 + L20 + gap / 2, z1: HUB.z1 }; // right, 40 ft: open side, courtside bench seating
   HUB.reception = { z0: HUB.z0 + L20 + gap / 2, z1: HUB.z1 };
   HUB.court = { w: 12, l: 16, z0: (HUB.z0 + HUB.z1) / 2 - 8, z1: (HUB.z0 + HUB.z1) / 2 + 8, rimIn: 1.2 };
   HUB.roller = { w: 3.0, h: 3.0, x: 4.3 }; // in the corner of the entrance end, clear of the hoop
@@ -565,7 +565,7 @@ function exitDoor(w, h) {
 class Unit {
   // a container along z, its court-facing side at x = face; side = -1 on the left row, +1 on the right
   // color paints the court side and the roof (what shows from inside and from above); shell paints the outside
-  constructor({ z0, z1, side, color, shell = color, roof = color, glazed = false, viewing = false, door = null, brand = {}, kit = ['balls', 'balls'] }) {
+  constructor({ z0, z1, side, color, shell = color, roof = color, glazed = false, viewing = false, bleacher = false, door = null, brand = {}, kit = ['balls', 'balls'] }) {
     const { cw, ch } = HUB;
     this.group = new THREE.Group();
     const len = z1 - z0;
@@ -602,7 +602,8 @@ class Unit {
       g.add(box(0.16, 0.16, len, frame, x, ch - 0.08, cz));
       g.add(box(0.16, 0.16, len, frame, x, 0.08, cz));
     }
-    if (viewing) this.viewing(z0, z1, faceX, side);
+    if (bleacher) this.bleacher(z0, z1, faceX, side);
+    else if (viewing) this.viewing(z0, z1, faceX, side);
     else if (glazed) this.glaze(z0, z1, faceX, side, brand.art ?? {}, brand.welcome);
     else {
       // court side: ribbed steel with one roller shutter at the corner end, rolling up inside
@@ -769,6 +770,66 @@ class Unit {
     const tr = box(0.5, 0.03, 1.2, std('#2b2f35', { roughness: 0.6, metalness: 0.4 }), faceX - side * 0.25, 0.06, mid);
     tr.rotation.z = side * Math.atan(0.12 / 0.5);
     g.add(tr);
+  }
+
+  bleacher(z0, z1, faceX, side) {
+    // courtside seating (Jamie, 9 Dec 2026): the 40 ft unit's court side opened right up, with three tiers of
+    // bench seating stepping up to the back wall and an aisle of steps in the middle
+    const g = this.group;
+    const { ch, cw } = HUB;
+    const mid = (z0 + z1) / 2;
+    const cx = side * (HALF + cw / 2);
+    const outerX = side * (HALF + cw);
+    const inner = std('#f1eee8', { roughness: 0.9 });
+    g.add(box(cw - 0.1, 0.02, z1 - z0 - 0.1, std('#d9d4ca', { roughness: 0.7 }), cx, 0.13, mid));
+    g.add(box(0.02, ch - 0.3, z1 - z0 - 0.1, inner, outerX - side * 0.06, ch / 2, mid));
+    const ceil = new THREE.Mesh(new THREE.PlaneGeometry(cw - 0.1, z1 - z0 - 0.1), inner);
+    ceil.rotation.x = Math.PI / 2;
+    ceil.position.set(cx, ch - 0.07, mid);
+    g.add(ceil);
+    this.ceil = ceil;
+    // a navy fascia with the gold stripe along the top of the opening
+    g.add(box(0.06, 0.3, z1 - z0 - 0.16, std(COL.navy, { roughness: 0.6, metalness: 0.15 }), faceX + side * 0.03, ch - 0.27, mid));
+    g.add(box(0.07, 0.06, z1 - z0 - 0.16, std(COL.gold, { roughness: 0.5 }), faceX + side * 0.02, ch - 0.38, mid));
+    const deck = std('#c8c2b6', { roughness: 0.8 });
+    const riser = std(COL.navy, { roughness: 0.6 });
+    const cols = BBALL ? [COL.gold, COL.navy] : family();
+    const aisle = 1.0;
+    const runs = [
+      [z0 + 0.2, mid - aisle / 2],
+      [mid + aisle / 2, z1 - 0.2],
+    ];
+    const tierD = 0.72;
+    const rise = 0.34;
+    for (let i = 0; i < 3; i++) {
+      const y = 0.14 + i * rise; // tier top
+      const x = faceX + side * (0.3 + tierD / 2 + i * tierD);
+      if (i > 0) {
+        // the platform, faced in navy
+        g.add(box(tierD, y - 0.14, z1 - z0 - 0.3, deck, x, (y + 0.14) / 2, mid));
+        g.add(box(0.02, y - 0.14, z1 - z0 - 0.3, riser, x - side * (tierD / 2 + 0.01), (y + 0.14) / 2, mid));
+      }
+      // a long bench on each side of the aisle, in one sport's colour per tier
+      const m = std(cols[i % cols.length], { roughness: 0.55 });
+      for (const [a, b] of runs) {
+        g.add(box(0.36, 0.06, b - a, m, x + side * 0.08, y + 0.42, (a + b) / 2));
+        g.add(box(0.3, 0.38, b - a - 0.1, riser, x + side * 0.08, y + 0.2, (a + b) / 2));
+      }
+    }
+    // aisle steps
+    for (let i = 1; i < 3; i++) {
+      const top = 0.14 + (i - 0.5) * rise;
+      g.add(box(0.36, top - 0.14, aisle - 0.1, deck, faceX + side * (0.3 + i * tierD - 0.18), (top + 0.14) / 2, mid));
+    }
+    for (const z of [z0 + 2.0, mid - 2.5, mid + 2.5, z1 - 2.0]) {
+      const l = new THREE.PointLight('#fff1dc', 1.6, 5, 1.5);
+      l.position.set(cx, ch - 0.3, z);
+      g.add(l);
+      const panel = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.6), new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#fff4e3', emissiveIntensity: 1.2 }));
+      panel.rotation.x = Math.PI / 2;
+      panel.position.set(cx, ch - 0.075, z);
+      g.add(panel);
+    }
   }
 
   glaze(z0, z1, faceX, side, art, welcome = null) {
@@ -1563,16 +1624,11 @@ export async function createPhase2(renderer, { size = '', logoUrl = 'assets/logo
           leftGold: storeUnit(-1, true, { ...brand.c3, endFront: qrPanel }, ['rackets', 'rackets']),
         }
       : { reception: new Unit({ ...HUB.reception, side: -1, color: COL.navy, glazed: true, brand: brand.reception }) }),
-    // medium dome: seating and viewing at the back on the left and in the middle on the right
-    ...(MID
-      ? {
-          viewL: new Unit({ ...HUB.backL, side: -1, color: COL.navy, roof: roofs ?? COL.navy, viewing: true, brand: { ...brand.c2, court: undefined } }),
-          viewR: new Unit({ ...HUB.viewR, side: 1, color: COL.navy, roof: roofs ?? COL.navy, viewing: true, brand: { ...brand.c2, court: undefined } }),
-        }
-      : {}),
+    // medium dome: open-sided courtside seating, the 40 ft unit on the right
+    ...(MID ? { viewR: new Unit({ ...HUB.viewR, side: 1, color: COL.navy, roof: roofs ?? COL.navy, bleacher: true, brand: { ...brand.c2, court: undefined } }) } : {}),
     // with the reception on the left, the right-hand stores hold the other sports' kit too
     hhStore: storeUnit(1, false, brand.c2, arena && !storage ? (BBALL ? ['balls', 'balls'] : ['balls', 'dodgeball']) : undefined),
-    schoolStore: storeUnit(1, true, brand.c3, arena && !storage ? (BBALL ? ['wheelchairs', 'balls'] : ['wheelchairs', 'rackets']) : undefined),
+    schoolStore: storeUnit(MID ? -1 : 1, true, brand.c3, arena && !storage ? (BBALL ? ['wheelchairs', 'balls'] : ['wheelchairs', 'rackets']) : undefined),
   };
   for (const un of Object.values(units)) scene.add(un.group);
   if (arena && !storage) {
@@ -1619,12 +1675,9 @@ export async function createPhase2(renderer, { size = '', logoUrl = 'assets/logo
     label('STORAGE 3', -lx, (HUB.hhStore.z0 + HUB.hhStore.z1) / 2, ...navyTag);
     label('STORAGE 4', -lx, (HUB.schoolStore.z0 + HUB.schoolStore.z1) / 2, ...goldTag);
   } else label(MID ? 'RECEPTION, WC & VIEWING' : 'RECEPTION & VIEWING AREA', -lx, (HUB.reception.z0 + HUB.reception.z1) / 2, 'rgba(20, 38, 78, 0.88)', '#ffffff');
-  if (MID) {
-    label('SEATING & VIEWING', -lx, (HUB.backL.z0 + HUB.backL.z1) / 2, 'rgba(20, 38, 78, 0.88)', '#ffffff');
-    label('SEATING & VIEWING', lx, (HUB.viewR.z0 + HUB.viewR.z1) / 2, 'rgba(20, 38, 78, 0.88)', '#ffffff');
-  }
+  if (MID) label('COURTSIDE SEATING', lx, (HUB.viewR.z0 + HUB.viewR.z1) / 2, 'rgba(20, 38, 78, 0.88)', '#ffffff');
   label('STORAGE 1', lx, (HUB.hhStore.z0 + HUB.hhStore.z1) / 2, ...navyTag);
-  label('STORAGE 2', lx, (HUB.schoolStore.z0 + HUB.schoolStore.z1) / 2, ...goldTag);
+  label('STORAGE 2', MID ? -lx : lx, (HUB.schoolStore.z0 + HUB.schoolStore.z1) / 2, ...goldTag);
   scene.add(labels);
 
   const enclosure = new THREE.Group();
@@ -1909,8 +1962,8 @@ export async function createPhase2(renderer, { size = '', logoUrl = 'assets/logo
     return u * u * (3 - 2 * u);
   };
   const land = (u) => 1 - Math.pow(1 - THREE.MathUtils.clamp(u, 0, 1), 3);
-  const unitList = storage ? [units.leftNavy, units.leftGold, units.hhStore, units.schoolStore] : MID ? [units.viewL, units.reception, units.hhStore, units.viewR, units.schoolStore] : [units.reception, units.hhStore, units.schoolStore];
-  if (MID) for (const Bx of [BUILD, FULL_BUILD]) Bx.units = [0.6, 1.6, 2.6, 3.6, 4.6];
+  const unitList = storage ? [units.leftNavy, units.leftGold, units.hhStore, units.schoolStore] : MID ? [units.schoolStore, units.reception, units.hhStore, units.viewR] : [units.reception, units.hhStore, units.schoolStore];
+  if (MID) for (const Bx of [BUILD, FULL_BUILD]) Bx.units = [0.6, 1.6, 2.6, 3.6];
   const leftStores = storage ? [units.leftNavy, units.leftGold] : [];
   const tmp = new THREE.Vector3();
   const curve = (pts) => new THREE.CatmullRomCurve3(pts.map(([x, z]) => new THREE.Vector3(x, 0, z)), false, 'centripetal');
@@ -2218,8 +2271,8 @@ const MID_SHOTS = {
   slam: { label: 'Back hoop', pos: [-3.2, 2.3, 4.5], target: [0, 2.8, -6.0], fov: 46, state: {} },
   entr: { label: 'Entrance hoop', pos: [2.8, 2.0, -4.0], target: [-0.3, 2.0, 10.5], fov: 54, state: {} },
   rec: { label: 'Reception', pos: [-8.05, 1.7, 10.4], target: [-9.0, 1.15, 0.6], fov: 64, state: {} },
-  viewR: { label: 'Seating, right', pos: [8.6, 1.45, 4.2], target: [-4.0, 1.2, -0.4], fov: 62, state: {} },
-  viewL: { label: 'Seating, left', pos: [-8.7, 1.45, -6.6], target: [2.0, 1.3, 2.4], fov: 64, state: {} },
+  viewR: { label: 'Courtside seating', pos: [9.0, 2.3, 10.7], target: [-3.0, 1.0, -2.0], fov: 58, state: {} },
+  stores: { label: 'Stores', pos: [0.0, 1.9, 5.5], target: [0.0, 1.4, -7.0], fov: 70, state: { storeDoors: 1 } },
   gallery: { label: 'Seating from the court', pos: [3.0, 1.7, 7.2], target: [9.0, 1.2, 1.9], fov: 56, state: {} },
   wide: { label: 'Whole court', pos: [-5.4, 5.2, 10.2], target: [1.0, 0.4, 0.0], fov: 64, state: {} },
   night: { label: 'Night', pos: [-14.5, 2.6, 24.0], target: [-0.6, 2.8, 2.0], fov: 42, state: { night: true } },
