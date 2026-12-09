@@ -157,11 +157,9 @@ An example term-time week. Sessions and times are to be confirmed.
 - **Holiday camps:** for your families, with funded places for eligible pupils.
 - **Planning and paperwork:** planning, consents and a pack for your governors.
 - **Safeguarding first:** DBS-checked, Basketball England accredited coaches.
-- **PE lesson support (optional):** our coaches alongside your teachers.
-- **Teacher CPD (optional):** practical training so every teacher feels confident.
-- Footnote: Optional extras can be paid from your PE and sport funding.
+- Footnote: Concept, subject to planning and consents.
 
-**Presenter's notes:** A turnkey package: the head's staff do nothing they don't want to. The two optional extras are the only things the school ever pays for, and they can come from PE and sport funding.
+**Presenter's notes:** A turnkey package: the head's staff do nothing they don't want to.
 
 ### Slide 11: What it costs your school
 
