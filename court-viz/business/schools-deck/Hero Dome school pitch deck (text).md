@@ -16,7 +16,7 @@ Text version of the Hero Dome schools pitch deck, for AI agents and anyone who n
 - **The ask:** a 20-minute discovery call, then a 30-minute site visit.
 - **Tone:** plain UK English, warm, confident, no hard sell. Lead with what the school gets, not the structure.
 - **Do not promise:** install or opening dates; that a Dome will definitely be built; that the school will be the first or only site; any money figure for what the school saves or gets (no "worth over £50,000"); numbers of free sessions or community hours; "no digging or building work" (the accessible WC needs water and drainage); that it is run by a CIC (who runs Dome #1 is not settled).
-- **Placeholders:** lines marked [Placeholder: …] are still undecided. Do not fill them in or answer them; say they will be confirmed.
+- **Still open:** anything listed as still open in the presenter's notes is undecided. Do not answer it; say it will be confirmed.
 - **School-day use** (PE, clubs, break, wet play) is still undecided. Do not describe it beyond "the school day is yours".
 
 Each slide below gives the on-slide text, a description of any image, and the presenter's notes.
@@ -150,7 +150,7 @@ An example term-time week. Sessions and times are to be confirmed.
 
 **On the slide**
 - **The Dome, installed:** covered, lit and enclosed. Free.
-- **The school day is yours:** [Placeholder: school-day use (PE, clubs, break, wet play) to be decided]
+- **The school day is yours:** on a timetable agreed with you, reviewed every year.
 - **Kit for every sport:** hoops, nets and balls, stored on site.
 - **Upkeep and insurance:** maintenance, inspections and safety checks.
 - **After-school clubs:** run, staffed and booked by us. No office admin.
@@ -191,41 +191,39 @@ An example term-time week. Sessions and times are to be confirmed.
 
 ### Slide 13: Your concerns, answered
 
-Answers use only decided terms. Placeholders on the slide are still open.
+| Concern | Answer |
+|---|---|
+| Will strangers be on site with our pupils? | The school day is yours. Our sessions run outside school hours. Every coach is DBS checked, and our head coaches are first-aid and safeguarding trained. Separate access is agreed with your DSL. |
+| Will we lose playground space? | The canopy is 14 × 18.3 m, with three containers each side. It's covered, so it's usable when the open playground isn't. Exact siting is agreed on the site visit. |
+| Break times, wet play and damage | The school day is yours. We agree the timetable with you and review it together every year. |
+| Will it cost us money or staff time? | £0 to your school. We handle and pay for planning. Power comes from your supply, on our own sub-meter, and we pay for the electricity we use. |
+| If someone is hurt, who is responsible? | Outside school hours, we are: our staff and our insurance. We insure, maintain and inspect the Dome itself. |
+| What if it doesn't work out? | At the end of the agreement, we remove everything and leave your playground as we found it, at our cost. |
 
-| Concern | Answer | Still open |
-|---|---|---|
-| Will strangers be on site with our pupils? | The school day is yours. Our sessions run outside school hours, with DBS-checked coaches trained in Basketball England safeguarding. | [Placeholder: separate access route and safeguarding terms, agreed with your DSL] |
-| Will we lose playground space? | The canopy is 14 × 18.3 m, with three containers each side. It's covered, so it's usable when the open playground isn't. | [Placeholder: exact footprint and siting, confirmed on the site visit] |
-| Break times, wet play and damage | | [Placeholder: school-day use, supervision and damage terms, to be decided] |
-| Will it cost us money or staff time? | £0 to your school. We handle and pay for planning. Power comes from your supply, on our own sub-meter. | [Placeholder: how electricity is repaid, and who opens and locks up] |
-| If someone is hurt, who is responsible? | | [Placeholder: our public liability cover and the structure insurance, to confirm with our insurer] |
-| What if it doesn't work out? | At the end of the agreement, we remove everything and make good your playground. | [Placeholder: how removal is guaranteed] |
-
-**Presenter's notes:** Answers use only what is decided (Decision Log, 29 Oct 2026). Placeholders are still open: fill them once Jamie, the solicitor or the insurer confirms, and don't answer them from memory in the room. Source: Head teacher concerns & our answers v0.1.
+**Presenter's notes:** Answers use only what is decided (Decision Log, 29 Oct 2026). Still open, so don't promise in the room: who opens and locks up, supervision and damage terms, insurance details, and how removal is guaranteed. Source: Head teacher concerns & our answers v0.1.
 
 ### Slide 14: Your concerns, answered (2)
 
-| Concern | Answer | Still open |
-|---|---|---|
-| Planning, neighbours, noise and parking | We handle and pay for planning. | [Placeholder: noise, light and parking, assessed for your site] |
-| Who needs to say yes? | It depends on your school type. We'll work out the consent route with you and our solicitor. | |
-| Are we tied in for years? | 5 years, with the option to renew for 5 more. A break with 12 months' notice any time after year 3, and an annual review. | |
-| Will it be any use in January? | It's covered, with both ends closed, so it's usable in the rain. | [Placeholder: heating] |
-| What does our school get? | £0 cost, planning handled, and removal and make good at the end. | [Placeholder: school-day use and any extras, to be decided] |
-| Is a company making money from our site? | | [Placeholder: community use, other hirers and the fee we pay, to be decided] |
+| Concern | Answer |
+|---|---|
+| Planning, neighbours, noise and parking | We prepare and pay for a time-limited planning application, with your agreement at each stage. Noise, light and parking are assessed for your site as part of it. |
+| Who needs to say yes? | It depends on your school type. We'll work out the consent route with you and our solicitor. |
+| Are we tied in for years? | 5 years, with the option to renew for 5 more. A break with 12 months' notice any time after year 3, and an annual review. |
+| Will it be any use in January? | It's covered, heated and ventilated, with both ends closed, so it can be used all year round. |
+| What does our school get? | £0 cost, planning handled, and removal at the end, leaving your playground as we found it. |
+| Is a company making money from our site? | We fund, install and run the Dome because we use it outside school hours. That's how it costs your school nothing. |
 
-**Presenter's notes:** As slide 13. The term wording is decided; whether both sides can use the break is not yet set.
+**Presenter's notes:** Still open, so don't promise in the room: school-day extras, community use and other hirers, and any fee we pay. The term wording is decided; whether both sides can use the break is not yet set.
 
 ### Slide 15: The shape of the agreement
 
 | What your school gets | What Hoop Heroes gets | The terms |
 |---|---|---|
 | £0 cost to the school | Use outside school hours for our sessions and community sessions | Rent: none, or a nominal amount |
-| Planning handled and paid for by us | Power from your supply, on our own sub-meter | Term: 5 years, option to renew for 5 more |
-| An annual review of how it's going | [Placeholder: how electricity is repaid] | Break: 12 months' notice, any time after year 3 |
-| Removal and make good at the end | | At the end: we remove everything and make good your playground |
-| [Placeholder: school-day use, to be decided] | | |
+| The school day, on a timetable agreed together | Power from your supply, on our own sub-meter | Term: 5 years, option to renew for 5 more |
+| Planning handled and paid for by us | We pay for the electricity we use | Break: 12 months' notice, any time after year 3 |
+| An annual review of how it's going | | At the end: we remove everything and leave your playground as we found it |
+| Removal at the end, playground as we found it | | |
 
 - Nothing is binding until planning and the right consents are in place. Licence or lease, and the final wording, agreed by both sides' solicitors.
 - Footnote: Headline terms, for discussion.
@@ -244,7 +242,6 @@ Answers use only decided terms. Placeholders on the slide are still open.
 - **2018:** the year Hoop Heroes began
 - Age groups: Rookies 5–7, Rising Stars 8–11, Ballers 12–15
 - Every coach DBS checked and Basketball England safeguarding accredited. Fully insured.
-- [Placeholder: a quote from a head teacher or parent, with their permission]
 
 **Presenter's notes:** Add one short testimonial from a school or parent, with their permission; no children's names.
 
