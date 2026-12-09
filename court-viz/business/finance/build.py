@@ -5,7 +5,7 @@ from openpyxl.utils import get_column_letter as CL
 from openpyxl.chart import BarChart, Reference
 from openpyxl.comments import Comment
 
-OUT = '/tmp/claude-0/-home-user-claude/2e9593c9-8253-5edb-b8a0-36677906ecc4/scratchpad/finance/Hero Dome 3-year model v0.2 DRAFT.xlsx'
+OUT = '/tmp/claude-0/-home-user-claude/2e9593c9-8253-5edb-b8a0-36677906ecc4/scratchpad/finance/Hero Dome 3-year model v0.3 DRAFT.xlsx'
 F = 'Arial'
 NAVY, GOLD = '14264E', 'FBA91A'
 f_base = Font(name=F, size=10)
@@ -159,11 +159,18 @@ p('gc1', 'Share of their coaching cost paid by grants, Year 1', '% of cost', 0, 
 p('gc2', 'Share paid by grants, Year 2', '% of cost', [0.25, 0.5, 0.75], 'Desk estimate: once a CIC is set up after Dome #1 is proven', PCT)
 p('gc3', 'Share paid by grants, Year 3', '% of cost', [0.5, 0.75, 1.0], 'Desk estimate', PCT)
 
-sec('Dome running costs')
-p('fin', 'Supplier finance (Zappshelter package)', '£/month', 2000, 'Indicative: Zappshelter, Peter Laird, 29 Oct 2026: about £2,000 + VAT a month over 5 years (about £3,000 over 3) for the £87,343 + VAT package. Containers not included. VAT treatment to confirm', GBP)
+sec('Dome size: medium (14 × 18.3 m canopy, 16 × 12 m court)')
+p('up', 'Size uplift on Dome costs', '% on 17 m basis', 0.30, 'Jamie, 9 Dec 2026: +30% on every Dome cost (about a third longer, slightly narrower) until Zappshelter quote the 14 m span', PCT)
+p('upc', 'Size uplift on containers', '% on 17 m basis', 0.50, 'Jamie, 9 Dec 2026: six 20 ft equivalents instead of four', PCT)
+
+sec('Dome running costs (17 m basis, before the size uplift)')
+p('fin0', 'Supplier finance (Zappshelter package), 17 m basis', '£/month', 2000, 'Indicative: Zappshelter, Peter Laird, 29 Oct 2026: about £2,000 + VAT a month over 5 years (about £3,000 over 3) for the £87,343 + VAT package. Containers not included. VAT treatment to confirm', GBP)
 p('finm', 'Finance term', 'months', 60, 'Indicative, as above')
-p('run', 'Running: insurance, power, maintenance, fabric fund', '£/month', [1000, 1000, 750], 'Desk estimate: HHOS 2.0 £6k–£12k a year', GBP)
-p('heat', 'Heating, per winter (Nov to Mar)', '£/winter', [9500, 7550, 7550], 'Desk estimate: £5.6k–£9.5k per winter (options paper v1.0); to re-estimate', GBP)
+p('run0', 'Running: insurance, power, maintenance, fabric fund, 17 m basis', '£/month', [1000, 1000, 750], 'Desk estimate: HHOS 2.0 £6k–£12k a year', GBP)
+p('heat0', 'Heating, per winter (Nov to Mar), 17 m basis', '£/winter', [9500, 7550, 7550], 'Desk estimate: £5.6k–£9.5k per winter (options paper v1.0); to re-estimate', GBP)
+d('fin', 'Supplier finance, medium Dome', '£/month', '#{fin0}*(1+#{up})', 'Formula: 17 m basis + size uplift', GBP)
+d('run', 'Running costs, medium Dome', '£/month', '#{run0}*(1+#{up})', 'Formula: 17 m basis + size uplift', GBP)
+d('heat', 'Heating per winter, medium Dome', '£/winter', '#{heat0}*(1+#{up})', 'Formula: 17 m basis + size uplift', GBP)
 p('rent', 'Rent to the school', '£/month', 0, 'Jamie, 29 Oct 2026: zero rent under the school agreement', GBP)
 p('mkt', 'Marketing', '£/month', [300, 300, 400], 'Desk estimate', GBP)
 p('adm', 'Admin and systems', '£/month', 250, 'Desk estimate', GBP)
@@ -372,14 +379,14 @@ S.add_chart(ch, f'G4')
 # ---------------- Build and funding ----------------
 B = wb.create_sheet('Build and funding')
 B['A1'] = 'Hero Dome: build cost and how it is paid for'; B['A1'].font = f_h
-B['A2'] = 'Ex VAT unless stated. A floor, not a budget: formal quotes still needed (Project Overview v0.2, cost sheet v6.6).'; B['A2'].font = f_note
+B['A2'] = 'Ex VAT unless stated. Medium Dome: 17 m quotes and estimates plus the size uplift (Assumptions). A floor, not a budget: formal quotes still needed.'; B['A2'].font = f_note
 for c, t in zip('ABCDE', ['Item', 'Low £', 'High £', 'Middle £', 'Source / label']):
     B[f'{c}4'] = t; B[f'{c}4'].font = f_sec; B[f'{c}4'].fill = fill_sec
 items = [
-    ('Zappshelter package: 17 × 12.2 m canopy, branded covers, end walls, roller door, fire door, install', 87343, 87343, 'Quote: Zappshelter, Peter Laird, 29 Oct 2026 (includes container mounting kit and plant hire)'),
-    ('Containers: 40 ft reception + 2 × 20 ft stores', 8600, 12000, 'Indicative low: Zappshelter 29 Oct, 2 × 40 ft at about £4,300 each delivered (rental option £112/month each). High: desk estimate for converted units'),
+    ('Zappshelter package: 14 × 18.3 m canopy, branded covers, end walls, roller door, fire door, install', 87343, 87343, 'Quote for 17 × 12.2 m: Zappshelter, Peter Laird, 29 Oct 2026 (includes container mounting kit and plant hire) + size uplift'),
+    ('Containers: 40 ft reception + 4 × 20 ft (2 stores, 2 seating and viewing)', 8600, 12000, 'Basis: Zappshelter 29 Oct, 2 × 40 ft at about £4,300 each delivered; high is a desk estimate for converted units. + container uplift', 'c'),
     ('Reception fit-out and accessible WC', 12000, 20000, 'Placeholder: unpriced (new spec, 29 Oct 2026)'),
-    ('Court tiles, custom multi-sport, 15.0 × 10.2 m', 6250, 6250, 'Quote: Net World Sports Q00129975, 28 Oct 2026 (logo, edging, basketball, pickleball and badminton lines). Shipping to confirm'),
+    ('Court tiles, custom multi-sport, 16 × 12 m court', 6250, 6250, 'Quote for 15.0 × 10.2 m: Net World Sports Q00129975, 28 Oct 2026 + size uplift. Shipping to confirm'),
     ('Run-off tiles', 2552, 3358, 'Desk estimate, cost sheet v6.6'),
     ('Three movable hoops', 4000, 4000, 'Jamie assumption, 28 Oct 2026'),
     ('LED lighting and electrics', 3650, 6650, 'Electrician £650 (desk) + lighting placeholder £3k–£6k'),
@@ -387,9 +394,11 @@ items = [
     ('Planning, structural and safety fees', 5813, 9423, 'Planning £2,813–£3,423 (list + desk calc) + professionals placeholder £3k–£6k'),
 ]
 r = 5
-for name, lo, hi, src in items:
-    B[f'A{r}'] = name; B[f'B{r}'] = lo; B[f'C{r}'] = hi; B[f'D{r}'] = f'=AVERAGE(B{r}:C{r})'; B[f'E{r}'] = src
-    for c in 'BC': B[f'{c}{r}'].font = f_in
+for it in items:
+    name, lo, hi, src = it[:4]
+    u = L('upc') if len(it) > 4 else L('up')
+    B[f'A{r}'] = name; B[f'B{r}'] = f'={lo}*(1+{u})'; B[f'C{r}'] = f'={hi}*(1+{u})'; B[f'D{r}'] = f'=AVERAGE(B{r}:C{r})'; B[f'E{r}'] = src
+    for c in 'BC': B[f'{c}{r}'].font = f_base
     for c in 'BCD': B[f'{c}{r}'].number_format = GBP
     B[f'A{r}'].font = f_base; B[f'D{r}'].font = f_base; B[f'E{r}'].font = f_note
     r += 1
@@ -403,7 +412,7 @@ for c, t in zip('ABCDE', ['Paid for by', 'Low £', 'High £', 'Middle £', 'Sour
     B[f'{c}{r}'] = t; B[f'{c}{r}'].font = f_sec; B[f'{c}{r}'].fill = fill_sec
 r += 1; f0 = r
 fund = [
-    ('Supplier finance (Zappshelter package)', 87343, 87343, 'Indicative: Zappshelter HP, about £2,000 + VAT a month over 5 years (in the model)'),
+    ('Supplier finance (Zappshelter package)', f'=87343*(1+{L("up")})', f'=87343*(1+{L("up")})', 'Indicative: Zappshelter HP, about £2,000 + VAT a month over 5 years on the 17 m quote, + size uplift (in the model)'),
     ('Grants via a CIC', 0, 0, 'None for Dome #1: it runs through the Ltd (Jamie, 29 Oct 2026). A CIC is considered for Domes #2 and #3'),
     ('Sponsorship (boards, kit)', 0, 5000, 'Desk estimate: local business sponsors on the arena boards'),
 ]
@@ -430,7 +439,7 @@ heads = ['Route', 'What it pays for', 'Who applies', 'Typical size', 'Status']
 for i, t in enumerate(heads):
     c = FR.cell(row=4, column=i + 1, value=t); c.font = f_sec; c.fill = fill_sec
 routes = [
-    ('Supplier finance (Zappshelter HP or lease)', 'Canopy, covers, end walls, doors, install', 'Hoop Heroes Ltd (or CIC)', '~£2,000 + VAT/month over 5 years, or ~£3,000 over 3', 'Indicative (29 Oct 2026); terms, VAT and guarantee to confirm'),
+    ('Supplier finance (Zappshelter HP or lease)', 'Canopy, covers, end walls, doors, install', 'Hoop Heroes Ltd (or CIC)', '~£2,600 + VAT/month over 5 years for the medium Dome (£2,000 on the 17 m quote + 30%)', 'Indicative (29 Oct 2026) + size uplift; terms, VAT and guarantee to confirm'),
     ('National Lottery Awards for All', 'Community sessions, kit, small capital', 'CIC', 'Up to £20,000', 'To verify; not open to profit-making companies'),
     ('Sport England Movement Fund', 'Projects getting inactive groups active, incl. kit', 'CIC', 'Up to £15,000 (often crowdfund-matched)', 'To verify'),
     ('Holiday Activities and Food (Buckinghamshire Council)', 'Free holiday places for eligible children', 'Hoop Heroes Ltd as approved provider', 'Per place per day', 'To verify rate and provider route'),
@@ -460,7 +469,7 @@ for c, w in zip('ABCDE', [42, 40, 30, 30, 40]):
 
 # ---------------- Read me ----------------
 RM = wb.create_sheet('Read me', 0)
-RM['A1'] = 'Hero Dome 3-year model, v0.2 DRAFT (30 Oct 2026)'; RM['A1'].font = f_h
+RM['A1'] = 'Hero Dome 3-year model, v0.3 DRAFT (9 Dec 2026): medium Dome'; RM['A1'].font = f_h
 lines = [
     'Internal. Not for schools. A desk model for discussion, not a forecast, quote or advice.',
     '',
