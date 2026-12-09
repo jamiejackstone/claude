@@ -77,7 +77,7 @@ p('uptake3', 'Members on a 3-a-week plan', '% of members', [0.03, 0.05, 0.08], '
 p('addon3', '3-a-week plan price, on top of the membership', '£/month', 40, 'Jamie, 29 Oct 2026', GBP2)
 p('join', 'Joining fee per new member', '£', 45, 'Jamie, 29 Oct 2026. Families moving in from today\'s classes don\'t pay it', GBP)
 p('churn', 'Members leaving each month (replaced by new joiners)', '% a month', 0.025, 'Desk estimate; to replace with TeamUp actuals', PCT)
-p('size', 'Average children per class', 'children', 18, 'Actual: 140 bookings across 8 classes (TeamUp, 26 Oct 2026); class cap placeholder 20')
+p('size', 'Average children per class in the Dome', 'children', 18, 'Actual today: 140 bookings across 8 classes (TeamUp, 26 Oct 2026). The medium Dome\'s 16 × 12 m court fits classes of 30: try 24 here to see what bigger classes are worth')
 p('weeks', 'Coaching weeks a year (classes)', 'weeks', 39, 'Actual: halls booked 39 weeks a year (Court Hub vs hall hire v0.1)')
 p('frs', 'Flat Rate VAT on sales', '% of gross', 0.085, 'Desk estimate: FRS rate for sport/leisure; HHR1 is on the FRS (Jamie, 26 Oct). Confirm with the accountant', PCT)
 p('payfee', 'Card and payment fees', '% of sales', 0.02, 'Desk estimate (Stripe)', PCT)
@@ -146,9 +146,6 @@ p('l3', 'League players, Year 3', 'players', [32, 48, 80], 'Desk estimate')
 p('lsess', 'League sessions a week', 'sessions', 2, 'Desk estimate')
 
 sec('Other income')
-p('s1', 'School PE support and CPD, Year 1', '£/year', [1500, 3000, 4000], 'Desk estimate; paid by the school from its PE and Sport Premium (revenue only)', GBP)
-p('s2', 'School PE support and CPD, Year 2', '£/year', [2500, 4000, 6000], 'Desk estimate', GBP)
-p('s3', 'School PE support and CPD, Year 3', '£/year', [3000, 5000, 8000], 'Desk estimate', GBP)
 p('x1', 'Hire of unused hours, Year 1', '£/year', [0, 0, 1000], 'Desk estimate; school agreement and VAT to check', GBP)
 p('x2', 'Hire of unused hours, Year 2', '£/year', [0, 1500, 3000], 'Desk estimate', GBP)
 p('x3', 'Hire of unused hours, Year 3', '£/year', [1000, 3000, 5000], 'Desk estimate', GBP)
@@ -263,9 +260,8 @@ mrow(22, 'Holiday camps', lambda c, p: f'={CAL("C", c)}*5*{yr("cs", c)}*{yr("c",
 mrow(23, 'Funded holiday places (HAF)', lambda c, p: f'={CAL("D", c)}*{L("hdays")}*{yr("h", c)}*{L("hrate")}', key='i_haf')
 mrow(24, 'Breakfast All Stars', lambda c, p: f'={L("bmorn")}*{TW}*{yr("b", c)}*{L("bprice")}*{net}', key='i_bfast')
 mrow(25, '3x3 leagues', lambda c, p: f'={yr("l", c)}*{L("lfee")}*{L("lterms")}/12*{net}', key='i_lg')
-mrow(26, 'School PE support and CPD', lambda c, p: f'={yr("s", c)}/12*{net}', key='i_sch')
-mrow(27, 'Hire of unused hours', lambda c, p: f'={yr("x", c)}/12*{net}', key='i_hire')
-mrow(28, 'Grants for community sessions', lambda c, p: f'={L("cmty")}*{TW}*{L("sess")}*{yr("gc", c)}', key='i_grant')
+mrow(26, 'Hire of unused hours', lambda c, p: f'={yr("x", c)}/12*{net}', key='i_hire')
+mrow(27, 'Grants for community sessions', lambda c, p: f'={L("cmty")}*{TW}*{L("sess")}*{yr("gc", c)}', key='i_grant')
 mrow(29, 'Total income', lambda c, p: f'=SUM({c}16:{c}28)', bold=True, fill=fill_tot, key='inc')
 
 header(31, 'DIRECT COSTS')
@@ -336,7 +332,7 @@ srow('Memberships, multi-session plans and joining fees', f'={L("bm")}*{L("fee")
 srow('Birthday parties and 3x3 tournaments', 0, custom=lambda col: f'{sumyr("i_party", col)}+{sumyr("i_tour", col)[1:]}')
 srow('Holiday camps and funded places', 0, custom=lambda col: f'{sumyr("i_camp", col)}+{sumyr("i_haf", col)[1:]}')
 srow('Breakfast All Stars and leagues', 0, custom=lambda col: f'{sumyr("i_bfast", col)}+{sumyr("i_lg", col)[1:]}')
-srow('School PE support, hire and grants', 0, custom=lambda col: f'{sumyr("i_sch", col)}+{sumyr("i_hire", col)[1:]}+{sumyr("i_grant", col)[1:]}')
+srow('Hire of unused hours and grants', 0, custom=lambda col: f'{sumyr("i_hire", col)}+{sumyr("i_grant", col)[1:]}')
 r_inc1 = r - 1
 r_inc = srow('Total income', f'=SUM(B{r_inc0}:B{r_inc1})', bold=True, fill=fill_tot, custom=lambda col: f'=SUM({col}{r_inc0}:{col}{r_inc1})')
 r += 1
@@ -443,7 +439,6 @@ routes = [
     ('National Lottery Awards for All', 'Community sessions, kit, small capital', 'CIC', 'Up to £20,000', 'To verify; not open to profit-making companies'),
     ('Sport England Movement Fund', 'Projects getting inactive groups active, incl. kit', 'CIC', 'Up to £15,000 (often crowdfund-matched)', 'To verify'),
     ('Holiday Activities and Food (Buckinghamshire Council)', 'Free holiday places for eligible children', 'Hoop Heroes Ltd as approved provider', 'Per place per day', 'To verify rate and provider route'),
-    ('PE and Sport Premium (paid by the school)', 'PE lesson support and teacher CPD (revenue only)', 'School buys from Hoop Heroes Ltd', '£6,240 + £10 per pupil per school a year', 'Actual (GOV.UK 2026/27); cannot fund the build'),
     ('Basketball England and wheelchair basketball funds', 'Basketball kit, sports wheelchairs, coach courses', 'CIC or affiliated club', 'Small grants', 'To verify'),
     ('Local council community grants, Section 106 / CIL', 'Facility capital in the community', 'CIC', 'Varies', 'To verify with Buckinghamshire Council'),
     ('Local business sponsorship', 'Dome boards, kit, team shirts', 'Hoop Heroes Ltd', '£500–£5,000 a year', 'Idea'),
@@ -456,7 +451,7 @@ FR[f'A{r}'] = 'How the two companies work together (proposal, for the accountant
 struct = [
     'DECIDED (Jamie, 29 Oct 2026): Dome #1 runs through Hoop Heroes Region 1 Ltd. Once it is open and proven, look at whether a CIC helps fund Domes #2 and #3. Goal: three Domes. The proposal below is for that later stage.',
     'Hero Dome CIC (to be formed): holds the community side. Applies for grants, runs free and community sessions (SEND, wheelchair, girls-only, free sessions), and can hold kit and grant-funded parts of the building.',
-    'Hoop Heroes Region 1 Ltd: runs the paid programme (memberships, parties, camps, breakfast, leagues, school PE support) and pays the CIC an arm\'s-length fee for its use of the space and kit.',
+    'Hoop Heroes Region 1 Ltd: runs the paid programme (memberships, parties, camps, breakfast, leagues) and pays the CIC an arm\'s-length fee for its use of the space and kit.',
     'The school licenses the site to whichever body holds the Dome; the agreement allows assignment to the CIC later.',
     'Questions to settle first: the CIC asset lock; whether the sports-hire VAT exemption stops the CIC reclaiming VAT on the build; Flat Rate VAT limits for the Ltd; related-party rules and an independent CIC director.',
     'KB position (Project Overview v0.2, decision D1): "Ltd first", forming the CIC when a named grant needs it, is recommended and awaiting Jamie.',
