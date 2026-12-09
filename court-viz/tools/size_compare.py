@@ -191,11 +191,11 @@ def plan_b(ox, oy, length=2 * L40, cl=21.0, units=None):
 
 W, H = 1587, 1123
 L20 = 6.096
-# the medium Hero Dome, as built in the 3D concept (Jamie, 8 Dec 2026): two stores at most, the rest reception and
-# seating; listed from the back wall (fire exit) to the entrance end (roller door)
+# the medium Hero Dome, as built in the 3D concept (Jamie, 9 Dec 2026): a 40 ft and a 20 ft each side, the two
+# 20 ft stores at the back; listed from the back wall (fire exit) to the entrance end (roller door)
 MID_UNITS = (
-    [(L20, "SEATING & VIEWING 20 ft"), (2 * L20, "RECEPTION, WC & VIEWING 40 ft")],
-    [(L20, "STORE 1 · 20 ft"), (L20, "SEATING & VIEWING 20 ft"), (L20, "STORE 2 · 20 ft")],
+    [(L20, "STORE 2 · 20 ft"), (2 * L20, "RECEPTION, WC & VIEWING 40 ft")],
+    [(L20, "STORE 1 · 20 ft"), (2 * L20, "COURTSIDE SEATING 40 ft")],
 )
 
 
@@ -206,7 +206,7 @@ def sheet_plan():
     out.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">')
     rect(0, 0, W, H, "#f8fafc")
     text(60, 70, "HERO DOME · FLOOR PLAN", 40, INK, 400, family="Lilita One")
-    text(60, 100, "Concept only. 14 m span × 18.3 m on three 20 ft containers a side. Court along the length, a hoop at each end wall.", 16, MUTED)
+    text(60, 100, "Concept only. 14 m span × 18.3 m on a 40 ft and a 20 ft container a side. Court along the length, a hoop at each end wall.", 16, MUTED)
     S0, S = S, 38
     ox, oy = 790, 205
     plan_b(ox, oy, length=3 * L20, cl=16.0, units=MID_UNITS)
@@ -226,7 +226,7 @@ def sheet_plan():
         ("Height at the crown", "about 6.8 m (to confirm)"),
         ("Hoops", "2 portable, at the end walls"),
         ("Children's racket courts", "3, nets down the middle"),
-        ("Containers", "6 × 20 ft: 2 stores, 4 reception and seating"),
+        ("Containers", "2 × 40 ft + 2 × 20 ft stores"),
     ]
     ty = 170
     rect(60, ty - 26, 680, 38, NAVY)
@@ -252,8 +252,9 @@ def sheet_plan():
     ny = 830
     text(60, ny, "LAYOUT", 22, INK, 400, family="Lilita One")
     notes = [
-        "Two stores at most; the other four containers are reception, check-in, WC and seating.",
-        "Seating units have a low sill, glass to the court and two rows of seats.",
+        "A 40 ft and a 20 ft each side; the two 20 ft equipment stores at the back.",
+        "Reception 40 ft: check-in, accessible WC and a glazed viewing window.",
+        "Courtside seating 40 ft: open to the court, with tiered benches.",
         "Roller door in the corner of the entrance end, clear of the hoop.",
         "Run-off at each end is about 1.15 m: hoop bases to be checked with the supplier.",
     ]
@@ -270,12 +271,12 @@ def sheet_plan():
 
 
 def sheet_mid():
-    """Second sheet: the middle option (three 20 ft containers a side) with all three options compared."""
+    """Second sheet: the middle option (a 40 ft and a 20 ft container a side) with all three options compared."""
     out.clear()
     out.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">')
     rect(0, 0, W, H, "#f8fafc")
     text(60, 70, "HERO DOME · MIDDLE OPTION", 40, INK, 400, family="Lilita One")
-    text(60, 100, "Concept only. 14 m span × 18.3 m, three 20 ft containers each side. Court along the length; hoops at the end walls, under the high point.", 16, MUTED)
+    text(60, 100, "Concept only. 14 m span × 18.3 m, a 40 ft and a 20 ft container each side. Court along the length; hoops at the end walls, under the high point.", 16, MUTED)
     plan_b(860, 250, length=3 * L20, cl=16.0, units=MID_UNITS)
     rows = [
         ("", "A · current", "C · middle", "B · longer"),
@@ -288,7 +289,7 @@ def sheet_mid():
         ("Court space per child, class of 30", "4.9 m²", "6.4 m²", "8.4 m²"),
         ("Hoops", "Sides, lower roof", "Ends, highest roof", "Ends, highest roof"),
         ("Children's racket courts", "3", "3", "4"),
-        ("Containers", "1 × 40 ft + 2 × 20 ft", "6 × 20 ft", "4 × 40 ft"),
+        ("Containers", "1 × 40 ft + 2 × 20 ft", "2 × 40 ft + 2 × 20 ft", "4 × 40 ft"),
     ]
     ty = 200
     for i, r in enumerate(rows):
@@ -304,7 +305,7 @@ def sheet_mid():
                 text(x, y, t, 14, INK if j == 0 else MUTED, 700 if j in (0, 2) else 400)
     notes = [
         "Middle option: about 30% more court than now, at less cost than the longer option.",
-        "Containers: two stores; the rest reception, WC, seating and viewing (Jamie, 8 Dec 2026).",
+        "Containers: a 40 ft and a 20 ft each side, stores at the back (Jamie, 9 Dec 2026).",
         "Roller door in a corner of the end wall, clear of the hoop.",
         "Run-off at the court ends is about 1.15 m: check the hoop bases fit.",
     ]

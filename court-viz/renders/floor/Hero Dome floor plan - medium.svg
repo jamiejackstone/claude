@@ -1,18 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1587" height="1123" viewBox="0 0 1587 1123">
 <rect x="0.0" y="0.0" width="1587.0" height="1123.0" fill="#f8fafc" stroke="none" stroke-width="0" />
 <text x="60.0" y="70.0" font-family="Lilita One, Arial, sans-serif" font-size="40" font-weight="400" fill="#14264e" text-anchor="start" >HERO DOME · FLOOR PLAN</text>
-<text x="60.0" y="100.0" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start" >Concept only. 14 m span × 18.3 m on three 20 ft containers a side. Court along the length, a hoop at each end wall.</text>
+<text x="60.0" y="100.0" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="400" fill="#475569" text-anchor="start" >Concept only. 14 m span × 18.3 m on a 40 ft and a 20 ft container a side. Court along the length, a hoop at each end wall.</text>
 <rect x="882.7" y="205.0" width="532.0" height="694.9" fill="#7d8186" stroke="none" stroke-width="0" />
 <rect x="790.0" y="205.0" width="92.7" height="230.6" fill="#14264e" stroke="#ffffff" stroke-width="1.5" />
-<text x="836.4" y="324.3" font-family="Montserrat, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 836.4 324.3)">SEATING &amp; VIEWING 20 ft</text>
+<text x="836.4" y="324.3" font-family="Montserrat, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 836.4 324.3)">STORE 2 · 20 ft</text>
 <rect x="790.0" y="437.6" width="92.7" height="461.3" fill="#14264e" stroke="#ffffff" stroke-width="1.5" />
 <text x="836.4" y="672.3" font-family="Montserrat, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 836.4 672.3)">RECEPTION, WC &amp; VIEWING 40 ft</text>
 <rect x="1414.7" y="205.0" width="92.7" height="230.6" fill="#14264e" stroke="#ffffff" stroke-width="1.5" />
 <text x="1461.1" y="324.3" font-family="Montserrat, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 1461.1 324.3)">STORE 1 · 20 ft</text>
-<rect x="1414.7" y="437.6" width="92.7" height="229.6" fill="#14264e" stroke="#ffffff" stroke-width="1.5" />
-<text x="1461.1" y="556.5" font-family="Montserrat, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 1461.1 556.5)">SEATING &amp; VIEWING 20 ft</text>
-<rect x="1414.7" y="669.3" width="92.7" height="229.6" fill="#14264e" stroke="#ffffff" stroke-width="1.5" />
-<text x="1461.1" y="788.1" font-family="Montserrat, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 1461.1 788.1)">STORE 2 · 20 ft</text>
+<rect x="1414.7" y="437.6" width="92.7" height="461.3" fill="#14264e" stroke="#ffffff" stroke-width="1.5" />
+<text x="1461.1" y="672.3" font-family="Montserrat, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 1461.1 672.3)">COURTSIDE SEATING 40 ft</text>
 <rect x="920.7" y="248.5" width="456.0" height="608.0" fill="#6e7276" stroke="none" stroke-width="0" />
 <rect x="920.7" y="248.5" width="456.0" height="608.0" fill="none" stroke="#fba91a" stroke-width="2.5" />
 <line x1="920.7" y1="552.5" x2="1376.7" y2="552.5" stroke="#fba91a" stroke-width="2.5" />
@@ -88,7 +86,7 @@
 <text x="72.0" y="476.0" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="700" fill="#14264e" text-anchor="start" >Children's racket courts</text>
 <text x="390.0" y="476.0" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="400" fill="#475569" text-anchor="start" >3, nets down the middle</text>
 <text x="72.0" y="514.0" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="700" fill="#14264e" text-anchor="start" >Containers</text>
-<text x="390.0" y="514.0" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="400" fill="#475569" text-anchor="start" >6 × 20 ft: 2 stores, 4 reception and seating</text>
+<text x="390.0" y="514.0" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="400" fill="#475569" text-anchor="start" >2 × 40 ft + 2 × 20 ft stores</text>
 <text x="60.0" y="590.0" font-family="Lilita One, Arial, sans-serif" font-size="22" font-weight="400" fill="#14264e" text-anchor="start" >MARKINGS</text>
 <text x="72.0" y="622.0" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="400" fill="#14264e" text-anchor="start" >· Court 16 × 12 m, gold boundary and halfway line (also the dodgeball line).</text>
 <text x="72.0" y="650.0" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="400" fill="#14264e" text-anchor="start" >· Keys 3.6 × 4.0 m, filled light grey, with a free-throw D as wide as the key.</text>
@@ -97,10 +95,11 @@
 <text x="72.0" y="734.0" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="400" fill="#14264e" text-anchor="start" >· No centre circle and no red line, to keep the floor clean.</text>
 <text x="72.0" y="762.0" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="400" fill="#14264e" text-anchor="start" >· Pickleball / badminton: three children's courts in green, nets down the middle.</text>
 <text x="60.0" y="830.0" font-family="Lilita One, Arial, sans-serif" font-size="22" font-weight="400" fill="#14264e" text-anchor="start" >LAYOUT</text>
-<text x="72.0" y="862.0" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="400" fill="#14264e" text-anchor="start" >· Two stores at most; the other four containers are reception, check-in, WC and seating.</text>
-<text x="72.0" y="890.0" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="400" fill="#14264e" text-anchor="start" >· Seating units have a low sill, glass to the court and two rows of seats.</text>
-<text x="72.0" y="918.0" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="400" fill="#14264e" text-anchor="start" >· Roller door in the corner of the entrance end, clear of the hoop.</text>
-<text x="72.0" y="946.0" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="400" fill="#14264e" text-anchor="start" >· Run-off at each end is about 1.15 m: hoop bases to be checked with the supplier.</text>
+<text x="72.0" y="862.0" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="400" fill="#14264e" text-anchor="start" >· A 40 ft and a 20 ft each side; the two 20 ft equipment stores at the back.</text>
+<text x="72.0" y="890.0" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="400" fill="#14264e" text-anchor="start" >· Reception 40 ft: check-in, accessible WC and a glazed viewing window.</text>
+<text x="72.0" y="918.0" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="400" fill="#14264e" text-anchor="start" >· Courtside seating 40 ft: open to the court, with tiered benches.</text>
+<text x="72.0" y="946.0" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="400" fill="#14264e" text-anchor="start" >· Roller door in the corner of the entrance end, clear of the hoop.</text>
+<text x="72.0" y="974.0" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="400" fill="#14264e" text-anchor="start" >· Run-off at each end is about 1.15 m: hoop bases to be checked with the supplier.</text>
 <rect x="60.0" y="1028.0" width="26.0" height="12.0" fill="#fba91a" stroke="none" stroke-width="0" />
 <text x="94.0" y="1040.0" font-family="Montserrat, Arial, sans-serif" font-size="13" font-weight="700" fill="#14264e" text-anchor="start" >Basketball and dodgeball</text>
 <rect x="320.0" y="1028.0" width="26.0" height="12.0" fill="#9bd13b" stroke="none" stroke-width="0" />
