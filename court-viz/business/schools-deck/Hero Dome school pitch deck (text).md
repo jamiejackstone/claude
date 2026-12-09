@@ -1,6 +1,6 @@
 # Hero Dome: school pitch deck (text version)
 
-Text version of the Hero Dome schools pitch deck, for AI agents and anyone who needs the content without the slides. Generated from the live deck on 16 November 2026 (18 slides).
+Text version of the Hero Dome schools pitch deck, for AI agents and anyone who needs the content without the slides. Generated from the live deck on 16 November 2026 (18 slides); sizes updated to the medium Hero Dome (14 × 18.3 m) on 9 December 2026.
 
 - **Live deck:** https://claude.ai/artifact/BExeLhW8PQoN2oUELP81Ly
 - **3D concept:** https://claude.ai/artifact/8vA8bnSnsFfczJXxV82EhW
@@ -77,8 +77,8 @@ Each slide below gives the on-slide text, a description of any image, and the pr
 ### Slide 5: What goes on your playground
 
 **On the slide**
-- **Footprint:** about 22 × 12 m (270 m², 2,900 sq ft), roughly the size of a tennis court
-- **Covered, enclosed, LED lit**, with a 14.8 × 10 m court
+- **Footprint:** about 19 × 18 m (345 m², 3,700 sq ft), a little bigger than a tennis court
+- **Covered, enclosed, LED lit**, with a 16 × 12 m court: room for a class of 30
 - **Dedicated, secure storage** for all the kit
 - **Reception and viewing area** with an accessible WC, step-free onto the court
 - **Sits on your existing playground**, on its own containers
@@ -87,12 +87,12 @@ Each slide below gives the on-slide text, a description of any image, and the pr
 
 **Image:** concept render of the Hero Dome from outside with its roller door down, showing the arched canopy on navy containers with "Hero Dome" on the side.
 
-**Presenter's notes:** A steel-framed fabric canopy on storage containers, over a tiled sports floor. The whole footprint, containers included, is about 22 × 12 m; a doubles tennis court is 23.8 × 11 m, so it is roughly one tennis court of playground. Under the canopy it is 17 × 12 m. It sits on hard standing the school already has, goes up in the school holidays and can be taken away. The 22 × 12 m footprint is a desk estimate: the canopy (17 × 12.19 m) is decided, the containers either side are not yet measured on a site. Offer the 3D model link if they want to look around.
+**Presenter's notes:** A steel-framed fabric canopy on storage containers, over a tiled sports floor. The whole footprint, containers included, is about 19 × 18 m (18.9 × 18.3 m); a doubles tennis court is 23.8 × 11 m, so it is a little more than one tennis court of playground. Under the canopy it is 14 × 18.3 m, with three 20 ft containers each side: two stores, and reception, WC, seating and viewing in the other four. The court is 16 × 12 m with a hoop at each end, about 6.4 m² per child for a class of 30. It sits on hard standing the school already has, goes up in the school holidays and can be taken away. The footprint is a desk estimate until the canopy supplier quotes for the 14 m span and the site is measured. Offer the 3D model link if they want to look around.
 
 ### Slide 6: What your site needs
 
 **On the slide**
-- **Space:** a flat, hard area of about 22 × 12 m, such as a playground, with a little room around it.
+- **Space:** a flat, hard area of about 19 × 18 m, such as a playground, with a little room around it.
 - **Surface:** tarmac or concrete, roughly level. The canopy sits on its containers rather than new foundations.
 - **Height:** about 8 m clear overhead: no cables, and any trees trimmed back.
 - **Access:** room for a lorry and a small crane on install day, and a route families can use out of hours without going through the school.
@@ -100,7 +100,7 @@ Each slide below gives the on-slide text, a description of any image, and the pr
 - **Water and drainage:** a connection nearby for the accessible WC. If there isn't one, we use a self-contained unit.
 - Closing line: We check all of this together on a 30-minute site visit.
 
-**Presenter's notes:** This screens out sites that won't work before anyone spends time on them. The 22 × 12 m footprint includes the containers; the canopy is about 7.6 m high at its crown. Still to confirm with the canopy supplier: crane and lorry access, clearances, how level the ground must be, and the WC water and drainage. How we repay the electricity is not yet decided.
+**Presenter's notes:** This screens out sites that won't work before anyone spends time on them. The 19 × 18 m footprint includes the containers; the canopy is about 6.8 m high at its crown (assumed for the 14 m span, to confirm). Still to confirm with the canopy supplier: crane and lorry access, clearances, how level the ground must be, and the WC water and drainage. How we repay the electricity is not yet decided.
 
 ### Slide 7: One space, many sports
 
@@ -113,7 +113,7 @@ Each slide below gives the on-slide text, a description of any image, and the pr
 
 **Images:** two concept renders: the Dome set up for pickleball (children with paddles either side of a low net), and for dodgeball (two teams either side of the halfway line with foam balls).
 
-**Presenter's notes:** Basketball runs as a mini court across the width or as 3x3 on one hoop, which also suits wheelchair basketball; sports wheelchairs are kept in the storage. Each sport has its own line colour: gold for basketball, green for pickleball, red for dodgeball. Colour-coded lines, portable nets and rolling hoops mean the court changes activity in minutes. Music, when a session needs it, comes from a portable speaker.
+**Presenter's notes:** Basketball runs end to end on the 16 × 12 m court, with a hoop at each end, or as 3x3 on one hoop, which also suits wheelchair basketball; sports wheelchairs are kept in the storage. Each sport has its own line colour: gold for basketball, green for pickleball, red for dodgeball. Colour-coded lines, portable nets and rolling hoops mean the court changes activity in minutes. Music, when a session needs it, comes from a portable speaker.
 
 ### Slide 8: A week at the Hero Dome
 
@@ -196,7 +196,7 @@ Answers use only decided terms. Placeholders on the slide are still open.
 | Concern | Answer | Still open |
 |---|---|---|
 | Will strangers be on site with our pupils? | The school day is yours. Our sessions run outside school hours, with DBS-checked coaches trained in Basketball England safeguarding. | [Placeholder: separate access route and safeguarding terms, agreed with your DSL] |
-| Will we lose playground space? | The canopy is 17 × 12.2 m, with a container either side. It's covered, so it's usable when the open playground isn't. | [Placeholder: exact footprint and siting, confirmed on the site visit] |
+| Will we lose playground space? | The canopy is 14 × 18.3 m, with three containers each side. It's covered, so it's usable when the open playground isn't. | [Placeholder: exact footprint and siting, confirmed on the site visit] |
 | Break times, wet play and damage | | [Placeholder: school-day use, supervision and damage terms, to be decided] |
 | Will it cost us money or staff time? | £0 to your school. We handle and pay for planning. Power comes from your supply, on our own sub-meter. | [Placeholder: how electricity is repaid, and who opens and locks up] |
 | If someone is hurt, who is responsible? | | [Placeholder: our public liability cover and the structure insurance, to confirm with our insurer] |
