@@ -445,7 +445,7 @@ export const HeroDome: React.FC = () => (
       <div className="container mx-auto px-4 max-w-6xl">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
           <div className="lg:col-span-3 grid grid-cols-2 gap-4">
-            <Figure className="col-span-2" src={`${IMG}/mini.jpg`} alt="Concept render: children playing basketball inside the Hero Dome" caption="Inside: mini basketball" />
+            <Figure className="col-span-2" src={`${IMG}/mini.jpg`} alt="Concept render: the court inside the Hero Dome, with a hoop at each end" caption="Inside: a full court, with a hoop at each end" />
             <Figure src={`${IMG}/door.jpg`} alt="Concept render: the Hero Dome from outside with its roller door down" />
             <Figure src={`${IMG}/reception.jpg`} alt="Concept render: the reception and check-in area" />
           </div>
@@ -484,7 +484,7 @@ export const HeroDome: React.FC = () => (
         </SectionTitle>
         {/* Basketball leads; every other sport is an example in one list, with the kit (Jamie, Dec 2026) */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center bg-white rounded-[2rem] border-4 border-brand-dark p-6 md:p-10 shadow-sticker">
-          <Figure src={`${IMG}/threes.jpg`} alt="Concept render: basketball in the Hero Dome" />
+          <Figure src={`${IMG}/threes.jpg`} alt="Concept render: the basketball court and back hoop in the Hero Dome" />
           <div>
             <div className="h-2 w-24 rounded-full mb-4" style={{ backgroundColor: SPORT.basketball }} />
             <h3 className="font-display text-4xl md:text-5xl uppercase leading-none mb-4">Basketball</h3>
@@ -513,7 +513,7 @@ export const HeroDome: React.FC = () => (
               its own secure equipment store.
             </p>
           </div>
-          <Figure src={`${IMG}/kit.jpg`} alt="Concept render: the kit storage open at the end of the court" />
+          <Figure src={`${IMG}/kit.jpg`} alt="Concept render: the court set up for pickleball" />
         </div>
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center bg-brand-dark text-white rounded-[2rem] border-4 border-brand-dark p-6 md:p-10 shadow-sticker">
           <div>
@@ -523,7 +523,7 @@ export const HeroDome: React.FC = () => (
               be part of the week, not an add-on.
             </p>
           </div>
-          <Figure src={`${IMG}/wheelchair.jpg`} alt="Concept render: wheelchair 3x3 basketball in the Hero Dome" />
+          <Figure src={`${IMG}/seating.jpg`} alt="Concept render: seating and viewing beside the court, with a step-free threshold" />
         </div>
       </div>
     </section>
@@ -673,7 +673,7 @@ export const HeroDome: React.FC = () => (
           Every coach is DBS checked, and our head coaches are first-aid and safeguarding trained. Fully insured.
         </p>
         <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-          <Figure src={`${IMG}/topdown.jpg`} alt="Concept render: the Hero Dome from above" />
+          <Figure src={`${IMG}/topdown.jpg`} alt="Concept render: the Hero Dome from above, with a hoop at each end of the court" />
           <div>
             <h3 className="font-display text-4xl md:text-5xl uppercase leading-none mb-4">
               One area, <span className="text-brand-orange">one Dome</span>
