@@ -558,7 +558,7 @@ export const HeroDome: React.FC = () => (
     {/* Curriculum outcomes. Facility only: no PE delivery, lesson support or teacher training. */}
     <section className="py-16 md:py-20 bg-white">
       <div className="container mx-auto px-4 max-w-6xl">
-        <SectionTitle kicker="The new curriculum" title="What this delivers for your school">
+        <SectionTitle kicker="The proposed new curriculum" title="What this delivers for your school">
           <p>
             The proposed new national curriculum asks schools to choose PE activities that fit their pupils, facilities and communities. With a Hero Dome, facilities stop being the limit on activity choice.
           </p>
