@@ -380,7 +380,7 @@ for c, t in zip('ABCDE', ['Item', 'Low £', 'High £', 'Middle £', 'Source / la
     B[f'{c}4'] = t; B[f'{c}4'].font = f_sec; B[f'{c}4'].fill = fill_sec
 items = [
     ('Zappshelter package: 14 × 18.3 m canopy, branded covers, end walls, roller door, fire door, install', 87343, 87343, 'Quote for 17 × 12.2 m: Zappshelter, Peter Laird, 29 Oct 2026 (includes container mounting kit and plant hire) + size uplift'),
-    ('Containers: 40 ft reception + 4 × 20 ft (2 stores, 2 seating and viewing)', 8600, 12000, 'Basis: Zappshelter 29 Oct, 2 × 40 ft at about £4,300 each delivered; high is a desk estimate for converted units. + container uplift', 'c'),
+    ('Containers: 2 × 40 ft (reception, courtside seating) + 2 × 20 ft stores', 8600, 12000, 'Basis: Zappshelter 29 Oct, 2 × 40 ft at about £4,300 each delivered; high is a desk estimate for converted units. + container uplift', 'c'),
     ('Reception fit-out and accessible WC', 12000, 20000, 'Placeholder: unpriced (new spec, 29 Oct 2026)'),
     ('Court tiles, custom multi-sport, 16 × 12 m court', 6250, 6250, 'Quote for 15.0 × 10.2 m: Net World Sports Q00129975, 28 Oct 2026 + size uplift. Shipping to confirm'),
     ('Run-off tiles', 2552, 3358, 'Desk estimate, cost sheet v6.6'),

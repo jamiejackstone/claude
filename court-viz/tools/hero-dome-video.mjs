@@ -21,8 +21,9 @@ const { values } = parseArgs({
 });
 const fps = +values.fps;
 
-// the Hero Dome as the 3D concept builds it (viewer/p2.js coveredOnly)
-const QUERY = 'full&span=17&arena&multi&no3key&layout=reception&main=microArena&roofs=%2314264e&name=HERO%20DOME';
+// the medium Hero Dome as the 3D concept builds it (viewer/p2.js coveredOnly): 14 x 18.3 m, a 16 x 12 m court along
+// the length, stores at the back, reception on the left and courtside seating on the right (Jamie, 9 Dec 2026)
+const QUERY = 'size=mid&full&arena&multi&no3key&layout=reception&main=microArena&roofs=%2314264e&name=HERO%20DOME';
 const BASE = { groundwork: 0, build: null, mini: true, roller: 1, cutaway: false, storeDoors: 1, night: false, netsT: 0, ballsT: 0, mainLowT: 0, court3: 0, hoopsT: null, people: null };
 
 const ease = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
@@ -38,17 +39,22 @@ function camAt(keys, t) {
 
 // installation camera: the 3D concept's own build path (FULL_KEYS in viewer/p2.js), in build seconds
 const BUILD_KEYS = [
-  [0, [-12, 15, 27], [0, 1, 4.5], 42],
-  [7.2, [-15, 12, 27], [0, 3, 5], 42],
-  [12.4, [-14, 10, 26], [0, 3, 5], 42],
-  [18.0, [5, 8.5, 31], [0, 3.5, 5], 42],
-  [22.4, [-1.5, 3.0, 21], [0, 1.6, 6], 42],
-  [25.0, [0, 5.6, 10.6], [0, 0, 2.6], 42],
-  [31.0, [-5, 5.4, 10.4], [1.5, 0, 3], 42],
-  [37.0, [-6, 4.4, 10.4], [2, 0.6, 3.5], 42],
-  [40.6, [0, 3.0, 10.4], [0, 1.4, 4], 42],
-  [46.0, [-6, 3.6, 24], [0, 2.4, 6], 42],
-  [50, [-13.5, 3.4, 27.5], [0.6, 2.6, 6.0], 42],
+  [0, [-14, 16, 27], [0, 1, 2.0], 42],
+  [7.2, [-17, 12.5, 26], [0, 3, 2.0], 42],
+  [12.4, [-16, 10.5, 25], [0, 3, 2.0], 42],
+  [18.0, [8, 9, 30], [0, 3.5, 2.0], 42],
+  // in through the roller door (x 4.3) to watch the floor go down under cover
+  [21.4, [4.3, 2.3, 19.5], [3.4, 1.6, 6], 42],
+  [23.8, [4.3, 2.2, 13.6], [3.0, 1.5, 4], 44],
+  [25.0, [4.2, 2.2, 9.4], [1.0, 1.0, 1.0], 46],
+  [26.6, [0, 5.6, 10.4], [0, 0, 0.5], 46],
+  [31.0, [-4, 4.6, 10.2], [1.2, 0, 0.5], 46],
+  [37.0, [-4.5, 4.0, 10.0], [1.5, 0.6, 0.5], 46],
+  // hoops out, then back out through the roller door
+  [40.6, [3.9, 2.2, 8.6], [0, 1.6, -2], 46],
+  [43.4, [4.3, 2.1, 13.6], [2.0, 2.2, 3], 44],
+  [46.0, [-6, 3.6, 22.5], [0, 2.4, 3], 42],
+  [50, [-15.5, 3.6, 25.5], [0.5, 2.4, 2.0], 42],
 ];
 const BUILD_END = 50;
 // video seconds -> build seconds, piecewise: the long floor-laying stretch is quickened most
@@ -79,10 +85,10 @@ const SEGMENTS = [
     // caption times in build seconds, converted below
     buildCaptions: [
       [0, 7.0, 'Containers craned into place', 'Installed during a school holiday'],
-      [7.2, 17.8, 'Canopy frames up, fabric over', 'A 17 m steel-framed fabric canopy'],
+      [7.2, 17.8, 'Canopy frames up, fabric over', 'A 14 m steel-framed fabric canopy'],
       [18.0, 23.8, 'End walls, roller door and fire exit', 'Covered and enclosed'],
-      [24.0, 37.2, 'Court floor laid under cover', 'A tiled 14.8 × 10 m sports floor'],
-      [37.4, 44.6, 'Fit-out', 'Lights, boards, reception and kit storage'],
+      [24.0, 37.2, 'Court floor laid under cover', 'A tiled 16 × 12 m court'],
+      [37.4, 44.6, 'Fit-out', 'Lights, hoops, reception, seating and stores'],
       [45.8, 50, 'Ready to open', 'Your Hero Dome'],
     ],
   },
@@ -90,56 +96,63 @@ const SEGMENTS = [
     name: 'outside',
     duration: 5,
     state: (t) => ({ roller: ease((t - 1.2) / 2.6), people: 'basketball' }),
-    cam: (t) => camAt([[0, [-13.5, 2.2, 29], [0.4, 2.6, 6.0], 40], [5, [-7.5, 2.0, 24.5], [0.2, 2.4, 6.0], 40]], t),
+    cam: (t) => camAt([[0, [-15.5, 2.4, 25.5], [0.5, 2.4, 2.0], 40], [5, [-9.5, 2.1, 21.5], [0.5, 2.4, 3.0], 40]], t),
     captions: [[0.4, 5, 'Hero Dome', 'Your home court']],
   },
   {
     name: 'basketball',
     duration: 5,
     state: () => ({ people: 'basketball' }),
-    cam: (t) => camAt([[0, [0.4, 2.3, 17.5], [0, 2.1, 6], 50], [1.8, [0, 2.1, 10.5], [-0.8, 2.0, 3], 52], [5, [4.6, 1.8, 10.7], [-2.2, 2.0, 0.8], 54]], t),
-    captions: [[0.8, 5, 'Basketball first', 'Mini basketball']],
+    cam: (t) => camAt([[0, [2.6, 2.3, 10.4], [-0.6, 2.0, -4.0], 54], [5, [5.2, 2.0, 9.0], [-1.4, 2.0, -5.0], 54]], t),
+    captions: [[0.8, 5, 'Basketball first', 'A full court, with a hoop at each end']],
   },
   {
     name: '3x3',
     duration: 4,
-    state: () => ({ court3: 1, people: '3x3' }),
-    cam: (t) => camAt([[0, [3.6, 2.2, 10.2], [-0.4, 1.6, -1.0], 50], [4, [2.2, 2.0, 9.4], [-0.6, 1.6, -1.0], 48]], t),
+    state: () => ({ people: '3x3' }),
+    cam: (t) => camAt([[0, [3.6, 2.2, 4.45], [-0.4, 1.6, -6.75], 50], [4, [2.2, 2.0, 3.65], [-0.6, 1.6, -6.75], 48]], t),
     captions: [[0.3, 4, '3x3 basketball', '']],
   },
   {
     name: 'wheelchair',
     duration: 4,
-    state: () => ({ court3: 1, people: 'wheelchair' }),
-    cam: (t) => camAt([[0, [-4.4, 1.9, 11.0], [0.2, 1.0, 0.0], 50], [4, [-3.2, 1.8, 10.2], [0.4, 1.0, 0.0], 48]], t),
+    state: () => ({ people: 'wheelchair' }),
+    cam: (t) => camAt([[0, [-4.4, 1.9, 5.25], [0.2, 1.0, -5.75], 50], [4, [-3.2, 1.8, 4.45], [0.4, 1.0, -5.75], 48]], t),
     captions: [[0.3, 4, 'Wheelchair basketball', 'Step-free access onto the court']],
   },
   {
     name: 'pickleball',
     duration: 4,
     state: () => ({ mini: false, netsT: 1, people: 'pickleball' }),
-    cam: (t) => camAt([[0, [-6.4, 4.8, 10.7], [1.8, 0.4, 2.6], 60], [4, [-5.2, 4.2, 10.2], [2.2, 0.4, 2.6], 58]], t),
+    cam: (t) => camAt([[0, [-5.4, 5.2, 10.2], [1.0, 0.4, 0.0], 64], [4, [-4.4, 4.6, 9.6], [1.2, 0.4, 0.0], 62]], t),
     captions: [[0.3, 4, 'Pickleball and mini tennis', 'With portable nets']],
   },
   {
     name: 'dodgeball',
     duration: 4,
     state: () => ({ mini: false, ballsT: 1, people: 'dodgeball' }),
-    cam: (t) => camAt([[0, [6.2, 3.2, 10.4], [-1.5, 0.2, 3.0], 58], [4, [5.0, 2.8, 9.8], [-1.8, 0.2, 2.8], 56]], t),
+    cam: (t) => camAt([[0, [5.6, 3.4, 10.0], [-1.5, 0.2, 1.5], 60], [4, [4.6, 3.0, 9.4], [-1.6, 0.2, 1.2], 58]], t),
     captions: [[0.3, 4, 'Dodgeball', 'Soft foam balls, for all ages']],
+  },
+  {
+    name: 'seating',
+    duration: 4.5,
+    state: () => ({ people: 'basketball' }),
+    cam: (t) => camAt([[0, [2.6, 1.7, 8.4], [9.0, 1.3, 2.6], 56], [4.5, [3.2, 1.7, 6.2], [9.0, 1.3, 4.2], 56]], t),
+    captions: [[0.3, 4.5, 'Courtside seating', 'Room for families to watch']],
   },
   {
     name: 'reception',
     duration: 4.5,
     state: () => ({ people: 'reception' }),
-    cam: (t) => camAt([[0, [-9.0, 1.6, 6.6], [-10.2, 1.4, 1.2], 60], [4.5, [-9.05, 1.7, 10.4], [-10.0, 1.15, 0.6], 64]], t),
+    cam: (t) => camAt([[0, [-8.0, 1.6, 6.6], [-9.2, 1.4, 1.2], 60], [4.5, [-8.05, 1.7, 10.4], [-9.0, 1.15, 0.6], 64]], t),
     captions: [[0.3, 4.5, 'Reception and viewing', 'With an accessible WC']],
   },
   {
     name: 'night',
     duration: 5,
     state: () => ({ night: true, people: 'basketball' }),
-    cam: (t) => camAt([[0, [-9.5, 2.3, 23.5], [-0.4, 2.9, 5.5], 42], [5, [-12.5, 2.6, 27.5], [-0.6, 3.0, 5.5], 42]], t),
+    cam: (t) => camAt([[0, [-11.5, 2.4, 20.5], [-0.6, 2.8, 2.5], 42], [5, [-14.5, 2.6, 24.0], [-0.6, 2.8, 2.0], 42]], t),
     captions: [[0.3, 5, 'Covered and LED lit', 'Sport all year, whatever the weather']],
   },
 ];

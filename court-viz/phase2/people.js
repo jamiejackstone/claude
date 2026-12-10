@@ -129,88 +129,125 @@ function put(group, fig, x, z, fx, fz, y = 0) {
 
 // the sets: one per sport, plus the reception (shown with any of them). half: the canopy half-span; cw: the
 // container width; chair: the sports wheelchair model
-export function makePeople({ half, cw, chair }) {
+export function makePeople({ half, cw, chair, court = null }) {
   const group = new THREE.Group();
   const sets = {};
   const set = (name) => (sets[name] = new THREE.Group());
+  // the medium Dome (Jamie, 8 Dec 2026) runs its 16 x 12 m court along z, a hoop at each end: the sets laid out
+  // across the old court turn a quarter, and the one-hoop sets move to the back hoop
+  let map = (x, z) => [x, z];
+  const cz = court ? (court.z0 + court.z1) / 2 : 0;
+  const turn = (kx, kz) => (x, z) => [(z - 5) * kz, cz + x * kx];
+  const toBack = (x, z) => [x, z - 0.9 + court.z0 + court.rimIn];
+  const putM = (g, fig, x, z, fx, fz, y = 0) => {
+    const [a, b] = map(x, z);
+    const [c, d] = map(fx, fz);
+    put(g, fig, a, b, c, d, y);
+  };
+  const at = (m, x, y, z) => {
+    const [a, b] = map(x, z);
+    m.position.set(a, y, b);
+  };
 
   // mini basketball across the court: hoops at x ±7.5 on z 5
   {
     const g = set('basketball');
-    put(g, figure(1.42, 'shoot', 'gold', { lift: 0.12 }), -5.0, 5.7, -7.5, 5);
+    if (court) map = turn((court.l / 2 - court.rimIn) / 7.5, court.w / 10);
+    putM(g, figure(1.42, 'shoot', 'gold', { lift: 0.12 }), -5.0, 5.7, -7.5, 5);
     const ball = new THREE.Mesh(new THREE.SphereGeometry(0.12, 18, 12), new THREE.MeshStandardMaterial({ color: '#e0531f', roughness: 0.6 }));
-    ball.position.set(-5.75, 2.6, 5.45);
+    at(ball, -5.75, 2.6, 5.45);
     g.add(ball);
-    put(g, figure(1.36, 'defend', 'navy'), -6.0, 5.3, -5.0, 5.7);
-    put(g, figure(1.3, 'dribble', 'gold', { hold: 'ball' }), -1.4, 3.4, -7.5, 5);
-    put(g, figure(1.38, 'defend', 'navy'), -2.4, 3.9, -1.4, 3.4);
-    put(g, figure(1.33, 'run', 'gold'), -3.3, 7.4, -7, 6);
-    put(g, figure(1.45, 'run', 'navy'), 0.6, 6.6, -6, 5);
-    put(g, figure(1.25, 'run', 'gold'), 2.6, 2.4, -5, 4);
-    put(g, figure(1.4, 'walk', 'navy'), 3.6, 7.8, -3, 5);
-    put(g, figure(1.78, 'coach', 'coach'), 1.6, 0.6, -4, 5);
-    // two waiting their turn on the bench by the door
-    put(g, figure(1.3, 'sit', 'gold', { seat: 0.5 }), 5.1, 10.75, 5.1, 5);
-    put(g, figure(1.25, 'sit', 'navy', { seat: 0.5 }), 5.9, 10.75, 5.9, 5);
+    putM(g, figure(1.36, 'defend', 'navy'), -6.0, 5.3, -5.0, 5.7);
+    putM(g, figure(1.3, 'dribble', 'gold', { hold: 'ball' }), -1.4, 3.4, -7.5, 5);
+    putM(g, figure(1.38, 'defend', 'navy'), -2.4, 3.9, -1.4, 3.4);
+    putM(g, figure(1.33, 'run', 'gold'), -3.3, 7.4, -7, 6);
+    putM(g, figure(1.45, 'run', 'navy'), 0.6, 6.6, -6, 5);
+    putM(g, figure(1.25, 'run', 'gold'), 2.6, 2.4, -5, 4);
+    putM(g, figure(1.4, 'walk', 'navy'), 3.6, 7.8, -3, 5);
+    putM(g, figure(1.78, 'coach', 'coach'), 1.6, 0.6, -4, 5);
+    // two waiting their turn on the bench by the door (the medium Dome has its courtside seating instead)
+    if (!court) {
+      put(g, figure(1.3, 'sit', 'gold', { seat: 0.5 }), 5.1, 10.75, 5.1, 5);
+      put(g, figure(1.25, 'sit', 'navy', { seat: 0.5 }), 5.9, 10.75, 5.9, 5);
+    }
   }
   // 3x3 on the one hoop at the back wall
   {
     const g = set('3x3');
-    put(g, figure(1.48, 'shoot', 'gold', { lift: 0.1 }), 1.0, 4.4, 0, 0.9);
-    put(g, figure(1.45, 'defend', 'navy'), 0.75, 3.6, 1.0, 4.4);
-    put(g, figure(1.42, 'run', 'gold'), -2.6, 3.4, 0, 1.5);
-    put(g, figure(1.4, 'defend', 'navy'), -1.8, 2.6, -2.6, 3.4);
-    put(g, figure(1.46, 'walk', 'navy'), 3.2, 2.2, 0, 2);
-    put(g, figure(1.4, 'clap', 'gold'), -3.6, 5.9, 0, 2);
-    put(g, figure(1.78, 'coach', 'coach'), 5.6, 6.5, 0, 3);
+    if (court) map = toBack;
+    putM(g, figure(1.48, 'shoot', 'gold', { lift: 0.1 }), 1.0, 4.4, 0, 0.9);
+    putM(g, figure(1.45, 'defend', 'navy'), 0.75, 3.6, 1.0, 4.4);
+    putM(g, figure(1.42, 'run', 'gold'), -2.6, 3.4, 0, 1.5);
+    putM(g, figure(1.4, 'defend', 'navy'), -1.8, 2.6, -2.6, 3.4);
+    putM(g, figure(1.46, 'walk', 'navy'), 3.2, 2.2, 0, 2);
+    putM(g, figure(1.4, 'clap', 'gold'), -3.6, 5.9, 0, 2);
+    putM(g, figure(1.78, 'coach', 'coach'), 5.6, 6.5, 0, 3);
   }
   // wheelchair 3x3: players in sports chairs around the hoop
   {
     const g = set('wheelchair');
+    if (court) map = toBack;
     const player = (x, z, fx, fz, top, pose = 'wheel', hold = null) => {
       const unit = new THREE.Group();
       unit.add(chair());
       unit.add(figure(1.5, pose, top, { seat: 0.5, hold }));
-      put(g, unit, x, z, fx, fz);
+      putM(g, unit, x, z, fx, fz);
     };
     player(0.9, 4.3, 0, 0.9, 'gold', 'wheelShoot');
     const ball = new THREE.Mesh(new THREE.SphereGeometry(0.12, 18, 12), new THREE.MeshStandardMaterial({ color: '#e0531f', roughness: 0.6 }));
-    ball.position.set(0.55, 2.35, 3.0);
+    at(ball, 0.55, 2.35, 3.0);
     g.add(ball);
     player(0.5, 3.3, 0.9, 4.3, 'navy');
     player(-2.4, 3.6, 0, 1.4, 'gold');
     player(-1.4, 2.5, -2.4, 3.6, 'navy');
     player(2.9, 2.3, 0, 2, 'navy');
     player(-3.2, 6.0, 0, 2, 'gold');
-    put(g, figure(1.78, 'coach', 'coach'), 5.6, 6.5, 0, 3);
+    putM(g, figure(1.78, 'coach', 'coach'), 5.6, 6.5, 0, 3);
   }
   // pickleball: three junior courts side by side, nets across the middle (z 5)
   {
     const g = set('pickleball');
+    if (court) map = turn(court.l / 3 / 5, 1.0);
     [-5.0, 0, 5.0].forEach((x, i) => {
-      put(g, figure(1.4 + 0.05 * (i % 2), i === 1 ? 'swing' : 'ready', 'green', { hold: 'paddle' }), x - 0.6, 2.9, x, 7);
-      put(g, figure(1.35, i === 1 ? 'ready' : 'swing', 'navy', { hold: 'paddle' }), x + 0.5, 7.2, x, 3);
+      putM(g, figure(1.4 + 0.05 * (i % 2), i === 1 ? 'swing' : 'ready', 'green', { hold: 'paddle' }), x - 0.6, 2.9, x, 7);
+      putM(g, figure(1.35, i === 1 ? 'ready' : 'swing', 'navy', { hold: 'paddle' }), x + 0.5, 7.2, x, 3);
     });
     const ball = new THREE.Mesh(new THREE.SphereGeometry(0.04, 12, 8), new THREE.MeshStandardMaterial({ color: '#d7f04a', roughness: 0.5 }));
-    ball.position.set(0.1, 1.25, 4.2);
+    at(ball, 0.1, 1.25, 4.2);
     g.add(ball);
-    put(g, figure(1.78, 'coach', 'coach'), 7.9, 5.0, 5, 6);
+    putM(g, figure(1.78, 'coach', 'coach'), 7.9, 5.0, 5, 6);
   }
   // dodgeball: two teams either side of the halfway line (x 0)
   {
     const g = set('dodgeball');
-    put(g, figure(1.4, 'throw', 'red', { hold: 'ball', ballColor: '#e63950' }), -1.9, 3.2, 3, 4);
-    put(g, figure(1.36, 'throw', 'navy', { hold: 'ball', ballColor: '#2f9bdc' }), 2.2, 6.6, -3, 6);
-    put(g, figure(1.32, 'dodge', 'navy'), 3.4, 3.6, -2, 3.4);
-    put(g, figure(1.38, 'dodge', 'red'), -3.6, 6.9, 2, 6.6);
-    put(g, figure(1.3, 'run', 'red'), -5.0, 4.4, -2, 7);
-    put(g, figure(1.42, 'ready', 'navy'), 5.3, 5.6, 0, 5);
-    put(g, figure(1.28, 'ready', 'red'), -2.8, 8.5, 0, 6);
-    put(g, figure(1.34, 'run', 'navy'), 1.7, 1.9, 5, 3);
+    if (court) map = turn((court.l / 2 - 1) / 6, court.w / 10);
+    putM(g, figure(1.4, 'throw', 'red', { hold: 'ball', ballColor: '#e63950' }), -1.9, 3.2, 3, 4);
+    putM(g, figure(1.36, 'throw', 'navy', { hold: 'ball', ballColor: '#2f9bdc' }), 2.2, 6.6, -3, 6);
+    putM(g, figure(1.32, 'dodge', 'navy'), 3.4, 3.6, -2, 3.4);
+    putM(g, figure(1.38, 'dodge', 'red'), -3.6, 6.9, 2, 6.6);
+    putM(g, figure(1.3, 'run', 'red'), -5.0, 4.4, -2, 7);
+    putM(g, figure(1.42, 'ready', 'navy'), 5.3, 5.6, 0, 5);
+    putM(g, figure(1.28, 'ready', 'red'), -2.8, 8.5, 0, 6);
+    putM(g, figure(1.34, 'run', 'navy'), 1.7, 1.9, 5, 3);
     const ball = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 10), new THREE.MeshStandardMaterial({ color: '#9bd13b', roughness: 0.6 }));
-    ball.position.set(0.6, 1.35, 3.5);
+    at(ball, 0.6, 1.35, 3.5);
     g.add(ball);
-    put(g, figure(1.78, 'coach', 'coach'), 0.2, 10.4, 0, 5);
+    putM(g, figure(1.78, 'coach', 'coach'), 0.2, 10.4, 0, 5);
+  }
+  map = (x, z) => [x, z];
+  // the medium Dome's courtside seating: families on the three tiers of benches, either side of the aisle
+  if (court) {
+    const g = set('seating');
+    const seats = [
+      [0, 0.6, 'parent', 1.7], [0, 1.4, 'gold', 1.25], [0, 2.3, 'parent', 1.66], [0, 7.4, 'navy', 1.3], [0, 8.2, 'parent', 1.72],
+      [1, 1.0, 'parent', 1.74], [1, 3.4, 'green', 1.2], [1, 6.6, 'parent', 1.68], [1, 7.3, 'gold', 1.28], [1, 9.6, 'parent', 1.7],
+      [2, 2.0, 'navy', 1.35], [2, 2.8, 'parent', 1.7], [2, 8.8, 'parent', 1.66],
+    ];
+    for (const [i, z, top, h] of seats) {
+      const y = 0.14 + i * 0.34;
+      const x = half + 0.74 + i * 0.72;
+      put(g, figure(h, 'sit', top, { seat: 0.4 + (h > 1.5 ? 0.04 : 0) }), x + 0.04, z, x - 5, z, y);
+    }
   }
   // reception: parents on the wall seats and at the cafe tables, a parent and child checking in, a child at
   // the window watching
@@ -235,7 +272,7 @@ export function makePeople({ half, cw, chair }) {
     group,
     // show one sport's set (with the reception), or none
     show(name) {
-      for (const [k, s] of Object.entries(sets)) s.visible = !!name && (k === name || k === 'reception');
+      for (const [k, s] of Object.entries(sets)) s.visible = !!name && (k === name || k === 'reception' || k === 'seating');
     },
   };
 }

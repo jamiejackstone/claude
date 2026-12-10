@@ -988,14 +988,14 @@ class Unit {
       // a big timetable on the long wall, Monday to Friday, in the sport colours (an example week, as the deck)
       const SPORT = { b: ['#fba91a', COL.navy], p: ['#9bd13b', COL.navy], d: ['#e63950', '#ffffff'], c: ['#00bb7f', COL.navy], a: ['#ffffff', COL.navy] };
       const days = [
-        ['MON', [['Breakfast All Stars', 'a'], ['Rookies, Rising Stars', 'b'], ['Rising Stars, Ballers', 'b']]],
-        ['TUE', [['Breakfast All Stars', 'a'], ['Rookies, Rising Stars', 'p'], ['Rising Stars, Ballers', 'p']]],
-        ['WED', [['Breakfast All Stars', 'a'], ['Rookies, Rising Stars', 'b'], ['Girls-only sessions', 'c']]],
-        ['THU', [['Breakfast All Stars', 'a'], ['Rookies, Rising Stars', 'd'], ['Rising Stars, Ballers', 'd']]],
-        ['FRI', [['Breakfast All Stars', 'a'], ['Dodgeball Night', 'd'], ['League and pickup', 'b']]],
+        ['MON', [['Breakfast All Stars', 'a'], ['Basketball, ages 5–11', 'b'], ['Basketball, ages 8–15', 'b']]],
+        ['TUE', [['Breakfast All Stars', 'a'], ['Pickleball, ages 5–11', 'p'], ['Pickleball, ages 8–15', 'p']]],
+        ['WED', [['Breakfast All Stars', 'a'], ['Basketball, ages 5–11', 'b'], ['Girls-only sessions', 'c']]],
+        ['THU', [['Breakfast All Stars', 'a'], ['Dodgeball, ages 5–11', 'd'], ['SEND and wheelchair', 'c']]],
+        ['FRI', [['Breakfast All Stars', 'a'], ['Family Fun Night', 'c'], ['Over-40s basketball', 'c']]],
       ];
-      // basketball only: every session is basketball, and Friday night is a hoops night
-      if (BBALL) for (const [, cells] of days) cells.forEach((c) => { if (c[1] !== 'a') c[1] = 'b'; if (c[0] === 'Dodgeball Night') c[0] = 'Friday Night Hoops'; });
+      // basketball only: every club session is basketball
+      if (BBALL) for (const [, cells] of days) cells.forEach((c) => { if (c[1] === 'p' || c[1] === 'd') c[1] = 'b'; c[0] = c[0].replace(/^(Pickleball|Dodgeball)/, 'Basketball'); });
       const ttW = 3.9;
       const ttH = 1.08;
       const timetable = facePanel(ttW, ttH, COL.navy, (cg, s2, w, h) => {
@@ -1028,7 +1028,7 @@ class Unit {
             drawText(cg, s2, h, t, x + cw2 / 2, yTop - 0.085, 0.042, ci, cw2 - 0.08);
           });
         });
-        drawText(cg, s2, h, 'Example week · weekends: sessions, leagues and Hero Parties', w / 2, 0.05, 0.035, '#d6dcea', w - 0.4);
+        drawText(cg, s2, h, 'Example week · weekends: coaching, mini leagues, leagues and Hero Parties', w / 2, 0.05, 0.035, '#d6dcea', w - 0.4);
       }, { ribs: false, s: 400 });
       g.add(place(timetable, court, outerX - side * 0.09, 1.86, 5.9));
     } else {
@@ -2103,7 +2103,7 @@ export async function createPhase2(renderer, { size = '', logoUrl = 'assets/logo
 
   // netsT and ballsT run 0 (away) to 1 (set out); mainLowT lowers the main hoop to its lowest for other sports
   // scale figures for the stills: people names a set (basketball, 3x3, wheelchair, pickleball, dodgeball)
-  const people = makePeople({ half: HALF, cw: HUB.cw, chair: sportsChair });
+  const people = makePeople({ half: HALF, cw: HUB.cw, chair: sportsChair, court: MID ? HUB.court : null });
   scene.add(people.group);
   // groundwork before the install (video only): the footprint set out on the playground, and a service trench
   // from the reception's WC end back towards the school for water and drainage, fenced with orange barriers.
