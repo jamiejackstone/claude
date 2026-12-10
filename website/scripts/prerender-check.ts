@@ -126,6 +126,10 @@ const HERO_DOME_REQUIRED = [
   'Be part of it',
   'About 19 × 18 m (345 m²), a little bigger than a tennis court. We confirm the exact size on a site visit.',
   'A flat, hard area of about 19 × 18 m (a little bigger than a tennis court), such as a playground, with a little room around it.',
+  'What this delivers for your school',
+  'The proposed new national curriculum',
+  'facilities stop being the limit on activity choice',
+  'To explore together',
   '>Parking<',
   'Room nearby for about 10 cars, for families arriving out of hours.',
   'Are you a Hoop Heroes parent?',
@@ -138,7 +142,7 @@ function assertHeroDomeCopy(html: string, label: string): void {
   for (const text of HERO_DOME_REQUIRED) {
     assert(html.includes(text), `${label} /hero-dome is missing: ${text}`);
   }
-  for (const stale of ['270 m²', '270 m2', '22 × 12', '22 x 12', '22×12', '22x12', 'the size of a tennis court', '19 × 12', '230 m²', 'half a tennis court', '12 × 10 m', 'PE lesson support', 'teacher CPD']) {
+  for (const stale of ['270 m²', '270 m2', '22 × 12', '22 x 12', '22×12', '22x12', 'the size of a tennis court', '19 × 12', '230 m²', 'half a tennis court', '12 × 10 m', '12 × 10', 'netball', 'PE lesson support', 'teacher CPD', 'The new national curriculum', 'open the first one', 'reason to come to school', 'wheelchair basketball too', 'not an add-on']) {
     assert(!html.includes(stale), `${label} /hero-dome still contains: ${stale}`);
   }
   console.log(`${label} /hero-dome copy checks passed`);
