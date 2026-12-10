@@ -405,7 +405,7 @@ export const HeroDome: React.FC = () => (
       <div className="container mx-auto px-4 max-w-6xl">
         <SectionTitle kicker="Look inside" title="What goes on your playground">
           A steel-framed fabric canopy on its own containers, over a tiled sports floor. Covered, enclosed and lit, with
-          reception at one end and kit storage at the other.
+          reception and courtside seating along the sides, and kit storage at the back.
         </SectionTitle>
         <HeroDomeVideo />
       </div>
@@ -454,10 +454,10 @@ export const HeroDome: React.FC = () => (
           </div>
           <ul className="lg:col-span-2 space-y-4">
             {[
-              [Ruler, 'Footprint', 'About 19 × 18 m, roughly three quarters of a netball court. We confirm the exact size on a site visit.'],
-              [Sun, 'Ventilated and LED lit', "Covered and enclosed, with a court about 12 × 10 m, so it can be used all year round and rain doesn't cancel sessions."],
-              [Package, 'Multi-sport equipment included', 'A full set of equipment for every sport, supplied by us and kept in its own secure store.'],
-              [Smile, 'Planned reception and viewing area', 'With an accessible WC and step-free access onto the court.'],
+              [Ruler, 'Footprint', 'About 19 × 18 m (345 m²), a little bigger than a tennis court. We confirm the exact size on a site visit.'],
+              [Sun, 'Ventilated and LED lit', "Covered and enclosed, with a 16 × 12 m court, so it can be used all year round and rain doesn't cancel sessions."],
+              [Package, 'Multi-sport equipment included', 'A full set of equipment for every sport, supplied by us and kept in two secure stores.'],
+              [Smile, 'Reception and courtside seating', 'A viewing window, an accessible WC and step-free access onto the court.'],
               [Layers, "Minimal site works; we confirm what's needed on the site visit.", 'The canopy sits on its own containers on your existing playground.'],
               [Truck, 'Installed during a school holiday', 'Once planning and consents are in place. Fully removable, leaving your playground as we found it.'],
             ].map(([Icon, title, text]) => {
@@ -513,7 +513,7 @@ export const HeroDome: React.FC = () => (
             </ul>
             <p className="text-brand-dark font-semibold text-lg leading-relaxed">
               Every Hero Dome comes with a full set of multi-sport equipment for all of these, supplied by us and kept in
-              its own secure equipment store.
+              two secure equipment stores.
             </p>
           </div>
           <Figure src={`${IMG}/kit.jpg`} alt="Concept render: the court set up for pickleball" />
@@ -525,7 +525,7 @@ export const HeroDome: React.FC = () => (
               Level, step-free access onto the court and an accessible WC in the reception, so the court could also work for wheelchair basketball.
             </p>
           </div>
-          <Figure src={`${IMG}/seating.jpg`} alt="Concept render: seating and viewing beside the court, with a step-free threshold" />
+          <Figure src={`${IMG}/seating.jpg`} alt="Concept render: courtside seating, three tiers of benches open onto the court" />
         </div>
       </div>
     </section>
@@ -600,7 +600,7 @@ export const HeroDome: React.FC = () => (
           We check all of this together on a 30-minute site visit.
         </SectionTitle>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <Card icon={Ruler} title="Space">A flat, hard area of about 19 × 18 m (roughly three quarters of a netball court), such as a playground or an old tennis court, with a little room around it.</Card>
+          <Card icon={Ruler} title="Space">A flat, hard area of about 19 × 18 m (a little bigger than a tennis court), such as a playground, with a little room around it.</Card>
           <Card icon={Layers} title="Surface">Tarmac or concrete, roughly level. Minimal site works; we confirm what's needed on the site visit. The canopy sits on its own containers.</Card>
           <Card icon={Mountain} title="Height">Headroom confirmed for each site. No cables, and any trees trimmed back.</Card>
           <Card icon={Truck} title="Access">Room for a lorry and a small crane on install day, and a route families can use out of hours without going through the school.</Card>
