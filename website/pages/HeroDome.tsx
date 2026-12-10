@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
+  Accessibility,
+  Activity,
   ArrowRight,
   Building2,
   CheckCircle,
@@ -21,7 +23,9 @@ import {
   School,
   ShieldCheck,
   Smile,
+  Star,
   Sun,
+  Trophy,
   Truck,
   Users,
   Wrench,
@@ -451,7 +455,7 @@ export const HeroDome: React.FC = () => (
           </div>
           <ul className="lg:col-span-2 space-y-4">
             {[
-              [Ruler, 'Footprint', 'About 19 × 12 m (about 230 m²), roughly half a tennis court. We confirm the exact size on a site visit.'],
+              [Ruler, 'Footprint', 'About 19 × 18 m, roughly three quarters of a netball court. We confirm the exact size on a site visit.'],
               [Sun, 'Ventilated and LED lit', "Covered and enclosed, with a court about 12 × 10 m, so it can be used all year round and rain doesn't cancel sessions."],
               [Package, 'Multi-sport equipment included', 'A full set of equipment for every sport, supplied by us and kept in its own secure store.'],
               [Smile, 'Planned reception and viewing area', 'With an accessible WC and step-free access onto the court.'],
@@ -553,6 +557,44 @@ export const HeroDome: React.FC = () => (
       </div>
     </section>
 
+    {/* Curriculum outcomes. Facility only: no PE delivery, lesson support or teacher training. */}
+    <section className="py-16 md:py-20 bg-white">
+      <div className="container mx-auto px-4 max-w-6xl">
+        <SectionTitle kicker="The new curriculum" title="What this delivers for your school">
+          <p>
+            The new national curriculum asks schools to choose PE activities that fit their pupils, facilities and communities. With a Hero Dome, facilities stop being the limit on activity choice.
+          </p>
+        </SectionTitle>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <Card icon={Activity} title="Physical competence and confidence">A covered, all-weather court for skills, games and practice all year round.</Card>
+          <Card icon={Heart} title="Health and wellbeing">More chances to be active, in every season and whatever the weather.</Card>
+          <Card icon={Trophy} title="Competition at the heart of PE">Room to compete, learn to win and lose well, and cope with setbacks.</Card>
+          <Card icon={Users} title="Pupils who lead and officiate">A place where pupils can lead warm-ups, run games and referee.</Card>
+          <Card icon={Accessibility} title="Disability and adapted sports">Level, step-free access, so disability and adapted sports can be played as sports in their own right.</Card>
+          <Card icon={Star} title="Enrichment">Enrichment for disadvantaged and SEND pupils outside school hours.</Card>
+          <Card icon={School} title="Belonging">Sport gives children a reason to come to school, helping to make school unmissable.</Card>
+        </div>
+        <div className="mt-14 bg-brand-light rounded-[2rem] border-4 border-brand-dark shadow-sticker p-8 md:p-12">
+          <h3 className="font-display text-3xl md:text-5xl uppercase text-center text-brand-dark leading-none mb-4">To explore together</h3>
+          <p className="text-center text-slate-600 font-medium text-lg mb-8">Ideas we could explore together with your school:</p>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
+            {[
+              'Inter-school competition hosted in the Dome',
+              'Young Leaders and young referees',
+              'Inclusive and wheelchair basketball',
+              'Enrichment clubs and camps',
+            ].map((item) => (
+              <li key={item} className="flex gap-3 bg-white rounded-2xl border-2 border-brand-dark p-4">
+                <CheckCircle size={22} className="text-brand-orange shrink-0 mt-0.5" strokeWidth={2.5} />
+                <span className="text-slate-600 font-medium">{item}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="text-center font-display text-3xl md:text-4xl uppercase mt-10 text-brand-dark">The school day is yours.</p>
+        </div>
+      </div>
+    </section>
+
     {/* Site needs */}
     <section className="py-16 md:py-20 bg-white">
       <div className="container mx-auto px-4 max-w-6xl">
@@ -560,7 +602,7 @@ export const HeroDome: React.FC = () => (
           We check all of this together on a 30-minute site visit.
         </SectionTitle>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <Card icon={Ruler} title="Space">A flat, hard area of about 19 × 12 m (roughly half a tennis court), such as a playground or an old tennis court, with a little room around it.</Card>
+          <Card icon={Ruler} title="Space">A flat, hard area of about 19 × 18 m (roughly three quarters of a netball court), such as a playground or an old tennis court, with a little room around it.</Card>
           <Card icon={Layers} title="Surface">Tarmac or concrete, roughly level. Minimal site works; we confirm what's needed on the site visit. The canopy sits on its own containers.</Card>
           <Card icon={Mountain} title="Height">Headroom confirmed for each site. No cables, and any trees trimmed back.</Card>
           <Card icon={Truck} title="Access">Room for a lorry and a small crane on install day, and a route families can use out of hours without going through the school.</Card>
