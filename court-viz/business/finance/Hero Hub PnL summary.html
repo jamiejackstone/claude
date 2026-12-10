@@ -1,0 +1,220 @@
+<title>Hero Hub P&amp;L</title>
+<meta name="claude:search" content="A one-page draft profit and loss summary for a single Hero Hub site with one covered court, over five years, in worst, likely and best cases. A line chart compares site profit with today's central costs, and a case switch drives the key figures and a year-by-year P&amp;L table. Also called a business plan summary or five-year forecast.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a finance page for the founder and partners
+   IDEA a club's annual accounts sheet: navy cover band, gold for the case being read
+   PICTURE site profit by year for three cases against the line of today's central costs
+   COLOUR navy #14264e ground band, white, gold #fba91a accent, slate neutrals
+   TYPE Lilita One display (brand) + Montserrat text
+   LAYOUT laptop: title and finding over a wide chart with figures beside it; phone: stacked, chart then figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a33);--ink:light-dark(#1c2434,#e8ecf3);--mute:light-dark(#5b6577,#a3adbf);--rule:light-dark(#dde2ea,#2a3a5c);--navy:#14264e;--gold:#fba91a;--goldink:light-dark(#9a5f00,#fbb83a);--neg:light-dark(#b42318,#ff8a80);--soft:light-dark(#f3f5f9,#16244a);--line2:light-dark(#9aa4b5,#5d6b88)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(24px,4vw,44px))}
+.draft{font-size:13px;color:#cfd6e4;margin:0 0 10px}
+h1{font:400 clamp(32px,4.6vw,50px)/1.05 'Lilita One',Montserrat,sans-serif;letter-spacing:-.01em;margin:0 0 12px}
+.find{font-size:17px;max-width:62ch;margin:0;color:#eef1f7}
+.find b{color:var(--gold)}
+.seg{display:inline-flex;gap:4px;background:rgba(255,255,255,.1);border-radius:10px;padding:4px;margin-top:20px}
+.seg button{font:600 15px Montserrat,sans-serif;color:#fff;background:transparent;border:0;border-radius:7px;padding:10px 18px;min-height:44px;cursor:pointer}
+.seg button:hover{background:rgba(255,255,255,.12)}
+.seg button[aria-pressed=true]{background:var(--gold);color:#14264e}
+.seg button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.main{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media(min-width:900px){.main{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr)}}
+h2{font:700 20px/1.2 Montserrat,sans-serif;margin:0 0 6px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 12px}
+.fig{position:relative;height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Montserrat,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:0;border-top:2px solid var(--ink);align-content:start}
+.kpi{padding:14px 0;border-bottom:1px solid var(--rule)}
+.kpi .l{font-size:13px;color:var(--mute)}
+.kpi .v{font:800 clamp(24px,2.6vw,30px)/1.1 Montserrat,sans-serif;white-space:nowrap}
+.kpi .n{font-size:13px;color:var(--mute)}
+.neg{color:var(--neg)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 10px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:12em}
+thead th{border-bottom:2px solid var(--ink);font-weight:700}
+tbody td{border-bottom:1px solid var(--rule)}
+tr.g td{font-weight:700;color:var(--navy);padding-top:16px;border-bottom:0}
+:root[data-theme=dark] tr.g td{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) tr.g td{color:var(--gold)}}
+tr.t td{font-weight:700;background:var(--soft)}
+tr.k td{font-weight:800;background:var(--soft);border-top:2px solid var(--ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media(min-width:760px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ul{margin:0;padding-left:1.1em}
+li{margin-bottom:8px}
+.small{font-size:13px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+</style>
+
+<header class="band top">
+  <div class="wrap">
+    <p class="draft">Draft v0.1 for discussion, not a forecast · 10 Dec 2026</p>
+    <h1>Hero Hub: one site, five years</h1>
+    <p class="find" id="find"></p>
+    <div class="seg" role="group" aria-label="Case">
+      <button id="c-Worst" data-c="Worst">Worst</button>
+      <button id="c-Likely" data-c="Likely">Likely</button>
+      <button id="c-Best" data-c="Best">Best</button>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap main">
+    <div>
+      <h2>Site profit against today's central costs</h2>
+      <p class="sub">Profit from the Hub before any central costs, by year. The Hub covers all of today's overhead where its line crosses the dashed line.</p>
+      <div class="fig" id="fig"></div>
+    </div>
+    <div>
+      <h2 id="kh">Year 5, likely case</h2>
+      <p class="sub">Year 5 unless stated.</p>
+      <div class="kpis" id="kpis"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="th">P&amp;L, likely case</h2>
+    <p class="sub">Today's prices, no inflation. Year 1 is the first 12 months open.</p>
+    <div class="scroll"><table id="pl"></table></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap cols">
+    <div>
+      <h2>What drives it</h2>
+      <ul>
+        <li><b>Central costs decide it.</b> The Hub carries all of today's overhead, £103k a year from Xero (director pay, finance and HR support, admin, marketing, software). Today the whole business makes a £35k a year loss on £156k income.</li>
+        <li><b>The Dome costs £61k to £70k a year</b>: finance £31k, running £12k to £16k, heating £10k to £12k, plus the up-front cost written off over 10 years. There is no hall hire or rent.</li>
+        <li><b>Members and upgrades.</b> Each extra 50 members adds about £16k profit in the likely case. Two- and three-a-week memberships lift income per child.</li>
+        <li><b>Camps and parties</b> bring in £65k a year in the likely case, a fifth to a quarter of income.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Key assumptions</h2>
+      <ul>
+        <li>About 100 local members move in at opening, growing to 280 (worst), 440 (likely) or 500 (best).</li>
+        <li>Classes of 24 with a head coach and assistant; up to 30 member classes a week.</li>
+        <li>£35 a month for 1 a week, £60 for 2, £75 for 3. Worst case uses today's Xero yield, about £31.</li>
+        <li>Dome finance is the 17 m price + 30% until Zappshelter quotes the 14 m Dome.</li>
+      </ul>
+      <p class="small" style="margin-top:14px">Not included: business rates, corporation tax, inflation, grants, HAF, Breakfast All Stars and school-day income. VAT treatment and write-off period to confirm with the accountant. Today's figures: Xero P&amp;L, 1 Sep to 30 Nov 2026, x 4.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const D = {"Worst":{"Average members":[110,160,210,250,280],"Sessions a week per member (average)":[1.05,1.05,1.05,1.05,1.05],"Member classes a week":[5,7,10,11,13],"Share of class slots used":[0.17,0.23,0.33,0.37,0.43],"New members joining":[49.6,107.6,125.6,130,130.8],"Memberships (1, 2 and 3 a week)":[39407.28,57319.68,75232.08,89562,100309.44],"Joining fees":[2232,4842,5652,5850,5886],"Weekend mini leagues":[2970,4320,5670,6750,7560],"Holiday camps":[21000,21000,21000,21000,21000],"Hero Parties":[10800,10800,10800,10800,10800],"Family Fun Night, over-40s and pay-and-play":[10368,10368,10368,10368,10368],"Court hire":[3840,3840,3840,3840,3840],"Total income":[90617.28,112489.68,132562.08,148170,159763.44],"Coaching: member classes (head + assistant)":[10725,15015,21450,23595,27885],"Camp staff":[11088,11088,11088,11088,11088],"Party staff and extras":[4800,4800,4800,4800,4800],"Programme staff (leagues, family nights, pay-and-play)":[10560,10560,10560,10560,10560],"Front desk and opening up":[13728,13728,13728,13728,13728],"Kit, trophies and equipment":[3235.5,5088,5740.5,5962.5,6054],"Card and payment fees":[2718.52,3374.69,3976.86,4445.1,4792.9],"Flat Rate VAT":[7702.47,9561.62,11267.78,12594.45,13579.89],"Total direct costs":[64557.49,73215.31,82611.14,86773.05,92487.8],"Gross profit":[26059.79,39274.37,49950.94,61396.95,67275.64],"Supplier finance":[31200,31200,31200,31200,31200],"Running: insurance, power, maintenance":[15600,15600,15600,15600,15600],"Heating":[12350,12350,12350,12350,12350],"Up-front build cost, written off":[10900,10900,10900,10900,10900],"Total Dome costs":[70050,70050,70050,70050,70050],"Site profit (before central costs)":[-43990.21,-30775.63,-20099.06,-8653.05,-2774.36],"Central costs (director pay, finance, admin, marketing, software)":[103193.92,103193.92,103193.92,103193.92,103193.92],"Net profit":[-147184.13,-133969.55,-123292.98,-111846.97,-105968.28],"Cumulative net profit":[-147184.13,-281153.68,-404446.66,-516293.63,-622261.91]},"Likely":{"Average members":[150,240,330,400,440],"Sessions a week per member (average)":[1.24,1.24,1.24,1.24,1.24],"Member classes a week":[8,13,18,21,23],"Share of class slots used":[0.27,0.43,0.6,0.7,0.77],"New members joining":[95,162,189,190,172],"Memberships (1, 2 and 3 a week)":[67233.6,107573.76,147913.92,179289.6,197218.56],"Joining fees":[4275,7290,8505,8550,7740],"Weekend mini leagues":[5400,8640,11880,14400,15840],"Holiday camps":[43750,43750,43750,43750,43750],"Hero Parties":[21600,21600,21600,21600,21600],"Family Fun Night, over-40s and pay-and-play":[17280,17280,17280,17280,17280],"Court hire":[7680,7680,7680,7680,7680],"Total income":[167218.6,213813.76,258608.92,292549.6,311108.56],"Coaching: member classes (head + assistant)":[17160,27885,38610,45045,49335],"Camp staff":[20790,20790,20790,20790,20790],"Party staff and extras":[9600,9600,9600,9600,9600],"Programme staff (leagues, family nights, pay-and-play)":[10560,10560,10560,10560,10560],"Front desk and opening up":[13728,13728,13728,13728,13728],"Kit, trophies and equipment":[4800,7080,8160,8400,7980],"Card and payment fees":[5016.56,6414.41,7758.27,8776.49,9333.26],"Flat Rate VAT":[14213.58,18174.17,21981.76,24866.72,26444.23],"Total direct costs":[95868.14,114231.58,131188.03,141766.2,147770.48],"Gross profit":[71350.46,99582.18,127420.89,150783.4,163338.08],"Supplier finance":[31200,31200,31200,31200,31200],"Running: insurance, power, maintenance":[15600,15600,15600,15600,15600],"Heating":[9815,9815,9815,9815,9815],"Up-front build cost, written off":[9400,9400,9400,9400,9400],"Total Dome costs":[66015,66015,66015,66015,66015],"Site profit (before central costs)":[5335.46,33567.18,61405.89,84768.4,97323.08],"Central costs (director pay, finance, admin, marketing, software)":[103193.92,103193.92,103193.92,103193.92,103193.92],"Net profit":[-97858.46,-69626.74,-41788.03,-18425.52,-5870.84],"Cumulative net profit":[-97858.46,-167485.2,-209273.23,-227698.75,-233569.6]},"Best":{"Average members":[190,320,420,480,500],"Sessions a week per member (average)":[1.38,1.38,1.38,1.38,1.38],"Member classes a week":[11,19,25,28,29],"Share of class slots used":[0.37,0.63,0.83,0.93,0.97],"New members joining":[135.6,206.8,200.8,175.2,140],"Memberships (1, 2 and 3 a week)":[91665.12,154383.36,202628.16,231575.04,241224],"Joining fees":[6102,9306,9036,7884,6300],"Weekend mini leagues":[8550,14400,18900,21600,22500],"Holiday camps":[73500,73500,73500,73500,73500],"Hero Parties":[32400,32400,32400,32400,32400],"Family Fun Night, over-40s and pay-and-play":[24192,24192,24192,24192,24192],"Court hire":[11520,11520,11520,11520,11520],"Total income":[247929.12,319701.36,372176.16,402671.04,411636],"Coaching: member classes (head + assistant)":[23595,40755,53625,60060,62205],"Camp staff":[24948,24948,24948,24948,24948],"Party staff and extras":[14400,14400,14400,14400,14400],"Programme staff (leagues, family nights, pay-and-play)":[10560,10560,10560,10560,10560],"Front desk and opening up":[13728,13728,13728,13728,13728],"Kit, trophies and equipment":[6280.5,8904,9099,8556,7575],"Card and payment fees":[7437.87,9591.04,11165.28,12080.13,12349.08],"Flat Rate VAT":[21073.98,27174.62,31634.97,34227.04,34989.06],"Total direct costs":[122023.35,150060.66,169160.26,178559.17,180754.14],"Gross profit":[125905.77,169640.7,203015.9,224111.87,230881.86],"Supplier finance":[31200,31200,31200,31200,31200],"Running: insurance, power, maintenance":[11700,11700,11700,11700,11700],"Heating":[9815,9815,9815,9815,9815],"Up-front build cost, written off":[7900,7900,7900,7900,7900],"Total Dome costs":[60615,60615,60615,60615,60615],"Site profit (before central costs)":[65290.77,109025.7,142400.9,163496.87,170266.86],"Central costs (director pay, finance, admin, marketing, software)":[103193.92,103193.92,103193.92,103193.92,103193.92],"Net profit":[-37903.15,5831.78,39206.98,60302.95,67072.94],"Cumulative net profit":[-37903.15,-32071.37,7135.62,67438.57,134511.51]}};
+const CEN = 103194, TODAY_NET = -34702;
+const YRS = ['Year 1','Year 2','Year 3','Year 4','Year 5'];
+const k0 = v => '£' + Math.round(Math.abs(v)/1000) + 'k';
+const money = v => (v < 0 ? '−' : '') + '£' + Math.abs(Math.round(v)).toLocaleString('en-GB');
+const signed = v => (v < 0 ? '−' : '') + k0(v);
+let cur = 'Likely';
+try { const s = localStorage.getItem('hubCase'); if (D[s]) cur = s; } catch (e) {}
+const get = (c, k) => D[c][k];
+const SITE = 'Site profit (before central costs)';
+const CENK = 'Central costs (director pay, finance, admin, marketing, software)';
+
+function findText(c) {
+  const s = get(c, SITE), n = get(c, 'Net profit'), cum = get(c, 'Cumulative net profit');
+  const cross = n.findIndex(v => v >= 0);
+  const tail = cross < 0 ? `it does not cover all of today's £103k overhead within five years (Year 5 net ${signed(n[4])}).`
+    : `it covers all of today's £103k overhead from Year ${cross + 1}, ${signed(cum[4])} cumulative over five years.`;
+  return `<b>${c} case:</b> the Hub makes ${signed(s[4])} a year before central costs by Year 5; ${tail}`;
+}
+
+const fig = document.getElementById('fig');
+function draw() {
+  const W = fig.clientWidth, H = fig.clientHeight, m = {l: 54, r: W < 520 ? 16 : 120, t: 14, b: 30};
+  const lo = -60000, hi = 180000;
+  const x = i => m.l + i * (W - m.l - m.r) / 4;
+  const y = v => m.t + (hi - v) * (H - m.t - m.b) / (hi - lo);
+  let s = '';
+  for (let v = lo; v <= hi; v += 60000) {
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)" stroke-width="${v === 0 ? 1.5 : 1}"/>`;
+    s += `<text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end">${v === 0 ? '£0' : signed(v)}</text>`;
+  }
+  YRS.forEach((t, i) => { s += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${W < 520 ? 'Y' + (i + 1) : t}</text>`; });
+  s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(CEN)}" y2="${y(CEN)}" stroke="var(--ink)" stroke-dasharray="6 5" stroke-width="1.5"/>`;
+  s += `<text x="${m.l + 6}" y="${y(CEN) - 8}" style="fill:var(--ink)">Today's central costs, £103k a year</text>`;
+  const order = Object.keys(D).filter(c => c !== cur).concat(cur);
+  order.forEach(c => {
+    const v = get(c, SITE), on = c === cur;
+    const pts = v.map((p, i) => `${x(i)},${y(p)}`).join(' ');
+    s += `<polyline points="${pts}" fill="none" stroke="${on ? 'var(--gold)' : 'var(--line2)'}" stroke-width="${on ? 4 : 2}" stroke-linejoin="round"/>`;
+    if (on) v.forEach((p, i) => { s += `<circle cx="${x(i)}" cy="${y(p)}" r="5" fill="var(--gold)" stroke="var(--bg)" stroke-width="2"/>`; });
+    const ly = y(v[4]) + 4;
+    if (W >= 520) s += `<text x="${x(4) + 10}" y="${ly}" style="fill:${on ? 'var(--goldink)' : 'var(--mute)'};font-weight:${on ? 700 : 500}">${c} ${signed(v[4])}</text>`;
+    else if (on) s += `<text x="${x(4) - 8}" y="${y(v[4]) - 12}" text-anchor="end" style="fill:var(--goldink);font-weight:700">${signed(v[4])}</text>`;
+  });
+  fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Site profit by year for worst, likely and best cases against today's central costs">${s}</svg>`;
+}
+const ro = new ResizeObserver(draw); ro.observe(fig);
+
+function kpis(c) {
+  const n = get(c, 'Net profit'), cum = get(c, 'Cumulative net profit');
+  const items = [
+    ['Average members', get(c, 'Average members')[4].toLocaleString('en-GB'), `from about 100 at opening`],
+    ['Member classes a week', get(c, 'Member classes a week')[4], `${Math.round(get(c, 'Share of class slots used')[4] * 100)}% of 30 slots`],
+    ['Income', signed(get(c, 'Total income')[4]), `today ${k0(155901)} across all halls`],
+    ['Site profit', signed(get(c, SITE)[4]), 'before central costs'],
+    ['Net profit', signed(n[4]), `after £103k central; today ${signed(TODAY_NET)}`],
+    ['5-year cumulative', signed(cum[4]), 'net profit, Years 1 to 5'],
+  ];
+  document.getElementById('kpis').innerHTML = items.map(([l, v, nt]) =>
+    `<div class="kpi"><div class="l">${l}</div><div class="v ${String(v).startsWith('−') ? 'neg' : ''}">${v}</div><div class="n">${nt}</div></div>`).join('');
+}
+
+const ROWS = [
+  ['g', 'Income'],
+  ['r', 'Memberships (1, 2 and 3 a week)'], ['r', 'Joining fees'], ['r', 'Weekend mini leagues'], ['r', 'Holiday camps'],
+  ['r', 'Hero Parties'], ['r', 'Family Fun Night, over-40s and pay-and-play'], ['r', 'Court hire'], ['t', 'Total income'],
+  ['g', 'Costs'],
+  ['r', 'Total direct costs', 'Coaching, camp, party and programme staff, front desk, kit, card fees, Flat Rate VAT'],
+  ['r', 'Supplier finance'], ['r', 'Running: insurance, power, maintenance'], ['r', 'Heating'], ['r', 'Up-front build cost, written off'],
+  ['t', SITE, 'Site profit (before central costs)'],
+  ['r', CENK, 'Central costs (today, from Xero)'],
+  ['k', 'Net profit'],
+];
+function table(c) {
+  const head = `<thead><tr><th>£</th>${YRS.map(t => `<th>${t}</th>`).join('')}<th>5 years</th></tr></thead>`;
+  const body = ROWS.map(([t, k, lab]) => {
+    if (t === 'g') return `<tr class="g"><td colspan="7">${k}</td></tr>`;
+    const v = get(c, k); const sum = v.reduce((a, b) => a + b, 0);
+    const label = t === 'r' && lab && k === 'Total direct costs' ? `Direct costs<br><span class="small">${lab}</span>` : (lab || k);
+    return `<tr class="${t === 'r' ? '' : t}"><td>${label}</td>${v.concat(sum).map(n => `<td class="${n < 0 ? 'neg' : ''}">${money(n)}</td>`).join('')}</tr>`;
+  }).join('');
+  document.getElementById('pl').innerHTML = head + `<tbody>${body}</tbody>`;
+}
+
+function set(c) {
+  cur = c;
+  try { localStorage.setItem('hubCase', c); } catch (e) {}
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === c));
+  document.getElementById('find').innerHTML = findText(c);
+  document.getElementById('kh').textContent = `Year 5, ${c.toLowerCase()} case`;
+  document.getElementById('th').innerHTML = `P&amp;L, ${c.toLowerCase()} case`;
+  kpis(c); table(c); draw();
+}
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => set(b.dataset.c)));
+set(cur);
+}
+</script>
