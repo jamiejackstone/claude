@@ -226,7 +226,7 @@ An example term-time week. Sessions and times are to be confirmed.
 - Nothing is binding until planning and the right consents are in place. Licence or lease, and the final wording, agreed by both sides' solicitors.
 - Footnote: Headline terms, for discussion.
 
-**Presenter's notes:** Decided terms only (Decision Log 29-10 and 29-11, plus the locked "zero or near-zero rent" for schools). Still open, so not on the slide: insurance and responsibilities, safeguarding conditions, noise and hours limits, a removal bond, a named contact and complaints route, and any extras for the school. Whether it is a licence or a lease is the solicitor's call, and affects which consents are needed. Don't say who holds the agreement: whether Dome #1 runs through Hoop Heroes Region 1 Ltd or another body is still open.
+**Presenter's notes:** Decided terms only (Decision Log 29-10 and 29-11, plus the locked "zero or near-zero rent" for schools). Still open, so not on the slide: insurance and responsibilities, safeguarding conditions, noise and hours limits, a removal bond, a named contact and complaints route, and any extras for the school. Whether it is a licence or a lease is the solicitor's call, and affects which consents are needed. Decided 10 Dec 2026: Hoop Heroes Region 1 Ltd funds Dome #1 over 5 years and holds the agreement. The Hero Dome CIC is registered in January 2027 for later Domes; don't present it as the partner for this one.
 
 ---
 
