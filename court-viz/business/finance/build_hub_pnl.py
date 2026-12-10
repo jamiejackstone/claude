@@ -24,8 +24,12 @@ top = Border(top=thin)
 GBP = '£#,##0;[Red]-£#,##0'
 NUM = '#,##0'
 PCT = '0%'
-CASES = ['Worst', 'Likely', 'Best']
-CC = ['C', 'D', 'E']           # case columns on Assumptions
+CASES = ['Hub 1 worst', 'Hub 1 likely', 'Hub 1 best', 'Dome 2 Bicester']
+CC = ['C', 'D', 'E', 'F']      # case columns on Assumptions
+# Dome 2 (Bicester, CIC, grant funded): values that differ from Hub 1 likely
+D2 = {'m0': 110, 'm1': 250, 'm2': 350, 'm3': 410, 'm4': 430, 'm5': 430, 'm6': 430, 'm7': 430, 'm8': 430, 'm9': 430, 'm10': 430,
+      'mix2': 0.25, 'mix3': 0.10, 'mixA': 0.10, 'churn': 0.24, 'disc': 0.10, 'cwk': 12, 'ckid': 35, 'party': 3, 'ppatt': 28,
+      'let': 0.35, 'fin': 0, 'grant': 0.75}
 YC = ['C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L']  # year columns on P&L
 YEARS = [f'Year {i}' for i in range(1, 11)]
 TOT = ['M', 'N']  # Years 1-5, Years 1-10
@@ -93,9 +97,10 @@ for c, w in zip('BCDE', [13, 13, 13, 70]):
 
 # ---------------------------------------------------------------- Assumptions
 A['A1'] = 'Assumptions: change the blue cells'; A['A1'].font = f_h
-A['A2'] = 'Today\'s prices, no inflation. Year 1 is the first 12 months the Hub is open. Worst / Likely / Best are your three cases.'
+A['A2'] = ('Today\'s prices, no inflation. Year 1 is the first 12 months a Dome is open. Hub 1 (Haddenham) is financed by Hoop Heroes over 5 years, in three cases. '
+           'Dome 2 (Bicester) is funded through a CIC with grants, opens with an established member base and runs the proven timetable.')
 A['A2'].font = f_i
-for c, t in zip('ABCDEFG', ['Key', 'Assumption', 'Worst', 'Likely', 'Best', 'Unit', 'Source']):
+for c, t in zip('ABCDEFGH', ['Key', 'Assumption', 'Hub 1 worst', 'Hub 1 likely', 'Hub 1 best', 'Dome 2 Bicester', 'Unit', 'Source']):
     A[f'{c}4'] = t; A[f'{c}4'].font = f_w; A[f'{c}4'].fill = fill_h
 R = {}
 ar = [5]
@@ -110,8 +115,10 @@ def sec(title):
 def p(key, label, unit, vals, src, fmt=NUM, formula=False):
     r = ar[0]; R[key] = r
     A[f'A{r}'] = key; A[f'A{r}'].font = Font(name='Arial', size=8, color='999999')
-    A[f'B{r}'] = label; A[f'F{r}'] = unit; A[f'G{r}'] = src; A[f'G{r}'].font = f_i
-    vals = vals if isinstance(vals, list) else [vals] * 3
+    A[f'B{r}'] = label; A[f'G{r}'] = unit; A[f'H{r}'] = src; A[f'H{r}'].font = f_i
+    vals = list(vals) if isinstance(vals, list) else [vals] * 3
+    if len(vals) == 3:
+        vals.append(D2.get(key, vals[1]))
     for c, v in zip(CC, vals):
         A[f'{c}{r}'] = v; A[f'{c}{r}'].number_format = fmt
         if not formula:
@@ -185,7 +192,9 @@ p('fin', 'Supplier finance (Zappshelter), 5 years', '£/month', 2600, 'Existing 
 p('finm', 'Finance term', 'years', 5, 'Indicative', NUM)
 p('run', 'Running: insurance, power, maintenance, fabric fund', '£/month', [1300, 1300, 975], 'Existing model + 30%', GBP)
 p('heat', 'Heating per winter', '£/year', [12350, 9815, 9815], 'Existing model + 30%', GBP)
-p('capex', 'Build cost not covered by finance (paid up front)', '£', [109000, 94000, 79000], 'Existing model: £79k to £109k to find', GBP)
+p('build', 'Total build cost, medium Dome (incl. 10% contingency)', '£', 210000, 'Existing model: £192k to £227k; mid-point', GBP)
+p('grant', 'Share of the build covered by grants', '%', [0, 0, 0], 'Dome 2: guess of 75% grants, 25% match funding from the CIC. To test with funders', PCT)
+p('capex', 'Build cost paid up front (not financed or grant funded)', '£', [109000, 94000, 79000, f"=F{ar[0]-2}*(1-F{ar[0]-1})"], 'Hub 1: existing model, £79k to £109k to find. Dome 2: build x (1 - grant share)', GBP)
 p('life', 'Write the up-front cost off over', 'years', 10, 'Accounting convention; confirm with the accountant', NUM)
 
 sec('Central costs')
@@ -195,10 +204,10 @@ p('others', 'Members at the locations that keep running', 'children', 295, 'Team
 
 A.column_dimensions['A'].width = 8
 A.column_dimensions['B'].width = 52
-for c in 'CDE':
-    A.column_dimensions[c].width = 11
-A.column_dimensions['F'].width = 20
-A.column_dimensions['G'].width = 70
+for c in 'CDEF':
+    A.column_dimensions[c].width = 12
+A.column_dimensions['G'].width = 20
+A.column_dimensions['H'].width = 70
 A.freeze_panes = 'C5'
 
 
@@ -301,7 +310,7 @@ P.freeze_panes = 'C4'
 
 # ---------------------------------------------------------------- Summary
 S['A1'] = 'Hero Hub: single-site P&L, 10-year summary (DRAFT v0.3)'; S['A1'].font = f_h
-S['A2'] = ('One Hero Dome on a school site, starting with about 100 local members and growing. Classes of 24 with a head coach and assistant. '
+S['A2'] = ('Hub 1 (Haddenham): financed by Hoop Heroes over 5 years, starting with about 100 local members. Dome 2 (Bicester): CIC and grant funded, opening with about 110 members. Classes of 24 with a head coach and assistant. '
            'The Hub pays a share of today\'s central costs (Xero, Sep to Nov 2026) in line with its share of all members; the other locations carry the rest. Today\'s prices, no inflation.')
 S['A2'].font = f_i
 S.column_dimensions['A'].width = 4
