@@ -1,4 +1,4 @@
-"""Hero Hub single-site P&L, 5 years, three cases (Worst / Likely / Best).
+"""Hero Hub single-site P&L, 10 years, three cases (Worst / Likely / Best).
 
 Builds a formula-driven workbook: every figure on the P&L and Summary sheets
 comes from the Assumptions sheet, so Jamie can change any input.
@@ -26,8 +26,10 @@ NUM = '#,##0'
 PCT = '0%'
 CASES = ['Worst', 'Likely', 'Best']
 CC = ['C', 'D', 'E']           # case columns on Assumptions
-YC = ['C', 'D', 'E', 'F', 'G']  # year columns on P&L
-YEARS = ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5']
+YC = ['C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L']  # year columns on P&L
+YEARS = [f'Year {i}' for i in range(1, 11)]
+TOT = ['M', 'N']  # Years 1-5, Years 1-10
+TOTN = ['Years 1-5', '10 years']
 
 wb = Workbook()
 S = wb.active; S.title = 'Summary'
@@ -119,8 +121,8 @@ def p(key, label, unit, vals, src, fmt=NUM, formula=False):
 
 sec('Members')
 p('m0', 'Members who move in at opening (local members)', 'children', 100, 'TeamUp 10 Dec 2026: Wendover 67 + Aylesbury 33 (your answer: local members only, then grow)')
-for i, vals in enumerate([[110, 150, 190], [160, 240, 300], [210, 320, 380], [250, 380, 420], [280, 420, 430]]):
-    p(f'm{i+1}', f'Average members, Year {i+1}', 'children', vals, 'Desk estimate; capped by class slots (see P&L)')
+for i, vals in enumerate([[110, 150, 190], [160, 240, 300], [210, 320, 380], [250, 380, 420], [280, 420, 430]] + [[280, 420, 430]] * 5):
+    p(f'm{i+1}', f'Average members, Year {i+1}', 'children', vals, 'Desk estimate; capped by class slots (see P&L)' if i < 5 else 'Held at Year 5: the Hub is near full')
 p('mix2', 'Share on 2 sessions a week', '%', [0.12, 0.22, 0.25], 'Desk estimate; more sessions on site makes upgrades easier', PCT)
 p('mix3', 'Share on 3 sessions a week', '%', [0.03, 0.08, 0.10], 'Desk estimate', PCT)
 p('mixA', 'Share on All-in (3 a week + leagues)', '%', [0.0, 0.05, 0.10], 'Desk estimate', PCT)
@@ -205,12 +207,12 @@ def a(key, case):
 
 
 # ---------------------------------------------------------------- P&L
-P['A1'] = 'Hero Hub: single-site P&L, 5 years'; P['A1'].font = f_h
+P['A1'] = 'Hero Hub: single-site P&L, 10 years'; P['A1'].font = f_h
 P['A2'] = 'Every figure is a formula from the Assumptions sheet. Today\'s prices, no inflation. Draft for discussion, not a forecast.'
 P['A2'].font = f_i
 P.column_dimensions['A'].width = 4
 P.column_dimensions['B'].width = 50
-for c in YC + ['H']:
+for c in YC + TOT:
     P.column_dimensions[c].width = 13
 PR = {}  # (case, key) -> row
 
@@ -252,7 +254,7 @@ lines = [
     ('d_fin', 'Supplier finance', 'v', lambda y, k, c: f"=IF({y+1}<={a('finm', k)},{a('fin', k)}*12,0)"),
     ('d_run', 'Running: insurance, power, maintenance', 'v', lambda y, k, c: f"={a('run', k)}*12"),
     ('d_heat', 'Heating', 'v', lambda y, k, c: f"={a('heat', k)}"),
-    ('d_dep', 'Up-front build cost, written off', 'v', lambda y, k, c: f"={a('capex', k)}/{a('life', k)}"),
+    ('d_dep', 'Up-front build cost, written off', 'v', lambda y, k, c: f"=IF({y+1}<={a('life', k)},{a('capex', k)}/{a('life', k)},0)"),
     ('dome', 'Total Dome costs', 't', lambda y, k, c: f"=SUM({c}{{d_fin}}:{c}{{d_dep}})"),
     ('site', 'Site profit (before central costs)', 'T', lambda y, k, c: f"={c}{{gp}}-{c}{{dome}}"),
     ('cshare', 'Hub share of all members (sets its share of central costs)', 'p', lambda y, k, c: f"={c}{{mem}}/({c}{{mem}}+{a('others', k)})"),
@@ -264,9 +266,9 @@ lines = [
 r = 4
 for k, case in enumerate(CASES):
     P[f'B{r}'] = f'{case} case'
-    for c in ['B'] + YC + ['H']:
+    for c in ['B'] + YC + TOT:
         P[f'{c}{r}'].fill = fill_h; P[f'{c}{r}'].font = f_w
-    for c, t in zip(YC + ['H'], YEARS + ['5 years']):
+    for c, t in zip(YC + TOT, YEARS + TOTN):
         P[f'{c}{r}'] = t; P[f'{c}{r}'].alignment = Alignment(horizontal='right')
     r += 1
     rowmap = {}
@@ -287,9 +289,9 @@ for k, case in enumerate(CASES):
             P[f'{c}{r}'].number_format = PCT if kind == 'p' else ('0.00' if kind == 'k2' else (NUM if kind == 'k' else ('£#,##0.00' if kind == 'g' else GBP)))
             P[f'{c}{r}'].font = f_n
         if kind in ('v', 't', 'T') and key != 'cum':
-            P[f'H{r}'] = f'=SUM(C{r}:G{r})'; P[f'H{r}'].number_format = GBP
+            P[f'M{r}'] = f'=SUM(C{r}:G{r})'; P[f'N{r}'] = f'=SUM(C{r}:L{r})'; P[f'M{r}'].number_format = GBP; P[f'N{r}'].number_format = GBP
         if kind in ('t', 'T'):
-            for c in ['B'] + YC + ['H']:
+            for c in ['B'] + YC + TOT:
                 P[f'{c}{r}'].font = f_b; P[f'{c}{r}'].border = top
                 if kind == 'T':
                     P[f'{c}{r}'].fill = fill_tot
@@ -298,20 +300,20 @@ for k, case in enumerate(CASES):
 P.freeze_panes = 'C4'
 
 # ---------------------------------------------------------------- Summary
-S['A1'] = 'Hero Hub: single-site P&L, 5-year summary (DRAFT v0.1)'; S['A1'].font = f_h
+S['A1'] = 'Hero Hub: single-site P&L, 10-year summary (DRAFT v0.3)'; S['A1'].font = f_h
 S['A2'] = ('One Hero Dome on a school site, starting with about 100 local members and growing. Classes of 24 with a head coach and assistant. '
            'The Hub pays a share of today\'s central costs (Xero, Sep to Nov 2026) in line with its share of all members; the other locations carry the rest. Today\'s prices, no inflation.')
 S['A2'].font = f_i
 S.column_dimensions['A'].width = 4
 S.column_dimensions['B'].width = 40
-for c in YC + ['H']:
+for c in YC + TOT:
     S.column_dimensions[c].width = 13
 sr = 4
 for k, case in enumerate(CASES):
     S[f'B{sr}'] = f'{case} case'
-    for c in ['B'] + YC + ['H']:
+    for c in ['B'] + YC + TOT:
         S[f'{c}{sr}'].fill = fill_h; S[f'{c}{sr}'].font = f_w
-    for c, t in zip(YC + ['H'], YEARS + ['5 years']):
+    for c, t in zip(YC + TOT, YEARS + TOTN):
         S[f'{c}{sr}'] = t; S[f'{c}{sr}'].alignment = Alignment(horizontal='right')
     sr += 1
     for key, label, fmt, tot in [('mem', 'Average members', NUM, False), ('cls', 'Member classes a week', NUM, False),
@@ -323,9 +325,9 @@ for k, case in enumerate(CASES):
         for c in YC:
             S[f'{c}{sr}'] = f"='P&L'!{c}{PR[(k, key)]}"; S[f'{c}{sr}'].number_format = fmt
         if tot:
-            S[f'H{sr}'] = f'=SUM(C{sr}:G{sr})'; S[f'H{sr}'].number_format = GBP
+            S[f'M{sr}'] = f'=SUM(C{sr}:G{sr})'; S[f'N{sr}'] = f'=SUM(C{sr}:L{sr})'; S[f'M{sr}'].number_format = GBP; S[f'N{sr}'].number_format = GBP
         if key in ('site', 'net'):
-            for c in ['B'] + YC + ['H']:
+            for c in ['B'] + YC + TOT:
                 S[f'{c}{sr}'].font = f_b; S[f'{c}{sr}'].fill = fill_tot
         sr += 1
     sr += 1
@@ -340,60 +342,100 @@ for note in [
 ]:
     S[f'B{sr}'] = note; S[f'B{sr}'].font = f_i; sr += 1
 
-# ---------------------------------------------------------------- Compare
-C = wb.create_sheet('Hub vs a location', 1)
-C['A1'] = 'Hub at today\'s class fill vs an average location today (before central costs)'; C['A1'].font = f_h
-C['A2'] = ('Hub = Likely case, Year 5 (420 members, most class slots in use). '
-           'Xero does not split costs by location, so a location is the company total shared out by members.')
+# ---------------------------------------------------------------- Compare (Hero OS basis)
+C = wb.create_sheet('Hub vs locations', 1)
+C['A1'] = 'The Hub against today\'s locations, on the Hero OS basis'; C['A1'].font = f_h
+C['A2'] = ('Contribution = income net of VAT, less venue costs and coaching/staff pay. Before kit, card fees, the Flat Rate VAT benefit and central costs, '
+           'as on the Hero OS Finance Launchpad. Hub = Likely case.')
 C['A2'].font = f_i
-C.column_dimensions['A'].width = 4; C.column_dimensions['B'].width = 46
-for c in 'CDE':
-    C.column_dimensions[c].width = 18
-C.column_dimensions['F'].width = 60
-C['B4'] = 'Inputs'; C['B4'].font = f_b
-C['B5'] = 'Members today (TeamUp, 10 Dec 2026)'; C['C5'] = 395
-C['B6'] = 'Locations'; C['C6'] = 9
-C['B7'] = 'Members at locations (excl. 28 on pre-pay plans)'; C['C7'] = 367
-C['B8'] = 'Average location'; C['C8'] = '=C7/C6'; C['C8'].number_format = NUM
-for rr in (5, 6, 7):
-    C[f'C{rr}'].font = f_in; C[f'C{rr}'].fill = fill_in
-C['F5'] = 'Largest: Wendover 67, Bicester 61, Marlow 50. Smallest: Sandhurst 11'; C['F5'].font = f_i
-hdr = ['', 'Average location today', 'Hub, Year 5 (finance running)', 'Hub, Year 6 on (Dome paid off)']
-for c, t in zip('BCDE', hdr):
-    C[f'{c}10'] = t; C[f'{c}10'].font = f_w; C[f'{c}10'].fill = fill_h; C[f'{c}10'].alignment = Alignment(wrap_text=True, horizontal='right' if c != 'B' else 'left')
-C.row_dimensions[10].height = 30
-TD = "'Today (Xero)'!"
-sh = f'/$C$5*$C$8'  # per-member share x average location
-pl = lambda key: f"'P&L'!G{PR[(1, key)]}"
-staff = '+'.join(pl(k) for k in ['c_coach', 'c_camp', 'c_party', 'c_prog', 'c_desk'])
-crow = {}
-lines_c = [
-    ('mem', 'Members', '=$C$8', f'={pl("mem")}', f'={pl("mem")}', NUM),
-    ('inc', 'Income', f'={TD}D10{sh}', f'={pl("inc")}', f'={pl("inc")}', GBP),
-    ('staff', 'Coaching and other staff', f'={TD}D12{sh}', f'={staff}', f'={staff}', GBP),
-    ('venue', 'Venue: hall hire, or Dome finance, running, heating, write-off', f'={TD}D13{sh}', f'={pl("dome")}', f'={pl("dome")}-{pl("d_fin")}', GBP),
-    ('kit', 'Kit, trophies and equipment', f'=({TD}D14+{TD}D16){sh}', f'={pl("c_kit")}', f'={pl("c_kit")}', GBP),
-    ('card', 'Card fees', f'={TD}D15{sh}', f'={pl("c_card")}', f'={pl("c_card")}', GBP),
-    ('frs', 'Flat Rate VAT', f'=C{{inc}}*Assumptions!$D${R["frs"]}', f'={pl("c_frs")}', f'={pl("c_frs")}', GBP),
-    ('site', 'Site profit (before central costs)', '=C{inc}-SUM(C{staff}:C{frs})', '=D{inc}-SUM(D{staff}:D{frs})', '=E{inc}-SUM(E{staff}:E{frs})', GBP),
-    ('margin', 'Site profit as % of income', '=C{site}/C{inc}', '=D{site}/D{inc}', '=E{site}/E{inc}', PCT),
-    ('perm', 'Site profit per member a year', '=C{site}/C{mem}', '=D{site}/D{mem}', '=E{site}/E{mem}', GBP),
-]
-rr = 11
-for key, *_ in lines_c:
-    crow[key] = rr; rr += 1
-for key, label, fc, fd, fe, fmt in lines_c:
-    r0 = crow[key]
-    C[f'B{r0}'] = label
-    for col, f in zip('CDE', (fc, fd, fe)):
-        C[f'{col}{r0}'] = f.format(**crow) if '{' in f else f
-        C[f'{col}{r0}'].number_format = fmt
-    if key == 'site':
-        for col in 'BCDE':
-            C[f'{col}{r0}'].font = f_b; C[f'{col}{r0}'].fill = fill_tot; C[f'{col}{r0}'].border = top
-C[f'B{rr+1}'] = ('Today\'s location figures share the Xero totals (Sep to Nov 2026, x 4) by member, so a small venue with dear hall hire will do worse than this, '
-                 'and Wendover better. Hub income includes camps, parties, pay-and-play and hire that most locations do not run today.')
-C[f'B{rr+1}'].font = f_i
+C.column_dimensions['A'].width = 4; C.column_dimensions['B'].width = 40
+for c in 'CDEFGHIJ':
+    C.column_dimensions[c].width = 15
+C['B4'] = 'Locations today: Hero OS Finance Launchpad, November 2026 (Jess\'s management accounts, site split is a management estimate); members from TeamUp, 10 Dec 2026'
+C['B4'].font = f_b
+hd = ['Location', 'Members', 'Revenue / month', 'Venue hire', 'Coach pay', 'Contribution / month', 'Margin', 'Contribution / year', 'Per member / year']
+for c, t in zip('BCDEFGHIJ', hd):
+    C[f'{c}5'] = t; C[f'{c}5'].font = f_w; C[f'{c}5'].fill = fill_h; C[f'{c}5'].alignment = Alignment(wrap_text=True, horizontal='left' if c == 'B' else 'right')
+C.row_dimensions[5].height = 30
+SITES = [  # name, members, contribution, venue hire, coach pay (Hero OS, Nov 2026)
+    ('Bicester', 61, 1066.52, 454.00, 442.75), ('Wendover', 67, 968.31, 629.00, 514.27), ('Marlow', 50, 920.71, 328.00, 405.00),
+    ('Holmer Green', 39, 704.96, 318.00, 304.42), ('Aylesbury', 33, 654.94, 273.00, 300.00), ('Great Missenden', 29, 403.95, 302.00, 289.50),
+    ('Oxford', 35, 361.39, 500.00, 360.00), ('Tring', 42, 255.45, 540.00, 644.82), ('Sandhurst', 11, -132.25, 375.00, 157.50)]
+r = 6; srow = {}
+for name, mem, con, hire, coach in SITES:
+    srow[name] = r
+    C[f'B{r}'] = name; C[f'C{r}'] = mem
+    C[f'E{r}'] = hire; C[f'F{r}'] = coach; C[f'G{r}'] = con
+    C[f'D{r}'] = f'=G{r}+E{r}+F{r}'
+    C[f'H{r}'] = f'=G{r}/D{r}'; C[f'I{r}'] = f'=G{r}*12'; C[f'J{r}'] = f'=I{r}/C{r}'
+    for c in 'CEFG':
+        C[f'{c}{r}'].font = f_in; C[f'{c}{r}'].fill = fill_in
+    r += 1
+s0, s1 = 6, r - 1
+tot = r
+C[f'B{r}'] = 'All nine locations'
+for c in 'CDEFGI':
+    C[f'{c}{r}'] = f'=SUM({c}{s0}:{c}{s1})'
+C[f'H{r}'] = f'=G{r}/D{r}'; C[f'J{r}'] = f'=I{r}/C{r}'
+r += 1; avg = r
+C[f'B{r}'] = 'Average location'
+for c in 'CDEFGI':
+    C[f'{c}{r}'] = f'={c}{tot}/9'
+C[f'H{r}'] = f'=G{r}/D{r}'; C[f'J{r}'] = f'=I{r}/C{r}'
+for rr in range(s0, avg + 1):
+    C[f'C{rr}'].number_format = NUM
+    for c in 'DEFGIJ':
+        C[f'{c}{rr}'].number_format = GBP
+    C[f'H{rr}'].number_format = PCT
+for rr in (tot, avg):
+    for c in 'BCDEFGHIJ':
+        C[f'{c}{rr}'].font = f_b; C[f'{c}{rr}'].fill = fill_tot
+r += 2
+C[f'B{r}'] = 'VAT inside Hub prices'; C[f'C{r}'] = 0.2; C[f'C{r}'].number_format = PCT; C[f'C{r}'].font = f_in; C[f'C{r}'].fill = fill_in
+C[f'D{r}'] = 'Hub income is shown net of VAT, as Hero OS shows site revenue'; C[f'D{r}'].font = f_i
+vat = f'$C${r}'
+r += 2
+C[f'B{r}'] = 'Comparison, a year'; C[f'B{r}'].font = f_b; r += 1
+ch = ['', 'Average location', 'Wendover + Aylesbury (the Hub replaces them)', 'All nine locations', 'Hub, Year 1', 'Hub, Year 5', 'Hub, Year 6 (finance paid off)']
+for c, t in zip('BCDEFGH', ch):
+    C[f'{c}{r}'] = t; C[f'{c}{r}'].font = f_w; C[f'{c}{r}'].fill = fill_h; C[f'{c}{r}'].alignment = Alignment(wrap_text=True, horizontal='left' if c == 'B' else 'right')
+C.row_dimensions[r].height = 45
+r += 1
+pl = lambda key, col: f"'P&L'!{col}{PR[(1, key)]}"
+staff = lambda col: '+'.join(pl(k, col) for k in ['c_coach', 'c_camp', 'c_party', 'c_prog', 'c_desk'])
+W, A_ = srow['Wendover'], srow['Aylesbury']
+loc = {  # col: (members, income, venue, staff)
+    'C': (f'=C{avg}', f'=D{avg}*12', f'=E{avg}*12', f'=F{avg}*12'),
+    'D': (f'=C{W}+C{A_}', f'=(D{W}+D{A_})*12', f'=(E{W}+E{A_})*12', f'=(F{W}+F{A_})*12'),
+    'E': (f'=C{tot}', f'=D{tot}*12', f'=E{tot}*12', f'=F{tot}*12'),
+    'F': (f'={pl("mem", "C")}', f'={pl("inc", "C")}/(1+{vat})', f'={pl("dome", "C")}', f'={staff("C")}'),
+    'G': (f'={pl("mem", "G")}', f'={pl("inc", "G")}/(1+{vat})', f'={pl("dome", "G")}', f'={staff("G")}'),
+    'H': (f'={pl("mem", "H")}', f'={pl("inc", "H")}/(1+{vat})', f'={pl("dome", "H")}', f'={staff("H")}'),
+}
+labels = ['Members', 'Income (net of VAT)', 'Venue: hall hire, or Dome finance, running, heating, write-off', 'Coaching and other staff',
+          'Contribution', 'Margin', 'Contribution per member a year', 'Contribution vs Wendover + Aylesbury today']
+cr = {lab: r + i for i, lab in enumerate(labels)}
+for lab in labels:
+    C[f'B{cr[lab]}'] = lab
+for col, (m, inc, ven, stf) in loc.items():
+    C[f'{col}{cr["Members"]}'] = m
+    C[f'{col}{cr["Income (net of VAT)"]}'] = inc
+    C[f'{col}{cr[labels[2]]}'] = ven
+    C[f'{col}{cr["Coaching and other staff"]}'] = stf
+    C[f'{col}{cr["Contribution"]}'] = f'={col}{cr[labels[1]]}-{col}{cr[labels[2]]}-{col}{cr[labels[3]]}'
+    C[f'{col}{cr["Margin"]}'] = f'={col}{cr["Contribution"]}/{col}{cr[labels[1]]}'
+    C[f'{col}{cr[labels[6]]}'] = f'={col}{cr["Contribution"]}/{col}{cr["Members"]}'
+    if col in 'FGH':
+        C[f'{col}{cr[labels[7]]}'] = f'={col}{cr["Contribution"]}-$D${cr["Contribution"]}'
+    for lab in labels:
+        C[f'{col}{cr[lab]}'].number_format = NUM if lab == 'Members' else (PCT if lab == 'Margin' else GBP)
+for c in 'BCDEFGH':
+    C[f'{c}{cr["Contribution"]}'].font = f_b; C[f'{c}{cr["Contribution"]}'].fill = fill_tot; C[f'{c}{cr["Contribution"]}'].border = top
+r = cr[labels[-1]] + 2
+for note in ['Locations: one month (November 2026) x 12. Site revenue is Jess\'s allocation; 26 pre-paid members are not allocated to a site.',
+             'Hub income includes camps, parties, pay-and-play and letting that most locations do not run today; Hub staff includes camp, party, programme and front-desk pay.',
+             'The Flat Rate VAT benefit is left out of both sides, as on Hero OS.']:
+    C[f'B{r}'] = note; C[f'B{r}'].font = f_i; r += 1
 
 wb.save(OUT)
 print('saved', OUT)

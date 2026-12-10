@@ -1,12 +1,12 @@
 <title>Hero Hub P&amp;L</title>
-<meta name="claude:search" content="A one-page draft profit and loss summary for a single Hero Hub site with one covered court, over five years, in worst, likely and best cases. A line chart shows net profit after the site's share of central costs, a case switch drives the key figures and a year-by-year P&amp;L table, and a panel compares the Hub with an average current location. Also called a business plan summary or five-year forecast.">
+<meta name="claude:search" content="A one-page draft profit and loss summary for a single Hero Hub site with one covered court, over ten years, in worst, likely and best cases. A line chart shows net profit after the site's share of central costs, a case switch drives the key figures and a year-by-year P&amp;L table, and a panel compares the Hub with an average current location. Also called a business plan summary or five-year forecast.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: a finance page for the founder and partners
    IDEA a club's annual accounts sheet: navy cover band, gold for the case being read
-   PICTURE net profit by year for three cases, crossing the zero line
+   PICTURE net profit by year for three cases over ten years, crossing the zero line
    COLOUR navy #14264e band, white, gold #fba91a accent, slate neutrals
    TYPE Lilita One display (brand) + Montserrat text
    LAYOUT laptop: title and finding over a wide chart with figures beside it; phone: stacked, chart then figures */
@@ -42,6 +42,7 @@ svg text{font:13px Montserrat,sans-serif;fill:var(--mute);paint-order:stroke;str
 .neg{color:var(--neg)}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:14px}
+#pl{font-size:13px}#pl th,#pl td{padding:7px 7px}
 th,td{padding:7px 10px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 th:first-child,td:first-child{text-align:left;white-space:normal;min-width:12em}
 thead th{border-bottom:2px solid var(--ink);font-weight:700}
@@ -51,8 +52,9 @@ tr.t td{font-weight:700;background:var(--soft)}
 tr.k td{font-weight:800;background:var(--soft);border-top:2px solid var(--ink)}
 .cols{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 @media(min-width:760px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.vs{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
-@media(min-width:900px){.vs{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.vs{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+#bars{max-width:760px}
+#cmp td:first-child,#cmp th:first-child{min-width:9em}
 .bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) max-content;gap:10px;align-items:center;margin:10px 0}
 .bar .tr{height:26px;background:var(--soft);border-radius:4px;overflow:hidden}
 .bar .fl{height:100%;background:var(--line2)}
@@ -67,8 +69,8 @@ li{margin-bottom:8px}
 
 <header class="band top">
   <div class="wrap">
-    <p class="draft">Draft v0.2 for discussion, not a forecast · 10 Dec 2026</p>
-    <h1>Hero Hub: one site, five years</h1>
+    <p class="draft">Draft v0.3 for discussion, not a forecast · 10 Dec 2026</p>
+    <h1>Hero Hub: one site, ten years</h1>
     <p class="find" id="find"></p>
     <div class="seg" role="group" aria-label="Case">
       <button id="c-Worst" data-c="Worst">Worst</button>
@@ -86,7 +88,7 @@ li{margin-bottom:8px}
       <div class="fig" id="fig"></div>
     </div>
     <div>
-      <h2 id="kh">Year 5, likely case</h2>
+      <h2 id="kh">Likely case</h2>
       <p class="sub">Year 5 unless stated.</p>
       <div class="kpis" id="kpis"></div>
     </div>
@@ -96,10 +98,10 @@ li{margin-bottom:8px}
 <section class="band" style="padding-top:0">
   <div class="wrap vs">
     <div>
-      <h2>The Hub against an average location today</h2>
-      <p class="sub">Site profit a year, before central costs. Hub at Year 5 of the likely case: 420 members, 26 of 30 class slots in use.</p>
+      <h2>The Hub against today's locations</h2>
+      <p class="sub">Contribution a year, as on Hero OS: income net of VAT, less venue and coaching or staff pay. Hub = likely case.</p>
       <div id="bars"></div>
-      <p class="small">Xero does not split costs by location, so an average location is the company total (Sep to Nov 2026) shared by member: 41 members. Wendover does better, Sandhurst worse.</p>
+      <p class="small">Locations: Hero OS, November 2026 x 12 (Jess's site split is a management estimate). The Hub's Year 1 is about £6k below the two locations it replaces; by Year 5 it is £92k above.</p>
     </div>
     <div class="scroll"><table id="cmp"></table></div>
   </div>
@@ -108,7 +110,7 @@ li{margin-bottom:8px}
 <section class="band" style="padding-top:0">
   <div class="wrap">
     <h2 id="th">P&amp;L, likely case</h2>
-    <p class="sub">Today's prices, no inflation. Year 1 is the first 12 months open.</p>
+    <p class="sub">Today's prices, no inflation. Year 1 is the first 12 months open; Years 6 to 10 hold Year 5's members. Scroll sideways on a phone.</p>
     <div class="scroll"><table id="pl"></table></div>
   </div>
 </section>
@@ -119,7 +121,8 @@ li{margin-bottom:8px}
       <h2>What drives it</h2>
       <ul>
         <li><b>Members and upgrades.</b> With 1, 2, 3 a week and All-in tiers, the likely case brings in about £48 a member a month after discounts, against about £30 in Xero today.</li>
-        <li><b>The Dome costs £61k to £70k a year</b>: finance £31k for 5 years, running £12k to £16k, heating £10k to £12k, and the up-front cost written off over 10 years. No hall hire or rent. From Year 6 the finance stops: +£31k a year.</li>
+        <li><b>The Dome costs £61k to £70k a year</b>: finance £31k for 5 years, running £12k to £16k, heating £10k to £12k, and the up-front cost written off over 10 years. No hall hire or rent.</li>
+        <li><b>Years 6 to 10.</b> With the finance paid off, the likely case makes about £96k a year after central costs. The up-front cost is fully written off by Year 10.</li>
         <li><b>Camps and parties</b> bring in about £65k a year in the likely case.</li>
         <li><b>Letting fills the gaps.</b> Spare term-time hours go to clubs, and holiday weeks without our camp go to another provider. Letting falls as our own classes grow.</li>
       </ul>
@@ -133,16 +136,16 @@ li{margin-bottom:8px}
         <li>Classes of 24 with a head coach and assistant; up to 30 member classes a week.</li>
         <li>Flat Rate VAT at 7.5%. Dome finance is the 17 m price + 30% until Zappshelter quotes the 14 m Dome.</li>
       </ul>
-      <p class="small" style="margin-top:14px">Every blue cell on the spreadsheet's Assumptions sheet can be changed. Not included: business rates, corporation tax, inflation, grants, HAF, Breakfast All Stars and school-day income. Sources: Xero P&amp;L 1 Sep to 30 Nov 2026; TeamUp members 10 Dec 2026.</p>
+      <p class="small" style="margin-top:14px">Every blue cell on the spreadsheet's Assumptions sheet can be changed. Not included: business rates, corporation tax, inflation, fabric replacement, grants, HAF, Breakfast All Stars and school-day income. Sources: Xero P&amp;L 1 Sep to 30 Nov 2026; TeamUp members 10 Dec 2026.</p>
     </div>
   </div>
 </section>
 
 <script>
 {
-const D = {"Worst":{"Average members":[110,160,210,250,280],"Sessions a week per member (average)":[1.18,1.18,1.18,1.18,1.18],"Member classes a week":[6,8,11,13,14],"Share of class slots used":[0.2,0.267,0.367,0.433,0.467],"Membership income per member a month (after discounts)":[34.688,34.688,34.688,34.688,34.688],"Spare court hours a week in term":[26.5,24.5,21.5,19.5,18.5],"New members joining":[49.6,107.6,125.6,130,130.8],"Memberships (1, 2, 3 a week and All-in)":[45787.5,66600,87412.5,104062.5,116550],"Joining fees":[2232,4842,5652,5850,5886],"Weekend mini leagues":[2970,4320,5670,6750,7560],"Holiday camps":[21000,21000,21000,21000,21000],"Holiday weeks let to other camp providers":[1250,1250,1250,1250,1250],"Hero Parties":[10800,10800,10800,10800,10800],"Family Fun Night, over-40s and pay-and-play":[10368,10368,10368,10368,10368],"Court hire: spare term-time hours let":[6201,5733,5031,4563,4329],"Total income":[100608.5,124913,147183.5,164643.5,177743],"Coaching: member classes (head + assistant)":[12870,17160,23595,27885,30030],"Camp staff":[11088,11088,11088,11088,11088],"Party staff and extras":[4800,4800,4800,4800,4800],"Programme staff (leagues, family nights, pay-and-play)":[10560,10560,10560,10560,10560],"Front desk and opening up":[13728,13728,13728,13728,13728],"Kit, trophies and equipment":[3235.5,5088,5740.5,5962.5,6054],"Card and payment fees":[3018.255,3747.39,4415.505,4939.305,5332.29],"Flat Rate VAT":[7545.637,9368.475,11038.763,12348.263,13330.725],"Total direct costs":[66845.393,75539.865,84965.768,91311.068,94923.015],"Gross profit":[33763.107,49373.135,62217.732,73332.432,82819.985],"Supplier finance":[31200,31200,31200,31200,31200],"Running: insurance, power, maintenance":[15600,15600,15600,15600,15600],"Heating":[12350,12350,12350,12350,12350],"Up-front build cost, written off":[10900,10900,10900,10900,10900],"Total Dome costs":[70050,70050,70050,70050,70050],"Site profit (before central costs)":[-36286.893,-20676.865,-7832.267,3282.432,12769.985],"Hub share of all members (sets its share of central costs)":[0.272,0.352,0.416,0.459,0.487],"Share of central costs (director pay, finance, admin, marketing, software)":[28027.978,36287.972,42912.323,47336.661,50250.952],"Net profit":[-64314.871,-56964.837,-50744.591,-44054.228,-37480.967],"Cumulative net profit":[-64314.871,-121279.708,-172024.298,-216078.526,-253559.494]},"Likely":{"Average members":[150,240,320,380,420],"Sessions a week per member (average)":[1.48,1.48,1.48,1.48,1.48],"Member classes a week":[10,15,20,24,26],"Share of class slots used":[0.333,0.5,0.667,0.8,0.867],"Membership income per member a month (after discounts)":[48.068,48.068,48.068,48.068,48.068],"Spare court hours a week in term":[20,15,10,6,4],"New members joining":[95,162,176,174,166],"Memberships (1, 2, 3 a week and All-in)":[86521.5,138434.4,184579.2,219187.8,242260.2],"Joining fees":[4275,7290,7920,7830,7470],"Weekend mini leagues":[3847.5,6156,8208,9747,10773],"Holiday camps":[43750,43750,43750,43750,43750],"Holiday weeks let to other camp providers":[1250,1250,1250,1250,1250],"Hero Parties":[21600,21600,21600,21600,21600],"Family Fun Night, over-40s and pay-and-play":[17280,17280,17280,17280,17280],"Court hire: spare term-time hours let":[7800,5850,3900,2340,1560],"Total income":[186324,241610.4,288487.2,322984.8,345943.2],"Coaching: member classes (head + assistant)":[21450,32175,42900,51480,55770],"Camp staff":[20790,20790,20790,20790,20790],"Party staff and extras":[9600,9600,9600,9600,9600],"Programme staff (leagues, family nights, pay-and-play)":[10560,10560,10560,10560,10560],"Front desk and opening up":[13728,13728,13728,13728,13728],"Kit, trophies and equipment":[4783.125,7053,7704,7817.25,7692.75],"Card and payment fees":[5589.72,7248.312,8654.616,9689.544,10378.296],"Flat Rate VAT":[13974.3,18120.78,21636.54,24223.86,25945.74],"Total direct costs":[100475.145,119275.092,135573.156,147888.654,154464.786],"Gross profit":[85848.855,122335.308,152914.044,175096.146,191478.414],"Supplier finance":[31200,31200,31200,31200,31200],"Running: insurance, power, maintenance":[15600,15600,15600,15600,15600],"Heating":[9815,9815,9815,9815,9815],"Up-front build cost, written off":[9400,9400,9400,9400,9400],"Total Dome costs":[66015,66015,66015,66015,66015],"Site profit (before central costs)":[19833.855,56320.308,86899.044,109081.146,125463.414],"Hub share of all members (sets its share of central costs)":[0.337,0.449,0.52,0.563,0.587],"Share of central costs (director pay, finance, admin, marketing, software)":[34784.467,46292.6,53694.397,58094.355,60617.408],"Net profit":[-14950.612,10027.708,33204.647,50986.791,64846.006],"Cumulative net profit":[-14950.612,-4922.904,28281.743,79268.534,144114.54]},"Best":{"Average members":[190,300,380,420,430],"Sessions a week per member (average)":[1.65,1.65,1.65,1.65,1.65],"Member classes a week":[14,21,27,29,30],"Share of class slots used":[0.467,0.7,0.9,0.967,1],"Membership income per member a month (after discounts)":[56.745,56.745,56.745,56.745,56.745],"Spare court hours a week in term":[13.5,6.5,0.5,0,0],"New members joining":[135.6,182,171.2,140.8,113.2],"Memberships (1, 2, 3 a week and All-in)":[129378.6,204282,258757.2,285994.8,292804.2],"Joining fees":[6102,8190,7704,6336,5094],"Weekend mini leagues":[4617,7290,9234,10206,10449],"Holiday camps":[73500,73500,73500,73500,73500],"Holiday weeks let to other camp providers":[0,0,0,0,0],"Hero Parties":[32400,32400,32400,32400,32400],"Family Fun Night, over-40s and pay-and-play":[24192,24192,24192,24192,24192],"Court hire: spare term-time hours let":[7371,3549,273,0,0],"Total income":[277560.6,353403,406060.2,432628.8,438439.2],"Coaching: member classes (head + assistant)":[30030,45045,57915,62205,64350],"Camp staff":[24948,24948,24948,24948,24948],"Party staff and extras":[14400,14400,14400,14400,14400],"Programme staff (leagues, family nights, pay-and-play)":[10560,10560,10560,10560,10560],"Front desk and opening up":[13728,13728,13728,13728,13728],"Kit, trophies and equipment":[6237.75,8017.5,7975.5,7204.5,6411.75],"Card and payment fees":[8326.818,10602.09,12181.806,12978.864,13153.176],"Flat Rate VAT":[20817.045,26505.225,30454.515,32447.16,32882.94],"Total direct costs":[129047.613,153805.815,172162.821,178471.524,180433.866],"Gross profit":[148512.987,199597.185,233897.379,254157.276,258005.334],"Supplier finance":[31200,31200,31200,31200,31200],"Running: insurance, power, maintenance":[11700,11700,11700,11700,11700],"Heating":[9815,9815,9815,9815,9815],"Up-front build cost, written off":[7900,7900,7900,7900,7900],"Total Dome costs":[60615,60615,60615,60615,60615],"Site profit (before central costs)":[87897.987,138982.185,173282.379,193542.276,197390.334],"Hub share of all members (sets its share of central costs)":[0.392,0.504,0.563,0.587,0.593],"Share of central costs (director pay, finance, admin, marketing, software)":[40426.484,52030.548,58094.355,60617.408,61204.67],"Net profit":[47471.503,86951.637,115188.024,132924.868,136185.664],"Cumulative net profit":[47471.503,134423.14,249611.164,382536.032,518721.697]},"_cmp":{"Members":[40.778,420,420],"Income":[16094.413,345943.2,345943.2],"Coaching and other staff":[4462.328,110448,110448],"Venue: hall hire, or Dome finance, running, heating, write-off":[4127.227,66015,34815],"Kit, trophies and equipment":[1900.806,7692.75,7692.75],"Card fees":[553.62,10378.296,10378.296],"Flat Rate VAT":[1207.081,25945.74,25945.74],"Site profit (before central costs)":[3843.351,125463.414,156663.414],"Site profit as % of income":[0.239,0.363,0.453],"Site profit per member a year":[94.251,298.722,373.008]}};
+const D = {"Worst":{"Average members":[110,160,210,250,280,280,280,280,280,280],"Sessions a week per member (average)":[1.18,1.18,1.18,1.18,1.18,1.18,1.18,1.18,1.18,1.18],"Member classes a week":[6,8,11,13,14,14,14,14,14,14],"Share of class slots used":[0.2,0.267,0.367,0.433,0.467,0.467,0.467,0.467,0.467,0.467],"Membership income per member a month (after discounts)":[34.688,34.688,34.688,34.688,34.688,34.688,34.688,34.688,34.688,34.688],"Spare court hours a week in term":[26.5,24.5,21.5,19.5,18.5,18.5,18.5,18.5,18.5,18.5],"New members joining":[49.6,107.6,125.6,130,130.8,100.8,100.8,100.8,100.8,100.8],"Memberships (1, 2, 3 a week and All-in)":[45787.5,66600,87412.5,104062.5,116550,116550,116550,116550,116550,116550],"Joining fees":[2232,4842,5652,5850,5886,4536,4536,4536,4536,4536],"Weekend mini leagues":[2970,4320,5670,6750,7560,7560,7560,7560,7560,7560],"Holiday camps":[21000,21000,21000,21000,21000,21000,21000,21000,21000,21000],"Holiday weeks let to other camp providers":[1250,1250,1250,1250,1250,1250,1250,1250,1250,1250],"Hero Parties":[10800,10800,10800,10800,10800,10800,10800,10800,10800,10800],"Family Fun Night, over-40s and pay-and-play":[10368,10368,10368,10368,10368,10368,10368,10368,10368,10368],"Court hire: spare term-time hours let":[6201,5733,5031,4563,4329,4329,4329,4329,4329,4329],"Total income":[100608.5,124913,147183.5,164643.5,177743,176393,176393,176393,176393,176393],"Coaching: member classes (head + assistant)":[12870,17160,23595,27885,30030,30030,30030,30030,30030,30030],"Camp staff":[11088,11088,11088,11088,11088,11088,11088,11088,11088,11088],"Party staff and extras":[4800,4800,4800,4800,4800,4800,4800,4800,4800,4800],"Programme staff (leagues, family nights, pay-and-play)":[10560,10560,10560,10560,10560,10560,10560,10560,10560,10560],"Front desk and opening up":[13728,13728,13728,13728,13728,13728,13728,13728,13728,13728],"Kit, trophies and equipment":[3235.5,5088,5740.5,5962.5,6054,5154,5154,5154,5154,5154],"Card and payment fees":[3018.255,3747.39,4415.505,4939.305,5332.29,5291.79,5291.79,5291.79,5291.79,5291.79],"Flat Rate VAT":[7545.637,9368.475,11038.763,12348.263,13330.725,13229.475,13229.475,13229.475,13229.475,13229.475],"Total direct costs":[66845.393,75539.865,84965.768,91311.068,94923.015,93881.265,93881.265,93881.265,93881.265,93881.265],"Gross profit":[33763.107,49373.135,62217.732,73332.432,82819.985,82511.735,82511.735,82511.735,82511.735,82511.735],"Supplier finance":[31200,31200,31200,31200,31200,0,0,0,0,0],"Running: insurance, power, maintenance":[15600,15600,15600,15600,15600,15600,15600,15600,15600,15600],"Heating":[12350,12350,12350,12350,12350,12350,12350,12350,12350,12350],"Up-front build cost, written off":[10900,10900,10900,10900,10900,10900,10900,10900,10900,10900],"Total Dome costs":[70050,70050,70050,70050,70050,38850,38850,38850,38850,38850],"Site profit (before central costs)":[-36286.893,-20676.865,-7832.267,3282.432,12769.985,43661.735,43661.735,43661.735,43661.735,43661.735],"Hub share of all members (sets its share of central costs)":[0.272,0.352,0.416,0.459,0.487,0.487,0.487,0.487,0.487,0.487],"Share of central costs (director pay, finance, admin, marketing, software)":[28027.978,36287.972,42912.323,47336.661,50250.952,50250.952,50250.952,50250.952,50250.952,50250.952],"Net profit":[-64314.871,-56964.837,-50744.591,-44054.228,-37480.967,-6589.217,-6589.217,-6589.217,-6589.217,-6589.217],"Cumulative net profit":[-64314.871,-121279.708,-172024.298,-216078.526,-253559.494,-260148.711,-266737.928,-273327.146,-279916.363,-286505.58]},"Likely":{"Average members":[150,240,320,380,420,420,420,420,420,420],"Sessions a week per member (average)":[1.48,1.48,1.48,1.48,1.48,1.48,1.48,1.48,1.48,1.48],"Member classes a week":[10,15,20,24,26,26,26,26,26,26],"Share of class slots used":[0.333,0.5,0.667,0.8,0.867,0.867,0.867,0.867,0.867,0.867],"Membership income per member a month (after discounts)":[48.068,48.068,48.068,48.068,48.068,48.068,48.068,48.068,48.068,48.068],"Spare court hours a week in term":[20,15,10,6,4,4,4,4,4,4],"New members joining":[95,162,176,174,166,126,126,126,126,126],"Memberships (1, 2, 3 a week and All-in)":[86521.5,138434.4,184579.2,219187.8,242260.2,242260.2,242260.2,242260.2,242260.2,242260.2],"Joining fees":[4275,7290,7920,7830,7470,5670,5670,5670,5670,5670],"Weekend mini leagues":[3847.5,6156,8208,9747,10773,10773,10773,10773,10773,10773],"Holiday camps":[43750,43750,43750,43750,43750,43750,43750,43750,43750,43750],"Holiday weeks let to other camp providers":[1250,1250,1250,1250,1250,1250,1250,1250,1250,1250],"Hero Parties":[21600,21600,21600,21600,21600,21600,21600,21600,21600,21600],"Family Fun Night, over-40s and pay-and-play":[17280,17280,17280,17280,17280,17280,17280,17280,17280,17280],"Court hire: spare term-time hours let":[7800,5850,3900,2340,1560,1560,1560,1560,1560,1560],"Total income":[186324,241610.4,288487.2,322984.8,345943.2,344143.2,344143.2,344143.2,344143.2,344143.2],"Coaching: member classes (head + assistant)":[21450,32175,42900,51480,55770,55770,55770,55770,55770,55770],"Camp staff":[20790,20790,20790,20790,20790,20790,20790,20790,20790,20790],"Party staff and extras":[9600,9600,9600,9600,9600,9600,9600,9600,9600,9600],"Programme staff (leagues, family nights, pay-and-play)":[10560,10560,10560,10560,10560,10560,10560,10560,10560,10560],"Front desk and opening up":[13728,13728,13728,13728,13728,13728,13728,13728,13728,13728],"Kit, trophies and equipment":[4783.125,7053,7704,7817.25,7692.75,6492.75,6492.75,6492.75,6492.75,6492.75],"Card and payment fees":[5589.72,7248.312,8654.616,9689.544,10378.296,10324.296,10324.296,10324.296,10324.296,10324.296],"Flat Rate VAT":[13974.3,18120.78,21636.54,24223.86,25945.74,25810.74,25810.74,25810.74,25810.74,25810.74],"Total direct costs":[100475.145,119275.092,135573.156,147888.654,154464.786,153075.786,153075.786,153075.786,153075.786,153075.786],"Gross profit":[85848.855,122335.308,152914.044,175096.146,191478.414,191067.414,191067.414,191067.414,191067.414,191067.414],"Supplier finance":[31200,31200,31200,31200,31200,0,0,0,0,0],"Running: insurance, power, maintenance":[15600,15600,15600,15600,15600,15600,15600,15600,15600,15600],"Heating":[9815,9815,9815,9815,9815,9815,9815,9815,9815,9815],"Up-front build cost, written off":[9400,9400,9400,9400,9400,9400,9400,9400,9400,9400],"Total Dome costs":[66015,66015,66015,66015,66015,34815,34815,34815,34815,34815],"Site profit (before central costs)":[19833.855,56320.308,86899.044,109081.146,125463.414,156252.414,156252.414,156252.414,156252.414,156252.414],"Hub share of all members (sets its share of central costs)":[0.337,0.449,0.52,0.563,0.587,0.587,0.587,0.587,0.587,0.587],"Share of central costs (director pay, finance, admin, marketing, software)":[34784.467,46292.6,53694.397,58094.355,60617.408,60617.408,60617.408,60617.408,60617.408,60617.408],"Net profit":[-14950.612,10027.708,33204.647,50986.791,64846.006,95635.006,95635.006,95635.006,95635.006,95635.006],"Cumulative net profit":[-14950.612,-4922.904,28281.743,79268.534,144114.54,239749.546,335384.553,431019.559,526654.566,622289.572]},"Best":{"Average members":[190,300,380,420,430,430,430,430,430,430],"Sessions a week per member (average)":[1.65,1.65,1.65,1.65,1.65,1.65,1.65,1.65,1.65,1.65],"Member classes a week":[14,21,27,29,30,30,30,30,30,30],"Share of class slots used":[0.467,0.7,0.9,0.967,1,1,1,1,1,1],"Membership income per member a month (after discounts)":[56.745,56.745,56.745,56.745,56.745,56.745,56.745,56.745,56.745,56.745],"Spare court hours a week in term":[13.5,6.5,0.5,0,0,0,0,0,0,0],"New members joining":[135.6,182,171.2,140.8,113.2,103.2,103.2,103.2,103.2,103.2],"Memberships (1, 2, 3 a week and All-in)":[129378.6,204282,258757.2,285994.8,292804.2,292804.2,292804.2,292804.2,292804.2,292804.2],"Joining fees":[6102,8190,7704,6336,5094,4644,4644,4644,4644,4644],"Weekend mini leagues":[4617,7290,9234,10206,10449,10449,10449,10449,10449,10449],"Holiday camps":[73500,73500,73500,73500,73500,73500,73500,73500,73500,73500],"Holiday weeks let to other camp providers":[0,0,0,0,0,0,0,0,0,0],"Hero Parties":[32400,32400,32400,32400,32400,32400,32400,32400,32400,32400],"Family Fun Night, over-40s and pay-and-play":[24192,24192,24192,24192,24192,24192,24192,24192,24192,24192],"Court hire: spare term-time hours let":[7371,3549,273,0,0,0,0,0,0,0],"Total income":[277560.6,353403,406060.2,432628.8,438439.2,437989.2,437989.2,437989.2,437989.2,437989.2],"Coaching: member classes (head + assistant)":[30030,45045,57915,62205,64350,64350,64350,64350,64350,64350],"Camp staff":[24948,24948,24948,24948,24948,24948,24948,24948,24948,24948],"Party staff and extras":[14400,14400,14400,14400,14400,14400,14400,14400,14400,14400],"Programme staff (leagues, family nights, pay-and-play)":[10560,10560,10560,10560,10560,10560,10560,10560,10560,10560],"Front desk and opening up":[13728,13728,13728,13728,13728,13728,13728,13728,13728,13728],"Kit, trophies and equipment":[6237.75,8017.5,7975.5,7204.5,6411.75,6111.75,6111.75,6111.75,6111.75,6111.75],"Card and payment fees":[8326.818,10602.09,12181.806,12978.864,13153.176,13139.676,13139.676,13139.676,13139.676,13139.676],"Flat Rate VAT":[20817.045,26505.225,30454.515,32447.16,32882.94,32849.19,32849.19,32849.19,32849.19,32849.19],"Total direct costs":[129047.613,153805.815,172162.821,178471.524,180433.866,180086.616,180086.616,180086.616,180086.616,180086.616],"Gross profit":[148512.987,199597.185,233897.379,254157.276,258005.334,257902.584,257902.584,257902.584,257902.584,257902.584],"Supplier finance":[31200,31200,31200,31200,31200,0,0,0,0,0],"Running: insurance, power, maintenance":[11700,11700,11700,11700,11700,11700,11700,11700,11700,11700],"Heating":[9815,9815,9815,9815,9815,9815,9815,9815,9815,9815],"Up-front build cost, written off":[7900,7900,7900,7900,7900,7900,7900,7900,7900,7900],"Total Dome costs":[60615,60615,60615,60615,60615,29415,29415,29415,29415,29415],"Site profit (before central costs)":[87897.987,138982.185,173282.379,193542.276,197390.334,228487.584,228487.584,228487.584,228487.584,228487.584],"Hub share of all members (sets its share of central costs)":[0.392,0.504,0.563,0.587,0.593,0.593,0.593,0.593,0.593,0.593],"Share of central costs (director pay, finance, admin, marketing, software)":[40426.484,52030.548,58094.355,60617.408,61204.67,61204.67,61204.67,61204.67,61204.67,61204.67],"Net profit":[47471.503,86951.637,115188.024,132924.868,136185.664,167282.914,167282.914,167282.914,167282.914,167282.914],"Cumulative net profit":[47471.503,134423.14,249611.164,382536.032,518721.697,686004.611,853287.525,1020570.439,1187853.353,1355136.268]},"_cmp":{"Members":[40.778,100,367,150,420,420],"Income (net of VAT)":[16454.987,40074.24,148094.88,155270,288286,286786],"Venue: hall hire, or Dome finance, running, heating, write-off":[4958.667,10824,44628,66015,66015,34815],"Coaching and other staff":[4557.68,9771.24,41019.12,76128,110448,110448],"Contribution":[6938.64,19479,62447.76,13127,111823,141523],"Margin":[0.422,0.486,0.422,0.085,0.388,0.493],"Contribution per member a year":[170.157,194.79,170.157,87.513,266.245,336.96]}};
 const CMP = D._cmp; delete D._cmp;
-const YRS = ['Year 1','Year 2','Year 3','Year 4','Year 5'];
+const YRS = Array.from({length: 10}, (_, i) => 'Year ' + (i + 1));
 const k0 = v => '£' + Math.round(Math.abs(v)/1000) + 'k';
 const money = v => (Math.round(v) < 0 ? '−' : '') + '£' + Math.abs(Math.round(v)).toLocaleString('en-GB');
 const signed = v => (Math.round(v/1000) < 0 ? '−' : '') + k0(v);
@@ -155,31 +158,33 @@ const CENK = 'Share of central costs (director pay, finance, admin, marketing, s
 function findText(c) {
   const n = get(c, 'Net profit'), cum = get(c, 'Cumulative net profit');
   const cross = n.findIndex(v => v >= 0), back = cum.findIndex(v => v >= 0);
-  if (cross < 0) return `<b>${c} case:</b> the Hub does not cover its share of central costs within five years (Year 5 net ${signed(n[4])}).`;
+  if (cross < 0) return `<b>${c} case:</b> the Hub does not cover its share of central costs in ten years: ${signed(n[4])} in Year 5, ${signed(n[5])} a year once the Dome is paid off.`;
   const when = cross === 0 ? 'from Year 1' : `from Year ${cross + 1}`;
-  const pay = back < 0 ? '' : `, and has made back its early losses by Year ${back + 1}`;
-  return `<b>${c} case:</b> the Hub makes a profit after its share of central costs ${when}${pay}: ${signed(n[4])} in Year 5, ${signed(cum[4])} over five years.`;
+  const pay = back <= 0 ? '' : `, has made back its early losses by Year ${back + 1}`;
+  return `<b>${c} case:</b> the Hub makes a profit after its share of central costs ${when}${pay}, and makes ${signed(n[5])} a year once the Dome is paid off: ${signed(cum[9])} over ten years.`;
 }
 
 const fig = document.getElementById('fig');
 function draw() {
   const W = fig.clientWidth, H = fig.clientHeight, m = {l: 54, r: W < 520 ? 16 : 120, t: 14, b: 30};
-  const lo = -80000, hi = 160000;
-  const x = i => m.l + i * (W - m.l - m.r) / 4;
+  const lo = -80000, hi = 200000;
+  const x = i => m.l + i * (W - m.l - m.r) / 9;
   const y = v => m.t + (hi - v) * (H - m.t - m.b) / (hi - lo);
   let s = '';
   for (let v = lo; v <= hi; v += 40000) {
     s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 0 ? 'var(--ink)' : 'var(--rule)'}" stroke-width="${v === 0 ? 1.5 : 1}"/>`;
     s += `<text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end">${v === 0 ? '£0' : signed(v)}</text>`;
   }
-  YRS.forEach((t, i) => { s += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${W < 520 ? 'Y' + (i + 1) : t}</text>`; });
+  YRS.forEach((t, i) => { if (W >= 520 || i % 2 === 0) s += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${W < 760 ? 'Y' + (i + 1) : t}</text>`; });
+  s += `<line x1="${(x(4) + x(5)) / 2}" x2="${(x(4) + x(5)) / 2}" y1="${m.t}" y2="${H - m.b}" stroke="var(--rule)" stroke-dasharray="4 4"/>`;
+  s += `<text x="${(x(4) + x(5)) / 2 + 6}" y="${m.t + 12}">Dome paid off</text>`;
   const order = Object.keys(D).filter(c => c !== cur).concat(cur);
   order.forEach(c => {
     const v = get(c, 'Net profit'), on = c === cur;
     s += `<polyline points="${v.map((p, i) => `${x(i)},${y(p)}`).join(' ')}" fill="none" stroke="${on ? 'var(--gold)' : 'var(--line2)'}" stroke-width="${on ? 4 : 2}" stroke-linejoin="round"/>`;
     if (on) v.forEach((p, i) => { s += `<circle cx="${x(i)}" cy="${y(p)}" r="5" fill="var(--gold)" stroke="var(--bg)" stroke-width="2"/>`; });
-    if (W >= 520) s += `<text x="${x(4) + 10}" y="${y(v[4]) + 4}" style="fill:${on ? 'var(--goldink)' : 'var(--mute)'};font-weight:${on ? 700 : 500}">${c} ${signed(v[4])}</text>`;
-    else if (on) s += `<text x="${x(4) - 8}" y="${y(v[4]) - 12}" text-anchor="end" style="fill:var(--goldink);font-weight:700">${signed(v[4])}</text>`;
+    if (W >= 520) s += `<text x="${x(9) + 10}" y="${y(v[9]) + 4}" style="fill:${on ? 'var(--goldink)' : 'var(--mute)'};font-weight:${on ? 700 : 500}">${c} ${signed(v[9])}</text>`;
+    else if (on) s += `<text x="${x(9) - 8}" y="${y(v[9]) - 12}" text-anchor="end" style="fill:var(--goldink);font-weight:700">${signed(v[9])}</text>`;
   });
   fig.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Net profit by year for worst, likely and best cases">${s}</svg>`;
 }
@@ -190,29 +195,28 @@ function kpis(c) {
     ['Average members', get(c, 'Average members')[4].toLocaleString('en-GB'), 'from 100 at opening'],
     ['Member classes a week', get(c, 'Member classes a week')[4], `${Math.round(get(c, 'Share of class slots used')[4] * 100)}% of 30 slots`],
     ['Per member a month', '£' + Math.round(get(c, 'Membership income per member a month (after discounts)')[4]), 'membership, after discounts'],
-    ['Site profit', signed(get(c, SITE)[4]), 'before central costs'],
-    ['Net profit', signed(get(c, 'Net profit')[4]), `after ${k0(get(c, CENK)[4])} share of central`],
-    ['5-year cumulative', signed(get(c, 'Cumulative net profit')[4]), 'net profit, Years 1 to 5'],
+    ['Net profit, Year 5', signed(get(c, 'Net profit')[4]), `after ${k0(get(c, CENK)[4])} share of central`],
+    ['Net profit, Years 6 to 10', signed(get(c, 'Net profit')[5]), 'a year, finance paid off'],
+    ['10-year cumulative', signed(get(c, 'Cumulative net profit')[9]), `${signed(get(c, 'Cumulative net profit')[4])} after 5 years`],
   ];
   document.getElementById('kpis').innerHTML = items.map(([l, v, nt]) =>
     `<div class="kpi"><div class="l">${l}</div><div class="v ${String(v).startsWith('−') ? 'neg' : ''}">${v}</div><div class="n">${nt}</div></div>`).join('');
 }
 
 function compare() {
-  const sp = CMP['Site profit (before central costs)'], max = Math.max(...sp);
-  const lab = ['Average location today', 'Hub, Year 5', 'Hub, Year 6 on (Dome paid off)'];
-  document.getElementById('bars').innerHTML = sp.map((v, i) =>
-    `<div class="bar ${i ? 'on' : ''}"><span>${lab[i]}</span><div class="tr"><div class="fl" style="width:${Math.max(1, v / max * 100)}%"></div></div><span class="val">${k0(v)}</span></div>`).join('');
-  const rows = [['Members', 'Members', 'n'], ['Income', 'Income'], ['Staff', 'Coaching and other staff'],
-    ['Venue (hall hire, or Dome)', 'Venue: hall hire, or Dome finance, running, heating, write-off'],
-    ['Kit, card fees, VAT', null], ['Site profit', 'Site profit (before central costs)', 't'],
-    ['Profit per member a year', 'Site profit per member a year', 't'], ['Profit as % of income', 'Site profit as % of income', 'p']];
-  const other = [0, 1, 2].map(i => ['Kit, trophies and equipment', 'Card fees', 'Flat Rate VAT'].reduce((a, k) => a + CMP[k][i], 0));
-  const head = '<thead><tr><th></th><th>Location today</th><th>Hub Y5</th><th>Hub Y6 on</th></tr></thead>';
+  const K = s => Object.keys(CMP).find(k => k.startsWith(s));
+  const con = CMP[K('Contribution')], max = Math.max(...con);
+  const lab = ['Average location', 'Wendover + Aylesbury', 'All nine locations', 'Hub, Year 1', 'Hub, Year 5', 'Hub, Year 6'];
+  document.getElementById('bars').innerHTML = con.map((v, i) =>
+    `<div class="bar ${i > 2 ? 'on' : ''}"><span>${lab[i]}</span><div class="tr"><div class="fl" style="width:${Math.max(1, v / max * 100)}%"></div></div><span class="val">${k0(v)}</span></div>`).join('');
+  const rows = [['Members', 'Members', 'n'], ['Income, net of VAT', 'Income'], ['Venue', 'Venue'], ['Coaching and staff', 'Coaching'],
+    ['Contribution', 'Contribution', 't'], ['Per member a year', 'Contribution per member', 't'], ['Margin', 'Margin', 'p']];
+  const cols = [0, 1, 2, 3, 4, 5];
+  const head = '<thead><tr><th></th><th>Avg location</th><th>Wend. + Ayl.</th><th>All nine</th><th>Hub Y1</th><th>Hub Y5</th><th>Hub Y6</th></tr></thead>';
   const body = rows.map(([l, k, t]) => {
-    const v = k ? CMP[k] : other;
+    const v = CMP[K(k)];
     const f = n => t === 'n' ? Math.round(n) : t === 'p' ? Math.round(n * 100) + '%' : money(n);
-    return `<tr class="${t === 't' ? 't' : ''}"><td>${l}</td>${v.map(n => `<td>${f(n)}</td>`).join('')}</tr>`;
+    return `<tr class="${t === 't' ? 't' : ''}"><td>${l}</td>${cols.map(i => `<td>${f(v[i])}</td>`).join('')}</tr>`;
   }).join('');
   document.getElementById('cmp').innerHTML = head + `<tbody>${body}</tbody>`;
 }
@@ -230,11 +234,11 @@ const ROWS = [
   ['k', 'Net profit'],
 ];
 function table(c) {
-  const head = `<thead><tr><th>£</th>${YRS.map(t => `<th>${t}</th>`).join('')}<th>5 years</th></tr></thead>`;
+  const head = `<thead><tr><th>£</th>${YRS.map(t => `<th>${t.replace('Year ', 'Y')}</th>`).join('')}<th>Years 1–5</th><th>10 years</th></tr></thead>`;
   const body = ROWS.map(([t, k, lab]) => {
-    if (t === 'g') return `<tr class="g"><td colspan="7">${k}</td></tr>`;
-    const v = get(c, k), sum = v.reduce((a, b) => a + b, 0);
-    return `<tr class="${t === 'r' ? '' : t}"><td>${lab || k}</td>${v.concat(sum).map(n => `<td class="${Math.round(n) < 0 ? 'neg' : ''}">${money(n)}</td>`).join('')}</tr>`;
+    if (t === 'g') return `<tr class="g"><td colspan="13">${k}</td></tr>`;
+    const v = get(c, k), s5 = v.slice(0, 5).reduce((a, b) => a + b, 0), s10 = v.reduce((a, b) => a + b, 0);
+    return `<tr class="${t === 'r' ? '' : t}"><td>${lab || k}</td>${v.concat(s5, s10).map(n => `<td class="${Math.round(n) < 0 ? 'neg' : ''}">${money(n)}</td>`).join('')}</tr>`;
   }).join('');
   document.getElementById('pl').innerHTML = head + `<tbody>${body}</tbody>`;
 }
@@ -244,7 +248,7 @@ function set(c) {
   try { localStorage.setItem('hubCase', c); } catch (e) {}
   document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === c));
   document.getElementById('find').innerHTML = findText(c);
-  document.getElementById('kh').textContent = `Year 5, ${c.toLowerCase()} case`;
+  document.getElementById('kh').textContent = `${c} case`;
   document.getElementById('th').innerHTML = `P&amp;L, ${c.toLowerCase()} case`;
   kpis(c); table(c); draw();
 }
