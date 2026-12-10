@@ -124,8 +124,8 @@ const HERO_DOME_REQUIRED = [
   'Project Hero Dome',
   'Imagine a place where every child gets to play',
   'Be part of it',
-  'About 19 × 12 m (about 230 m²), roughly half a tennis court. We confirm the exact size on a site visit.',
-  'A flat, hard area of about 19 × 12 m (roughly half a tennis court), such as a playground or an old tennis court, with a little room around it.',
+  'About 19 × 18 m (345 m²), a little bigger than a tennis court. We confirm the exact size on a site visit.',
+  'A flat, hard area of about 19 × 18 m (a little bigger than a tennis court), such as a playground, with a little room around it.',
   '>Parking<',
   'Room nearby for about 10 cars, for families arriving out of hours.',
   'Are you a Hoop Heroes parent?',
@@ -138,7 +138,7 @@ function assertHeroDomeCopy(html: string, label: string): void {
   for (const text of HERO_DOME_REQUIRED) {
     assert(html.includes(text), `${label} /hero-dome is missing: ${text}`);
   }
-  for (const stale of ['270 m²', '270 m2', '22 × 12', '22 x 12', '22×12', '22x12', 'the size of a tennis court', 'PE lesson support', 'teacher CPD']) {
+  for (const stale of ['270 m²', '270 m2', '22 × 12', '22 x 12', '22×12', '22x12', 'the size of a tennis court', '19 × 12', '230 m²', 'half a tennis court', '12 × 10 m', 'PE lesson support', 'teacher CPD']) {
     assert(!html.includes(stale), `${label} /hero-dome still contains: ${stale}`);
   }
   console.log(`${label} /hero-dome copy checks passed`);
