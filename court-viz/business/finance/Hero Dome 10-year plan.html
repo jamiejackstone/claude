@@ -1,0 +1,129 @@
+<title>Hero Dome 10-year plan</title>
+<meta name="claude:search" content="A one-page ten-year financial overview of a three-Dome rollout for a children's basketball coaching company. Shows Domes open, members, income and net profit by year as a column chart and table, with the conditions the plan depends on. Like a business plan summary sheet or investor one-pager.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a board one-pager
+   IDEA a club's season scoreboard: Domes as the scoreline, profit as the result
+   PICTURE net profit columns by year, red below the line, gold above, Dome openings marked
+   COLOUR white / navy ground band, brand gold for profit, red for loss
+   TYPE Lilita One display + Montserrat
+   LAYOUT navy band with verdict and 4 headline figures; chart full width; table; three gates */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1730);--ink:light-dark(#14264e,#eef2fa);--mut:light-dark(#5a6680,#a9b4cc);--rule:light-dark(#dfe4ee,#26355a);--navy:#14264e;--gold:#fba91a;--loss:light-dark(#c8352b,#ff6b5e);--panel:light-dark(#f4f6fb,#13224a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,52px))}
+h1{font:400 clamp(32px,5vw,50px)/1.05 'Lilita One',Impact,sans-serif;letter-spacing:-.01em;margin:0 0 10px}
+h1 em{font-style:normal;color:var(--gold)}
+.lede{max-width:62ch;margin:0;color:#d7deef;font-size:17px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:26px}
+.kpi{border-top:3px solid var(--gold);padding-top:10px}
+.kpi b{display:block;font:400 clamp(28px,3.6vw,40px)/1.1 'Lilita One',Impact,sans-serif;white-space:nowrap}
+.kpi span{font-size:14px;color:#c6cfe4}
+h2{font:400 26px/1.15 'Lilita One',Impact,sans-serif;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 14px;font-size:15px}
+.fig{position:relative;height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:600 13px Montserrat,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:13px;color:var(--mut);font-weight:600}
+tbody tr:last-child td{border-bottom:2px solid var(--ink)}
+tfoot td{font-weight:700}
+.neg{color:var(--loss)}
+.muted{color:var(--mut)}
+.gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:14px}
+.gate{background:var(--panel);border-radius:10px;padding:16px 18px}
+.gate h3{margin:0 0 6px;font-size:16px}
+.gate p{margin:0;font-size:15px}
+.gate .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#14264e;font-weight:700;font-size:14px;margin-right:8px}
+.notes{font-size:14px;color:var(--mut);columns:2 22em;column-gap:32px}
+.notes p{margin:0 0 8px;break-inside:avoid}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}}
+</style>
+
+<section class="band hero"><div class="wrap">
+  <h1>Three Domes in ten years: <em>a good plan</em>, if Hub 1 proves it</h1>
+  <p class="lede">Hoop Heroes as a whole, today's locations included. Hub 1 in Haddenham opens in Year 1, financed by Hoop Heroes. Dome 2 in Bicester opens in Year 3 and Dome 3 in Year 5, both grant funded through the CIC.</p>
+  <div class="kpis" id="kpis"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Two lean years, then profit every year</h2>
+  <p class="sub">Net profit a year after central costs, £k. The faint outline shows the result if the company moves onto standard VAT.</p>
+  <div class="fig" id="fig"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Year by year</h2>
+  <div class="scroll"><table id="tbl"></table></div>
+  <p class="sub" style="margin-top:10px">Today, for comparison: 9 locations, 395 members, £156k income, a £35k loss.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>What it depends on</h2>
+  <p class="sub">Three checks to pass, in this order. Each one is a go or no-go for the next step.</p>
+  <div class="gates">
+    <div class="gate"><h3><span class="n">1</span>VAT sorted before Hub 1 opens</h3><p>The company passes the £230k Flat Rate limit in Year 1. Standard VAT costs about £60k–£90k a year at full scale. Agree the structure with Jess first.</p></div>
+    <div class="gate"><h3><span class="n">2</span>Hub 1 proves it by the end of Year 2</h3><p>About 300 members paying around £45 a month on average. If Hub 1 sits nearer 210 members, it loses money and Dome 2 waits.</p></div>
+    <div class="gate"><h3><span class="n">3</span>Grants confirmed before Dome 2</h3><p>The plan assumes grants cover 75% of each £210k Dome, with the CIC finding about £53k. Without them, Domes 2 and 3 look like Hub 1: slower and financed.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap notes">
+  <p><b>Cash needed:</b> about £150k across Years 0–2: £94k up front for Hub 1, plus the early losses.</p>
+  <p><b>Domes 2 and 3</b> use best-case assumptions (a faster fill and a richer mix), because they follow a proven Hub 1. Each needs about 430 members locally.</p>
+  <p><b>CIC:</b> Domes 2 and 3 are shown with Hoop Heroes and the CIC combined. About £19k a year per Dome stays in the CIC as surplus, so it isn't Hoop Heroes' profit.</p>
+  <p><b>Today's locations</b> shrink from 295 to about 124 members as the Domes replace them. Central costs grow with members. There's no inflation, and no allowance for canopy replacement beyond the fabric fund.</p>
+  <p class="muted">Draft, December 2026. Source: Hero Hub P&amp;L model v0.4, Xero and Hero OS. The Dome price is an estimate until Zappshelter quotes for the 14 m Dome.</p>
+</div></section>
+
+<script>
+{
+const Y=[
+ {y:1,d:1,m:445,inc:304,net:-60,cum:-60,vat:-82},
+ {y:2,d:1,m:584,inc:379,net:-37,cum:-97,vat:-63},
+ {y:3,d:2,m:804,inc:703,net:100,cum:3,vat:51},
+ {y:4,d:2,m:964,inc:803,net:145,cum:148,vat:89},
+ {y:5,d:3,m:1204,inc:1142,net:293,cum:441,vat:213},
+ {y:6,d:3,m:1324,inc:1219,net:362,cum:803,vat:277},
+ {y:7,d:3,m:1384,inc:1258,net:382,cum:1185,vat:294},
+ {y:8,d:3,m:1404,inc:1270,net:389,cum:1574,vat:300},
+ {y:9,d:3,m:1404,inc:1270,net:389,cum:1963,vat:300},
+ {y:10,d:3,m:1404,inc:1270,net:389,cum:2352,vat:300}];
+const k=v=>(v<0?'−':'')+'£'+(Math.abs(v)>=1000?(Math.abs(v)/1000).toFixed(2)+'m':Math.abs(v)+'k');
+const n=v=>v.toLocaleString('en-GB');
+document.getElementById('kpis').innerHTML=[
+ ['3 Domes','open by Year 5'],['1,400','members by Year 8'],['£1.27m','income a year at full'],['£389k','net profit a year at full']
+].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+const tot=Y.reduce((a,r)=>({inc:a.inc+r.inc,net:a.net+r.net,vat:a.vat+r.vat}),{inc:0,net:0,vat:0});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Year</th><th>Domes</th><th>Members</th><th>Income</th><th>Net profit</th><th>Cumulative</th><th>Net, standard VAT</th></tr></thead><tbody>`+
+ Y.map(r=>`<tr><td>Year ${r.y}</td><td>${r.d}</td><td>${n(r.m)}</td><td>${k(r.inc)}</td><td class="${r.net<0?'neg':''}">${k(r.net)}</td><td class="${r.cum<0?'neg':''}">${k(r.cum)}</td><td class="${r.vat<0?'neg':''}">${k(r.vat)}</td></tr>`).join('')+
+ `</tbody><tfoot><tr><td>10 years</td><td></td><td></td><td>${k(tot.inc)}</td><td>${k(tot.net)}</td><td></td><td>${k(tot.vat)}</td></tr></tfoot>`;
+const s=document.getElementById('fig');
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight,L=W<520?34:46,R=8,T=38,B=30;
+ const lo=-100,hi=400,yv=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+ const cw=(W-L-R)/Y.length,bw=Math.min(cw*.62,64);
+ let g='';
+ for(let v=lo;v<=hi;v+=100){g+=`<line x1="${L}" x2="${W-R}" y1="${yv(v)}" y2="${yv(v)}" stroke="var(--rule)" stroke-width="${v===0?2:1}" ${v===0?'style="stroke:var(--ink)"':''}/><text x="${L-6}" y="${yv(v)+4}" text-anchor="end" style="font-weight:400;fill:var(--mut)">${v<0?'−':''}${Math.abs(v)}</text>`}
+ Y.forEach((r,i)=>{
+  const cx=L+cw*i+cw/2,x=cx-bw/2,top=yv(Math.max(r.net,0)),h=Math.abs(yv(r.net)-yv(0));
+  g+=`<rect x="${x}" y="${top}" width="${bw}" height="${h}" rx="3" fill="${r.net<0?'var(--loss)':'var(--gold)'}"/>`;
+  g+=`<rect x="${x+2}" y="${yv(Math.max(r.vat,0))}" width="${bw-4}" height="${Math.abs(yv(r.vat)-yv(0))}" fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-dasharray="3 3"/>`;
+  if(W>=520||i%2===0)g+=`<text x="${cx}" y="${r.net<0?yv(r.net)+16:top-7}" text-anchor="middle">${r.net<0?'−':''}${Math.abs(r.net)}</text>`;
+  g+=`<text x="${cx}" y="${H-8}" text-anchor="middle" style="font-weight:400;fill:var(--mut)">${W<520?r.y:'Y'+r.y}</text>`;
+  const prev=Y[i-1];
+  if(!prev||prev.d!==r.d){g+=`<line x1="${cx-cw/2}" x2="${cx-cw/2}" y1="${T-22}" y2="${H-B}" stroke="var(--navy)" stroke-dasharray="2 4" style="stroke:var(--mut)"/><text x="${cx-cw/2+5}" y="${T-10}" style="fill:var(--ink)">${r.d===1?'Hub 1':'Dome '+r.d}</text>`}
+ });
+ s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Net profit by year">${g}</svg>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
