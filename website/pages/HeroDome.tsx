@@ -427,12 +427,11 @@ export const HeroDome: React.FC = () => (
             </p>
             <p>
               More play and less screen time. Sport in every season, whatever the weather. Coaching built on values like
-              confidence, respect and teamwork. And room for every child: girls and boys, all abilities, and wheelchair
-              basketball too.
+              confidence, respect and teamwork. And room for every child: girls and boys, and all abilities.
             </p>
             <p>
               It's part of our mission to get 10,000 children in the UK playing basketball every week. Will you help us
-              open the first one?
+              bring one to your area?
             </p>
           </div>
           <a
@@ -523,8 +522,7 @@ export const HeroDome: React.FC = () => (
           <div>
             <h3 className="font-display text-3xl md:text-4xl uppercase text-brand-orange mb-3">Built for everyone</h3>
             <p className="text-slate-300 font-medium text-lg leading-relaxed">
-              Level, step-free access onto the court and an accessible WC in the reception, so wheelchair basketball can
-              be part of the week, not an add-on.
+              Level, step-free access onto the court and an accessible WC in the reception, so the court could also work for wheelchair basketball.
             </p>
           </div>
           <Figure src={`${IMG}/seating.jpg`} alt="Concept render: seating and viewing beside the court, with a step-free threshold" />
@@ -562,7 +560,7 @@ export const HeroDome: React.FC = () => (
       <div className="container mx-auto px-4 max-w-6xl">
         <SectionTitle kicker="The new curriculum" title="What this delivers for your school">
           <p>
-            The new national curriculum asks schools to choose PE activities that fit their pupils, facilities and communities. With a Hero Dome, facilities stop being the limit on activity choice.
+            The proposed new national curriculum asks schools to choose PE activities that fit their pupils, facilities and communities. With a Hero Dome, facilities stop being the limit on activity choice.
           </p>
         </SectionTitle>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -572,7 +570,7 @@ export const HeroDome: React.FC = () => (
           <Card icon={Users} title="Pupils who lead and officiate">A place where pupils can lead warm-ups, run games and referee.</Card>
           <Card icon={Accessibility} title="Disability and adapted sports">Level, step-free access, so disability and adapted sports can be played as sports in their own right.</Card>
           <Card icon={Star} title="Enrichment">Enrichment for disadvantaged and SEND pupils outside school hours.</Card>
-          <Card icon={School} title="Belonging">Sport gives children a reason to come to school, helping to make school unmissable.</Card>
+          <Card icon={School} title="Belonging">A place where pupils feel they belong, helping to make school unmissable.</Card>
         </div>
         <div className="mt-14 bg-brand-light rounded-[2rem] border-4 border-brand-dark shadow-sticker p-8 md:p-12">
           <h3 className="font-display text-3xl md:text-5xl uppercase text-center text-brand-dark leading-none mb-4">To explore together</h3>
