@@ -446,5 +446,76 @@ for note in ['Locations: one month (November 2026) x 12. Site revenue is Jess\'s
              'The Flat Rate VAT benefit is left out of both sides, as on Hero OS.']:
     C[f'B{r}'] = note; C[f'B{r}'].font = f_i; r += 1
 
+# ---------------------------------------------------------------- Dome 2 split: Hoop Heroes and the CIC
+X = wb.create_sheet('Dome 2 HH and CIC', 2)
+X['A1'] = 'Dome 2, Bicester: who gets what, Hoop Heroes and the CIC'; X['A1'].font = f_h
+X['A2'] = ('The CIC gets the grants, owns the Dome and pays its running costs. Hoop Heroes runs everything in it, keeps the programme income '
+           'and pays the CIC a facility fee. The fee should be a fair market rate under a lease or licence; take advice before applying for grants.')
+X['A2'].font = f_i
+X.column_dimensions['A'].width = 4; X.column_dimensions['B'].width = 48
+for c in YC + ['M']:
+    X.column_dimensions[c].width = 12
+X['B4'] = 'Facility fee Hoop Heroes pays the CIC'; X['C4'] = 50000; X['D4'] = '£ a year'
+X['B5'] = 'Other CIC income (community hire, sponsorship)'; X['C5'] = 0; X['D5'] = '£ a year'
+X['B6'] = 'Match funding the CIC needs for the next Dome'; X['C6'] = f'=Assumptions!$F${R["capex"]}'; X['D6'] = '£ (same as Dome 2)'
+for rr in (4, 5):
+    X[f'C{rr}'].font = f_in; X[f'C{rr}'].fill = fill_in
+for rr in (4, 5, 6):
+    X[f'C{rr}'].number_format = GBP
+d2 = lambda key, c: f"'P&L'!{c}{PR[(3, key)]}"
+blocks = [
+    ('Hoop Heroes (commercial partner: coaching, sessions, management)', [
+        ('hinc', 'Programme income (members, camps, parties, leagues, hire)', lambda c: f'={d2("inc", c)}', 'v'),
+        ('hdir', 'Coaching, staff, kit, card fees, Flat Rate VAT', lambda c: f'={d2("dir", c)}', 'v'),
+        ('hfee', 'Facility fee to the CIC', lambda c: '=$C$4', 'v'),
+        ('hcon', 'Profit before central costs', lambda c: f'={c}{{hinc}}-{c}{{hdir}}-{c}{{hfee}}', 't'),
+        ('hcen', 'Share of central costs', lambda c: f'={d2("cen", c)}', 'v'),
+        ('hnet', 'Hoop Heroes net profit', lambda c: f'={c}{{hcon}}-{c}{{hcen}}', 'T'),
+    ]),
+    ('The CIC (facility owner)', [
+        ('cfee', 'Facility fee from Hoop Heroes', lambda c: '=$C$4', 'v'),
+        ('coth', 'Other income', lambda c: '=$C$5', 'v'),
+        ('crun', 'Running: insurance, power, maintenance, fabric fund', lambda c: f'={d2("d_run", c)}', 'v'),
+        ('cheat', 'Heating', lambda c: f'={d2("d_heat", c)}', 'v'),
+        ('cdep', 'Match funding, written off', lambda c: f'={d2("d_dep", c)}', 'v'),
+        ('csur', 'CIC surplus', lambda c: f'={c}{{cfee}}+{c}{{coth}}-{c}{{crun}}-{c}{{cheat}}-{c}{{cdep}}', 'T'),
+        ('ccum', 'CIC surplus built up (towards the next Dome\'s match funding)', lambda c: (f'={c}{{csur}}' if c == 'C' else f'={YC[YC.index(c)-1]}{{ccum}}+{c}{{csur}}'), 'v'),
+    ]),
+    ('Check', [
+        ('both', 'Hoop Heroes + CIC (= Dome 2 net profit + other CIC income)', lambda c: f'={c}{{hnet}}+{c}{{csur}}', 'v'),
+    ]),
+]
+r = 8
+X[f'B{r}'] = ''
+for c, t in zip(YC + ['M'], YEARS + ['10 years']):
+    X[f'{c}{r}'] = t; X[f'{c}{r}'].font = f_w; X[f'{c}{r}'].fill = fill_h; X[f'{c}{r}'].alignment = Alignment(horizontal='right')
+X[f'B{r}'].fill = fill_h
+r += 1
+xrow = {}
+rr = r
+for title, rows_ in blocks:
+    rr += 1
+    for key, *_ in rows_:
+        xrow[key] = rr; rr += 1
+    rr += 1
+for title, rows_ in blocks:
+    X[f'B{r}'] = title; X[f'B{r}'].font = Font(name='Arial', size=10, bold=True, color=NAVY); r += 1
+    for key, label, fn, kind in rows_:
+        X[f'B{r}'] = label
+        for c in YC:
+            X[f'{c}{r}'] = fn(c).format(**xrow); X[f'{c}{r}'].number_format = GBP
+        if key != 'ccum':
+            X[f'M{r}'] = f'=SUM(C{r}:L{r})'; X[f'M{r}'].number_format = GBP
+        if kind in ('t', 'T'):
+            for c in ['B'] + YC + ['M']:
+                X[f'{c}{r}'].font = f_b; X[f'{c}{r}'].border = top
+                if kind == 'T':
+                    X[f'{c}{r}'].fill = fill_tot
+        r += 1
+    r += 1
+X[f'B{r}'] = ('Not included: grants the CIC could get for community sessions (it could commission Hoop Heroes to run them), '
+              'and how the CIC finds its first match funding (for example a loan from Hoop Heroes or local fundraising).')
+X[f'B{r}'].font = f_i
+
 wb.save(OUT)
 print('saved', OUT)
