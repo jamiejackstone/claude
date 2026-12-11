@@ -567,7 +567,6 @@ export const HeroDome: React.FC = () => (
           <Card icon={Activity} title="Physical competence and confidence">A covered, all-weather court for skills, games and practice all year round.</Card>
           <Card icon={Heart} title="Health and wellbeing">More chances to be active, in every season and whatever the weather.</Card>
           <Card icon={Trophy} title="Competition at the heart of PE">Room to compete, learn to win and lose well, and cope with setbacks.</Card>
-          <Card icon={Users} title="Pupils who lead and officiate">A place where pupils can lead warm-ups, run games and referee.</Card>
           <Card icon={Accessibility} title="Disability and adapted sports">Level, step-free access, so disability and adapted sports can be played as sports in their own right.</Card>
           <Card icon={Star} title="Enrichment">Enrichment for disadvantaged and SEND pupils outside school hours.</Card>
           <Card icon={School} title="Belonging">A place where pupils feel they belong, helping to make school unmissable.</Card>
