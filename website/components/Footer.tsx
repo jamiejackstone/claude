@@ -116,7 +116,8 @@ export const Footer: React.FC = () => {
           </p>
           <p className="text-slate-600 text-[10px] uppercase tracking-widest leading-relaxed">
             Registered Company Name & Number: Hoop Heroes Region 1 Ltd. 16896605 <br className="md:hidden" />
-            <span className="hidden md:inline"> | </span> Place of Registration: England & Wales
+            <span className="hidden md:inline"> | </span> Place of Registration: England & Wales <br className="md:hidden" />
+            <span className="hidden md:inline"> | </span> VAT No. GB 529 5973 40
           </p>
         </div>
       </div>
