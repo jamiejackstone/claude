@@ -1,0 +1,218 @@
+<title>Hero Dome in winter</title>
+<meta name="claude:search" content="An animated explainer showing how a covered sports dome stays dry on a cold, damp winter evening. A cross-section of the dome shows children playing, water vapour rising and condensing on a cold roof, and drips and a damp floor. Buttons switch on a thermal liner, extract fans, an insulated floor and store dehumidifiers to show where the water goes instead. It works like an interactive diagram or building-physics demo.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f8fafc,#0b1630);--card:light-dark(#fff,#14264e);--ink:light-dark(#14264e,#f1f5ff);--soft:light-dark(#334155,#c3cde3);--line:light-dark(#14264e,#2f4579);--gold:#fba91a;--good:#00bb7f;--bad:#fb2c36;--warn:#f08c00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:'Lilita One',Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:16px}
+h3{font-size:20px;margin-bottom:6px}
+.lede{max-width:68ch;color:var(--soft);margin:12px 0 20px}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.scene{border:4px solid var(--line);border-radius:1.5rem;overflow:hidden;box-shadow:4px 4px 0 rgba(0,0,0,.1);background:#0a1430}
+.scene svg{display:block;width:100%;height:auto}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{font:700 13px/1 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.02em;min-height:44px;padding:0 16px;border-radius:999px;border:3px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#14264e}
+button.preset{border-style:dashed}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.panel{background:var(--card);border:4px solid var(--line);border-radius:1.5rem;box-shadow:4px 4px 0 rgba(0,0,0,.1);padding:18px 18px 8px}
+.panel .score{font:700 13px Montserrat;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.row{padding:12px 0;border-top:2px solid color-mix(in srgb,var(--line) 18%,transparent)}
+.row:first-of-type{border-top:0}
+.row b{display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:700}
+.row p{margin:4px 0 0;font-size:14px;color:var(--soft)}
+.pill{font:700 12px Montserrat;text-transform:uppercase;padding:4px 10px;border-radius:999px;color:#fff;white-space:nowrap}
+.good{background:var(--good)}.bad{background:var(--bad)}.warn{background:var(--warn)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.card{background:var(--card);border:4px solid var(--line);border-radius:1.5rem;box-shadow:4px 4px 0 rgba(0,0,0,.1);padding:20px}
+.card p{margin:0;font-size:15px;color:var(--soft)}
+.card .k{display:inline-block;font:700 12px Montserrat;text-transform:uppercase;background:var(--gold);color:#14264e;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.card.no{border-color:var(--bad)}
+.card.no .k{background:var(--bad);color:#fff}
+.note{font-size:14px;color:var(--soft);margin-top:18px;max-width:80ch}
+.note a{color:inherit;font-weight:700}
+@media(prefers-reduced-motion:reduce){.flow{animation:none!important}}
+.flow{stroke-dasharray:8 8;animation:fl 1s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-16}}
+</style>
+
+<section class="band"><div class="wrap">
+<h1>How the Hero Dome stays dry in winter</h1>
+<p class="lede">A clear, damp January evening: 6°C outside, 12°C inside, 30 Heroes in a session. Each child breathes and sweats out water. Switch on each fix and watch where it goes.</p>
+<div class="stage">
+<div>
+<div class="scene">
+<svg id="sv" viewBox="40 84 720 366" role="img" aria-label="Cross-section of the Hero Dome in winter showing where water vapour goes">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#081028"/><stop offset="1" stop-color="#1c2f5c"/></linearGradient>
+<linearGradient id="inside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2c55"/><stop offset="1" stop-color="#2a3f72"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#fba91a" stop-opacity=".35"/><stop offset="1" stop-color="#fba91a" stop-opacity="0"/></radialGradient>
+<clipPath id="dome"><path d="M160 318A260 260 0 0 1 640 318L640 402L160 402Z"/></clipPath>
+</defs>
+<rect width="800" height="450" fill="url(#sky)"/>
+<g fill="#fff" opacity=".7"><circle cx="40" cy="40" r="1.2"/><circle cx="120" cy="90" r="1"/><circle cx="210" cy="30" r="1.4"/><circle cx="330" cy="70" r="1"/><circle cx="480" cy="34" r="1.2"/><circle cx="590" cy="80" r="1"/><circle cx="700" cy="44" r="1.4"/><circle cx="760" cy="120" r="1"/><circle cx="60" cy="170" r="1"/><circle cx="740" cy="200" r="1.2"/></g>
+<text x="24" y="440" fill="#c3cde3" font-size="12" font-family="Montserrat">Outside 6°C, clear sky</text>
+<path d="M160 318A260 260 0 0 1 640 318L640 402L160 402Z" fill="url(#inside)"/>
+<g clip-path="url(#dome)">
+<ellipse cx="300" cy="186" rx="110" ry="230" fill="url(#glow)"/>
+<ellipse cx="500" cy="186" rx="110" ry="230" fill="url(#glow)"/>
+<rect id="haze" x="160" y="150" width="480" height="260" fill="#cfe6ff" opacity="0"/>
+</g>
+<path id="linerBand" d="M160 318A260 260 0 0 1 640 318L627 318A248 248 0 0 0 173 318Z" fill="#fba91a" fill-opacity=".28" opacity="0"/>
+<path id="liner" d="M173 318A248 248 0 0 1 627 318" fill="none" stroke="#fba91a" stroke-width="2.5" opacity="0"/>
+<path id="roof" d="M160 318A260 260 0 0 1 640 318" fill="none" stroke="#9fc4ff" stroke-width="5"/>
+<g id="heaters">
+<rect x="284" y="186" width="32" height="7" rx="3" fill="#fba91a"/><rect x="484" y="186" width="32" height="7" rx="3" fill="#fba91a"/>
+<g stroke="#fba91a" stroke-width="1.5" opacity=".45"><line x1="292" y1="194" x2="262" y2="300"/><line x1="300" y1="194" x2="300" y2="300"/><line x1="308" y1="194" x2="338" y2="300"/><line x1="492" y1="194" x2="462" y2="300"/><line x1="500" y1="194" x2="500" y2="300"/><line x1="508" y1="194" x2="538" y2="300"/></g>
+</g>
+<g id="fan"><circle cx="400" cy="172" r="13" fill="#14264e" stroke="#c3cde3" stroke-width="2"/><g id="blades" fill="#c3cde3"><rect x="398" y="162" width="4" height="20" rx="2"/><rect x="390" y="170" width="20" height="4" rx="2"/></g></g>
+<g id="exhaustArrow" opacity="0"><path class="flow" d="M400 156V112" stroke="#c3cde3" stroke-width="3" fill="none"/><path d="M392 118L400 106L408 118" fill="#c3cde3"/></g>
+<g id="inlet" opacity="0"><path class="flow" d="M168 384H232" stroke="#c3cde3" stroke-width="3" fill="none"/><path d="M228 377L240 384L228 391" fill="#c3cde3"/><path class="flow" d="M632 384H568" stroke="#c3cde3" stroke-width="3" fill="none"/><path d="M572 377L560 384L572 391" fill="#c3cde3"/></g>
+<rect x="160" y="402" width="480" height="8" fill="#2e4a86"/>
+<rect id="underlay" x="160" y="408" width="480" height="4" fill="#fba91a" opacity="0"/>
+<rect id="sheen" x="160" y="398" width="480" height="6" rx="3" fill="#bfe3ff" opacity="0"/>
+<rect x="0" y="410" width="800" height="40" fill="#121c38"/>
+<g><rect x="80" y="318" width="80" height="92" fill="#5b6b8f" stroke="#14264e" stroke-width="2"/><g stroke="#4a5a7e" stroke-width="2"><line x1="96" y1="320" x2="96" y2="408"/><line x1="112" y1="320" x2="112" y2="408"/><line x1="128" y1="320" x2="128" y2="408"/><line x1="144" y1="320" x2="144" y2="408"/></g><rect x="88" y="380" width="22" height="26" fill="#f08c00" opacity=".9"/><circle cx="130" cy="396" r="9" fill="#f08c00"/></g>
+<g id="dh" opacity="0"><rect x="134" y="330" width="18" height="22" rx="3" fill="#e8eefc"/><circle cx="143" cy="338" r="3" fill="#00bb7f"/></g>
+<g id="storeDrops"></g>
+<g><rect x="640" y="318" width="80" height="92" fill="#5b6b8f" stroke="#14264e" stroke-width="2"/><rect x="648" y="334" width="64" height="40" fill="#fba91a" opacity=".35"/><rect x="690" y="378" width="18" height="30" fill="#14264e"/></g>
+<text x="120" y="436" text-anchor="middle" fill="#c3cde3" font-size="12" font-family="Montserrat">Store</text>
+<text x="680" y="436" text-anchor="middle" fill="#c3cde3" font-size="12" font-family="Montserrat">Reception</text>
+<g id="kids"></g>
+<g id="fx"></g>
+<g font-family="Montserrat" font-size="13" font-weight="700">
+<rect x="560" y="196" width="196" height="46" rx="10" fill="#14264e" stroke="#c3cde3"/>
+<text id="tRoof" x="572" y="215" fill="#fff">Roof inside 5.4°C</text>
+<text id="tDew" x="572" y="233" fill="#bfe3ff" font-weight="400">Dew point 6.5°C</text>
+</g>
+</svg>
+</div>
+<div class="ctrl" role="group" aria-label="Fixes">
+<button id="b-liner" aria-pressed="false">Thermal liner</button>
+<button id="b-fans" aria-pressed="false">Extract fans</button>
+<button id="b-floor" aria-pressed="false">Insulated floor</button>
+<button id="b-dh" aria-pressed="false">Store dehumidifiers</button>
+<button class="preset" id="p-none">As standard</button>
+<button class="preset" id="p-all">Full winter package</button>
+</div>
+</div>
+<aside class="panel" aria-live="polite">
+<div class="score" id="score">0 of 4 fixes on</div>
+<div class="row"><b>Roof <span class="pill" id="sRoof"></span></b><p id="dRoof"></p></div>
+<div class="row"><b>Air <span class="pill" id="sAir"></span></b><p id="dAir"></p></div>
+<div class="row"><b>Court floor <span class="pill" id="sFloor"></span></b><p id="dFloor"></p></div>
+<div class="row"><b>Stores <span class="pill" id="sStore"></span></b><p id="dStore"></p></div>
+</aside>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>The four fixes</h2>
+<div class="cards">
+<div class="card"><span class="k">Biggest fix</span><h3>Thermal liner</h3><p>A second skin with an air gap under the roof. Its inside face stays about 10°C on a cold night instead of about 5°C, so water never reaches a surface cold enough to condense. It also halves the heat lost.</p></div>
+<div class="card"><span class="k">Move the air</span><h3>Extract fans</h3><p>Fresh air comes in low through mesh end-wall panels and damp air goes out high at the crown. A humidity sensor runs the fans only when they are needed, so we don't throw away heat.</p></div>
+<div class="card"><span class="k">Safety</span><h3>Insulated floor</h3><p>Tiles on an insulating underlay warm up with the room. A bare cold slab sweats on mild, damp days after a cold spell, and a wet court is the real injury risk.</p></div>
+<div class="card"><span class="k">Kit care</span><h3>Dry stores</h3><p>Bare steel containers drip on the inside in winter. Vents plus a small dehumidifier in each store keep the balls, mats and electrics dry.</p></div>
+<div class="card no"><span class="k">Never</span><h3>Gas or paraffin heaters</h3><p>Heaters without a flue put out about as much water as the whole session of Heroes. Infrared electric heaters warm the children and the floor and add no water.</p></div>
+</div>
+<p class="note">Figures are a desk calculation for a clear 6°C evening with 12°C inside, not a survey. Single-skin roof U-value 5.7, lined 1.5. The liner still needs pricing from the supplier. Full analysis, heating options and costs: <a href="https://claude.ai/artifact/SoArmrgtken4PLKLmJnaZq">Hero Dome: winter cold and condensation</a>.</p>
+</div></section>
+
+<script>
+{
+const R=260,RL=248,CX=400,CY=418,FX=400,FY=172,FLOOR=400;
+const roofY=x=>CY-Math.sqrt(Math.max(0,R*R-(x-CX)**2));
+const linerY=x=>CY-Math.sqrt(Math.max(0,RL*RL-(x-CX)**2));
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const $=id=>document.getElementById(id);
+const S={liner:false,fans:false,floor:false,dh:false};
+const kids=[250,330,470,560];
+let parts=[],beads=[],drops=[],splash=[],sd=[],ex=[],water=0,sweat=0,haze=0,ang=0,t=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+$('kids').innerHTML=kids.map((x,i)=>`<g stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"><circle cx="${x}" cy="358" r="7" fill="#fff" stroke="none"/><line x1="${x}" y1="366" x2="${x}" y2="384"/><line x1="${x}" y1="384" x2="${x-7}" y2="400"/><line x1="${x}" y1="384" x2="${x+7}" y2="400"/><line x1="${x-9}" y1="374" x2="${x+9}" y2="370"/><rect x="${x-5}" y="368" width="10" height="12" rx="2" fill="#fba91a" stroke="none"/></g><circle class="ball" data-i="${i}" cx="${x+13}" cy="392" r="5" fill="#f08c00"/>`).join('');
+const balls=[...document.querySelectorAll('.ball')];
+
+function step(){
+  t++;
+  for(const k of kids) if(Math.random()<.09) parts.push({x:k+rnd(-4,4),y:350,vx:rnd(-.18,.18),vy:rnd(-.8,-.45),a:.8,f:0});
+  const keep=[];
+  for(const p of parts){
+    if(S.fans&&!p.f){const dx=FX-p.x,dy=FY-p.y,d=Math.hypot(dx,dy)||1;p.vx+=dx/d*.03;p.vy+=dy/d*.03;p.vx*=.985;p.vy*=.985}
+    else p.vx+=rnd(-.02,.02);
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.f){p.a-=.008;if(p.a>0)keep.push(p);continue}
+    if(S.fans&&Math.hypot(p.x-FX,p.y-FY)<13){if(Math.random()<.5)ex.push({x:FX+rnd(-3,3),y:156,a:.7});continue}
+    if(p.x<168||p.x>632)continue;
+    const surf=S.liner?linerY(p.x):roofY(p.x);
+    if(p.y<=surf+3){
+      if(!S.liner){if(beads.length<80)beads.push({x:p.x,y:roofY(p.x)+4,g:0});continue}
+      p.f=1;p.vy=rnd(.05,.2);p.vx=(p.x<CX?.25:-.25);
+    }
+    keep.push(p);
+  }
+  parts=keep;
+  beads=beads.filter(b=>{b.g+=rnd(.003,.008);if(b.g>=1){drops.push({x:b.x,y:b.y,vy:0});return false}return true});
+  drops=drops.filter(d=>{d.vy+=.15;d.y+=d.vy;if(d.y>=FLOOR){splash.push({x:d.x,r:1,a:.8});water=Math.min(1,water+.025);return false}return true});
+  splash=splash.filter(s=>{s.r+=.4;s.a-=.03;return s.a>0});
+  ex=ex.filter(e=>{e.y-=.8;e.a-=.012;return e.a>0});
+  water=Math.max(0,water-(S.floor?.004:.0008));
+  sweat+=((S.floor?0:.5)-sweat)*.01;
+  haze+=((S.fans?.02:.22)-haze)*.008;
+  if(!S.dh&&Math.random()<.05)sd.push({x:rnd(86,154),y:324,vy:0});
+  sd=sd.filter(d=>{d.vy+=.12;d.y+=d.vy;return d.y<406});
+  if(S.dh)sd=[];
+  ang=(ang+(S.fans?9:0))%360;
+}
+
+function draw(){
+  let h='';
+  for(const p of parts)h+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.2" fill="#bfe3ff" opacity="${p.a.toFixed(2)}"/>`;
+  for(const e of ex)h+=`<circle cx="${e.x.toFixed(1)}" cy="${e.y.toFixed(1)}" r="2.4" fill="#bfe3ff" opacity="${e.a.toFixed(2)}"/>`;
+  for(const b of beads)h+=`<circle cx="${b.x.toFixed(1)}" cy="${(b.y+b.g*3).toFixed(1)}" r="${(1+b.g*2.4).toFixed(1)}" fill="#7cc4ff"/>`;
+  for(const d of drops)h+=`<ellipse cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" rx="2" ry="3.4" fill="#7cc4ff"/>`;
+  for(const s of splash)h+=`<ellipse cx="${s.x.toFixed(1)}" cy="401" rx="${s.r.toFixed(1)}" ry="${(s.r/3).toFixed(1)}" fill="none" stroke="#bfe3ff" opacity="${s.a.toFixed(2)}"/>`;
+  $('fx').innerHTML=h;
+  $('storeDrops').innerHTML=sd.map(d=>`<ellipse cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" rx="1.6" ry="3" fill="#7cc4ff"/>`).join('');
+  $('sheen').setAttribute('opacity',Math.min(.85,sweat*.9+water*.8).toFixed(2));
+  $('haze').setAttribute('opacity',haze.toFixed(3));
+  $('blades').setAttribute('transform',`rotate(${ang} ${FX} ${FY})`);
+  if(!reduce)balls.forEach((b,i)=>b.setAttribute('cy',(392-Math.abs(Math.sin(t/14+i*1.3))*16).toFixed(1)));
+}
+
+const T={
+  roof:()=>S.liner?['Dry','good','Inside face about 10°C, well above the dew point.']:S.fans?['Some drips','warn','Fans lower the dew point a little, but bare fabric is still colder.']:['Drips','bad','Inside face about 5°C, below the dew point, so water forms and drips.'],
+  air:()=>S.fans?['Fresh','good','Damp air leaves at the crown; fresh air comes in low.']:['Muggy','warn','About 4 kg of water an hour from 30 Heroes, with nowhere to go.'],
+  floor:()=>S.floor?['Dry','good','Tiles on an insulating layer warm up with the room.']:['Slip risk','bad','A cold slab sweats on mild, damp days after a cold spell.'],
+  store:()=>S.dh?['Dry','good','Vents and a small dehumidifier in each store.']:['Container rain','bad','Bare steel roof drips onto the kit.']
+};
+function set(k,el,d){const [a,c,txt]=T[k]();el.textContent=a;el.className='pill '+c;d.textContent=txt}
+function ui(){
+  for(const k in S)$('b-'+k).setAttribute('aria-pressed',S[k]);
+  $('liner').setAttribute('opacity',S.liner?1:0);$('linerBand').setAttribute('opacity',S.liner?1:0);
+  $('roof').setAttribute('stroke',S.liner?'#c3cde3':'#9fc4ff');
+  $('inlet').setAttribute('opacity',S.fans?1:0);$('exhaustArrow').setAttribute('opacity',S.fans?1:0);
+  $('underlay').setAttribute('opacity',S.floor?1:0);$('dh').setAttribute('opacity',S.dh?1:0);
+  $('tRoof').textContent=S.liner?'Roof inside 10.2°C':'Roof inside 5.4°C';
+  $('tDew').textContent=S.fans?'Dew point about 5.5°C':'Dew point 6.5°C';
+  set('roof',$('sRoof'),$('dRoof'));set('air',$('sAir'),$('dAir'));set('floor',$('sFloor'),$('dFloor'));set('store',$('sStore'),$('dStore'));
+  const n=Object.values(S).filter(Boolean).length;
+  $('score').textContent=n===4?'Full winter package on':`${n} of 4 fixes on`;
+  if(reduce){for(let i=0;i<500;i++)step();draw()}
+}
+for(const k in S)$('b-'+k).addEventListener('click',()=>{S[k]=!S[k];ui()});
+$('p-none').addEventListener('click',()=>{for(const k in S)S[k]=false;ui()});
+$('p-all').addEventListener('click',()=>{for(const k in S)S[k]=true;ui()});
+ui();
+if(!reduce){const loop=()=>{step();draw();requestAnimationFrame(loop)};for(let i=0;i<300;i++)step();loop()}
+}
+</script>
